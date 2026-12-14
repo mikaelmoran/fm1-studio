@@ -5,11 +5,12 @@ firmwarebibliotek, egna `.fwsc`-filer, DX7-bank, klocka, ljudbuffert och
 noggrannhet visas i samma fönster. Välj färg på panelen i verktygsraden;
 den sparas mellan körningar och byts direkt utan omstart. Ljudbufferten
 anpassas också medan synten körs. Ändringar av firmware, ljudbank eller
-andra motorinställningar startar om den emulerade synten;
-den gamla emuleringen avslutas och sparar först sin flash.
+andra motorinställningar startar om den emulerade synten i samma fönster:
+den gamla firmwaren sparar först sin flash, och fönster, ljudutgång och
+MIDI-ingångar ligger kvar. Ett paket som inte går att ladda, eller ett för
+SMK-37, startar i stället en ny emuleringsprocess som tidigare.
 Panelen tonas mellan färger och in/ut vid laddning. Toningarna gäller bilden;
-de utför ingen separat ljudfade och fönstret kan fortfarande försvinna kort
-när emuleringsprocessen startar om.
+de utför ingen separat ljudfade.
 
 Biblioteket innehåller 200 paket. Välj Bibliotek för att söka, läsa
 beskrivningar och se förhandsbilder. Egna paket väljs med Öppna. Alla paket

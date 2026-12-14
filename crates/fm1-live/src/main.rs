@@ -144,6 +144,8 @@ impl AudioTarget {
 }
 
 struct Opts {
+    /// FM1_STRICT's switch given by the caller (the Mac app's firmware change), not the environment
+    strict: Option<bool>,
     bin: String,
     entry: u32,
     mhz: u64,
@@ -239,7 +241,7 @@ fn check_opts(o: &Opts) -> Result<(), String> {
 }
 
 fn parse_args(a: Vec<String>) -> Option<Opts> {
-    let mut o = Opts { bin: "work/felucca_xip.bin".into(), entry: 0x0200_0120, mhz: 240, bench: None, shot: None,
+    let mut o = Opts { strict: None, bin: "work/felucca_xip.bin".into(), entry: 0x0200_0120, mhz: 240, bench: None, shot: None,
                        record: None, lcd_only: false, name: "Felucca".into(), fwsc: None, syx: None, midi: "all".into(), midi_ch: 0,
                        flaky_core1: None, cpu1_survives: false, seed: None, flash: None, usb: false, theme: "default".into(),
                        flash_part: fm1_soc::FlashPart::P25q80, latency_ms: AUDIO_TARGET_DEFAULT_MS, buffer: None, exclusive: false,
@@ -451,9 +453,12 @@ impl Machine {
             user: std::env::var_os("FM1_SUPERVISOR_START").is_none(),
             // FM1_STRICT: as an FM-1 is (misaligned RAM accesses fault, the LCD's transfers take their
             // time) and as it is timed (`Options::strict`)
-            strict: std::env::var_os("FM1_STRICT").is_some(),
+            strict: o.strict.unwrap_or_else(|| std::env::var_os("FM1_STRICT").is_some()),
             // (FM1_STRICT or FM1_LCD_TIMED; FM1_LCD_INSTANT turns it off again)
-            lcd_timed: fm1_soc::lcd_timed_from_env(),
+            lcd_timed: match o.strict {
+                None => fm1_soc::lcd_timed_from_env(),
+                Some(strict) => (strict || std::env::var_os("FM1_LCD_TIMED").is_some()) && std::env::var_os("FM1_LCD_INSTANT").is_none(),
+            },
             flash_part: o.flash_part,
             cpu1_survives: o.cpu1_survives,
             flaky_core1: o.flaky_core1.map(|rate| (rate, o.seed.unwrap_or(1))),
@@ -1864,9 +1869,13 @@ fn main() {
     let recorder: Arc<Mutex<Option<wav::Wav>>> = Arc::new(Mutex::new(None));
 
     let audio_ok = _stream.is_some() || exclusive_on;
+    // the Mac app's firmware change: a new machine (and its flash file) for the emulation thread
+    // to put in the running one's place, in the same window
+    #[cfg_attr(not(target_os = "macos"), allow(unused_variables))]
+    let (swap_tx, swap_rx) = mpsc::channel::<(Machine, Option<String>)>();
     let emu = {
         let (ring, lcd, leds, pads, status, quit) = (ring.clone(), lcd.clone(), leds.clone(), pads.clone(), status.clone(), quit.clone());
-        let flash = o.flash.clone();
+        let mut flash = o.flash.clone();
         let recorder = recorder.clone();
         let floor_ms = o.latency_ms;
         std::thread::spawn(move || {
@@ -1881,6 +1890,19 @@ fn main() {
             let mut underruns_seen = 0u64;
             let mut audio_lost = false;
             while !quit.load(Ordering::Relaxed) {
+                // another firmware: this one's flash saved as at the end of a run, then the new
+                // machine from its boot, its clock from now
+                if let Ok((next, next_flash)) = swap_rx.try_recv() {
+                    save_flash(&m, flash.as_ref());
+                    (m, flash) = (next, next_flash);
+                    offset_ms = start.elapsed().as_secs_f64() * 1000.0;
+                    usb_ports = UsbPorts::default();
+                    // (silent until the new firmware starts its DAC, as at the first boot: not
+                    // underruns, which would raise the audio target)
+                    ring.q.lock().unwrap().clear();
+                    ring.started.store(false, Ordering::Relaxed);
+                    (stat_emu, stat_wall) = (0, Instant::now());
+                }
                 while let Ok(floor) = latency_rx.try_recv() { target.set_floor(floor, Instant::now()); }
                 while let Ok(a) = rx.try_recv() {
                     m.soc.periph.apply(&a);
@@ -2052,6 +2074,9 @@ fn main() {
     let mut live_latency = o.latency_ms;
     #[cfg(target_os = "macos")]
     let mut midi_file = midifile::Player::default();
+    // what runs now (the Mac app changes it in place: `Change::Restart`)
+    #[allow(unused_mut)]
+    let (mut run_name, mut run_fwsc) = (o.name.clone(), o.fwsc.clone());
     while win.is_open() && !win.is_key_down(Key::Escape) && next.is_none() {
         #[cfg(target_os = "macos")]
         if let Some(change) = studio.as_ref().and_then(|s| s.next()) {
@@ -2065,7 +2090,7 @@ fn main() {
                     if live_latency != latency { live_latency = latency; let _ = _latency_tx.send(latency); }
                 }
                 mac_studio::Change::MidiAnalyze { path } => {
-                    let route = midifile::recommended(o.fwsc.as_deref());
+                    let route = midifile::recommended(run_fwsc.as_deref());
                     match midifile::analyze(&path, route) {
                         Ok(info) => {
                             let mode = match info.route { midifile::Routing::AutoStock => "auto_stock", midifile::Routing::AutoFour => "auto_four", _ => "original" };
@@ -2083,8 +2108,32 @@ fn main() {
                 }
                 mac_studio::Change::MidiStop => { midi_file.stop(); say("MIDI stoppad".into(), &mut note, &mut note_at); }
                 mac_studio::Change::Restart(args, strict) => {
-                    if fade_before_restart(&mut win, &buf, &mut transition_buf) { next = Some(args); next_strict = Some(strict); }
-                    break;
+                    // the new machine made here while the old one plays on, then put in its
+                    // place in this window: no new process, window or audio stream. A package
+                    // that does not load, an SMK-37's or a halted run start anew as before (the
+                    // new process says why it cannot run).
+                    let full: Vec<String> = std::env::args().take(1).chain(args.iter().cloned()).collect();
+                    let made = parse_args(full)
+                        .map(|o2| Opts { strict: Some(strict), ..o2 })
+                        .filter(|o2| check_opts(o2).is_ok() && !emu.is_finished())
+                        .and_then(|o2| Machine::new(&o2).ok().filter(|m2| m2.soc.board == fm1_soc::Board::Fm1).map(|m2| (o2, m2)));
+                    let Some((o2, mut m2)) = made else {
+                        if fade_before_restart(&mut win, &buf, &mut transition_buf) { next = Some(args); next_strict = Some(strict); }
+                        break;
+                    };
+                    if !fade_before_restart(&mut win, &buf, &mut transition_buf) {
+                        break;
+                    }
+                    // (the knob where the panel shows it; nothing held, no file playing into it)
+                    m2.soc.periph.apply(&Action::Adc { ch: 4, value: pot });
+                    midi_file.stop();
+                    down = [false; 41];
+                    let _ = swap_tx.send((m2, o2.flash.clone()));
+                    if live_latency != o2.latency_ms { live_latency = o2.latency_ms; let _ = _latency_tx.send(live_latency); }
+                    (run_name, run_fwsc) = (o2.name.clone(), o2.fwsc.clone());
+                    say(format!("firmware: {run_name}"), &mut note, &mut note_at);
+                    transition_from.fill(0);
+                    transition_at = Some(Instant::now());
                 }
             }
         }
@@ -2216,7 +2265,7 @@ fn main() {
             for e in events {
                 match e {
                     ctl::Ui::Labels => labels = !labels,
-                    ctl::Ui::Record => toggle_record(&recorder, &o.name),
+                    ctl::Ui::Record => toggle_record(&recorder, &run_name),
                     ctl::Ui::KeysMode(k) => say(format!("keys: {}", k.name()), &mut note, &mut note_at),
                     ctl::Ui::Learned => {
                         let p = control.mapper.lock().unwrap().profile().clone();
@@ -2297,7 +2346,7 @@ fn main() {
             }
         }
         if win.is_key_pressed(Key::F3, KeyRepeat::No) {
-            toggle_record(&recorder, &o.name);
+            toggle_record(&recorder, &run_name);
         }
         let draw_due = last_panel_draw.elapsed() >= Duration::from_millis(16);
         if draw_due {
@@ -2359,7 +2408,7 @@ fn main() {
             if note_at.elapsed() < Duration::from_secs(6) && !note.is_empty() {
                 extra += &format!(" | {note}");
             }
-            win.set_title(&format!("FM-1 · {} — {}{extra}", o.name, status.lock().unwrap()));
+            win.set_title(&format!("FM-1 · {} — {}{extra}", run_name, status.lock().unwrap()));
             last_title = Instant::now();
         }
     }
