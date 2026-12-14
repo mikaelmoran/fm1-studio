@@ -1,0 +1,802 @@
+[
+  {
+    "id": "mvave-v15",
+    "name": "M-VAVE stock firmware",
+    "version": "V15",
+    "author": "M-VAVE",
+    "license": "Apache-2.0 (M-VAVE's FM1 Open recovery image)",
+    "repo": "https://github.com/m-vave/fm1_open"
+  },
+  {
+    "id": "felucca",
+    "name": "Felucca",
+    "version": "1.8.2",
+    "author": "hugelton",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/hugelton/Felucca"
+  },
+  {
+    "id": "sloop",
+    "name": "SLOOP",
+    "version": "2.8.5",
+    "author": "isod89",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/isod89/sloop-fm1"
+  },
+  {
+    "id": "sid",
+    "name": "FM-1 SID",
+    "version": "0.3",
+    "author": "joakimeriksson",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/joakimeriksson/fm1-sid"
+  },
+  {
+    "id": "x0x",
+    "name": "X0X",
+    "version": "1.2.2",
+    "author": "charlesvestal",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/charlesvestal/fm1-x0x"
+  },
+  {
+    "id": "melodee",
+    "name": "Melodee",
+    "version": "1.6.1",
+    "author": "keremimo",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/keremimo/melodee"
+  },
+  {
+    "id": "scintilla",
+    "name": "Scintilla",
+    "version": "0.3.2",
+    "author": "Joakim Eriksson",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/joakimeriksson/scintilla-fm1"
+  },
+  {
+    "id": "felucca-salt",
+    "name": "Felucca [Salt]",
+    "version": "0.9-salt14",
+    "author": "ChanceTheMaker",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/ChanceTheMaker/Felucca"
+  },
+  {
+    "id": "386dx",
+    "name": "386DX",
+    "version": "2.0",
+    "author": "seajaysec",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/seajaysec/386-DX-FM1-KaraokeBot"
+  },
+  {
+    "id": "aisling",
+    "name": "AISLING",
+    "version": "1.4",
+    "author": "CU_STE",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/stephencummins/fm1-aisling"
+  },
+  {
+    "id": "amb",
+    "name": "AMB-1",
+    "version": "1.3.2",
+    "author": "charlesvestal",
+    "license": "MPL-2.0",
+    "repo": "https://github.com/charlesvestal/fm1-amb"
+  },
+  {
+    "id": "amenity",
+    "name": "Amenity",
+    "version": "2.0.0",
+    "author": "Presethead",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/ejtb76/amenity"
+  },
+  {
+    "id": "april",
+    "name": "April OS",
+    "version": "BETA 1.1",
+    "author": "beashoko",
+    "license": "MIT (its repository, which holds the installer page; the firmware source is not published)",
+    "repo": "https://github.com/beashoko/april-os"
+  },
+  {
+    "id": "arctic",
+    "name": "Arctic Scream",
+    "version": "2.0",
+    "author": "p0larpatch",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/PolarPatch/Arctic-scream-FM-1"
+  },
+  {
+    "id": "arcturus",
+    "name": "Arcturus S6",
+    "version": "1.7",
+    "author": "Zeptosecond DSP",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/zeptosecond-dsp/Arcturus-S6"
+  },
+  {
+    "id": "argo",
+    "name": "Argo",
+    "version": "1.8.3",
+    "author": "echoe",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/echoe/argo_fm1"
+  },
+  {
+    "id": "artihive",
+    "name": "ARTIHIVE",
+    "version": "2.0.4",
+    "author": "KHAV",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/KHAVld/ARTIHIVE"
+  },
+  {
+    "id": "assid",
+    "name": "ASS-ID",
+    "version": "1.0",
+    "author": "altessproduction",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/altessproduction/ASS-ID_FM1"
+  },
+  {
+    "id": "atek303",
+    "name": "ATEK303",
+    "version": "1.2",
+    "author": "Animatek",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/animatek/FM1-Animatek"
+  },
+  {
+    "id": "atlatl",
+    "name": "Skiff Atlatl",
+    "version": "1.1",
+    "author": "LIkst4",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/LIkst4/skiff-atlatl"
+  },
+  {
+    "id": "b1",
+    "name": "B1",
+    "version": "5.6",
+    "author": "Joppe Sikken (SikkenWorks)",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/SikkenWorks/B1-Drawbar-Organ"
+  },
+  {
+    "id": "b3organ",
+    "name": "B3 ORGAN",
+    "version": "0.3",
+    "author": "R-Jeb",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/R-Jeb/setBfree-fm1"
+  },
+  {
+    "id": "bb1",
+    "name": "BB1",
+    "version": "2.2",
+    "author": "Ole Big Beat / TexasRADIO",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/TexasRADIO/bb1-firmware"
+  },
+  {
+    "id": "beetle",
+    "name": "BEETLE",
+    "version": "1.8.3",
+    "author": "Joppe Sikken (SikkenWorks)",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/SikkenWorks/BEETLE"
+  },
+  {
+    "id": "beetleblue",
+    "name": "BEETLE BLUE",
+    "version": "1.3.1",
+    "author": "Joppe Sikken (SikkenWorks)",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/SikkenWorks/BEETLE-BLUE"
+  },
+  {
+    "id": "berlinan",
+    "name": "Berlinan",
+    "version": "0.5.1",
+    "author": "Jiří Píša",
+    "license": "GPL-2.0-or-later",
+    "repo": "https://github.com/jiripisa/fm1-berlinan"
+  },
+  {
+    "id": "bigorna",
+    "name": "Bigorna",
+    "version": "2026.11.12",
+    "author": "Nuno Zimas",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/nzimas/bigorna"
+  },
+  {
+    "id": "blop",
+    "name": "Blop",
+    "version": "1.1.0",
+    "author": "Obsimo",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/OSR-Experiment/OSR-1"
+  },
+  {
+    "id": "bocjuhn",
+    "name": "bocjuhn",
+    "version": "1.0.0-rc10",
+    "author": "ryuji kanagawa",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/IanP06/bocjuhn"
+  },
+  {
+    "id": "bubba",
+    "name": "Bubba Machine",
+    "version": "0.10.0-beta",
+    "author": "Erbubar23",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/Erbubar23/bubba-machine"
+  },
+  {
+    "id": "bunker",
+    "name": "Bunker Evolved",
+    "version": "1.0.0",
+    "author": "Kid Bunka",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/kidbee85-beep/bunker-evolved"
+  },
+  {
+    "id": "bytemania",
+    "name": "Bytemania",
+    "version": "1.3.1",
+    "author": "lloyd (llozd)",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/llozd/bytemania"
+  },
+  {
+    "id": "caravel",
+    "name": "Caravel",
+    "version": "0.12.0",
+    "author": "BonszaiMusic",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/bonszaimusic/caravel"
+  },
+  {
+    "id": "carnac",
+    "name": "Carnac OS",
+    "version": "0.9.6",
+    "author": "OrbVorgis",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/OwenKirby/carnac-os"
+  },
+  {
+    "id": "chipbox",
+    "name": "Chipbox",
+    "version": "1.6.1-bluetoothbanter",
+    "author": "Pasquale Barilla",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/pbarilla/chipbox"
+  },
+  {
+    "id": "choppah",
+    "name": "CHOPPAH",
+    "version": "1.3.1",
+    "author": "profikid",
+    "license": "MPL-2.0",
+    "repo": "https://github.com/profikid/fm1-break-choppah"
+  },
+  {
+    "id": "choralroot",
+    "name": "ChoralRoot",
+    "version": "0.41",
+    "author": "Quixotic7",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/Quixotic7/ChoralRootFM1"
+  },
+  {
+    "id": "chord",
+    "name": "fm1-chord",
+    "version": "0.3",
+    "author": "math0ne",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/math0ne/fm1-chord"
+  },
+  {
+    "id": "clatter",
+    "name": "CLATTER Pocket",
+    "version": "1.0.0",
+    "author": "allmyfriendsaresynths",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/clickysteve/clatter-pocket"
+  },
+  {
+    "id": "clipper",
+    "name": "Clipper",
+    "version": "1.3.1",
+    "author": "isod89",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/isod89/clipper-fm1"
+  },
+  {
+    "id": "coqui",
+    "name": "COQUÍ",
+    "version": "1.1.1",
+    "author": "saulofilho",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/saulofilho/coqui-fm1"
+  },
+  {
+    "id": "coralflower",
+    "name": "CoralFlower",
+    "version": "0.7.1",
+    "author": "FicusFicusov",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/FicusFicusov/CoralFlower"
+  },
+  {
+    "id": "cord",
+    "name": "CORD",
+    "version": "1.0.3",
+    "author": "Chase DeAnda",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/chasedeanda/cord-fm1"
+  },
+  {
+    "id": "cs1",
+    "name": "CS-1",
+    "version": "2026.10.22",
+    "author": "twochannels",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/twochannels/CS-1"
+  },
+  {
+    "id": "ctl",
+    "name": "CTL-1",
+    "version": "1.0.3",
+    "author": "charlesvestal",
+    "license": "MPL-2.0",
+    "repo": "https://github.com/charlesvestal/fm1-ctl"
+  },
+  {
+    "id": "cultbox",
+    "name": "CULTBOX",
+    "version": "1.2",
+    "author": "beatcult",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/beatcult/CULTBOX"
+  },
+  {
+    "id": "cutador",
+    "name": "Cut-A-Dor",
+    "version": "1.2.1",
+    "author": "Kid Bunka",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/kidbee85-beep/cut-a-dor-release"
+  },
+  {
+    "id": "dark1",
+    "name": "DARK-1",
+    "version": "1.0.6",
+    "author": "Polystellarflow",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/sparky480v/Dark-1"
+  },
+  {
+    "id": "daurade",
+    "name": "Daurade",
+    "version": "1.0.1-0bf2076",
+    "author": "delirioux",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/delirioux/daurade"
+  },
+  {
+    "id": "deepfield",
+    "name": "DEEP FIELD",
+    "version": "1.8",
+    "author": "Kyle McCann",
+    "license": "MPL-2.0",
+    "repo": "https://github.com/WisestWizard/deepfield"
+  },
+  {
+    "id": "delrio",
+    "name": "Del Rio",
+    "version": "1.0",
+    "author": "Jess Del Rio",
+    "license": "MPL-2.0",
+    "repo": "https://github.com/jsopdebeeck/fm1-delrio"
+  },
+  {
+    "id": "demake",
+    "name": "Demake",
+    "version": "0.4.24",
+    "author": "Sequencist",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/InigoHernandez/demake-synth"
+  },
+  {
+    "id": "dinghy",
+    "name": "Dinghy",
+    "version": "0.5",
+    "author": "zvenson",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/zvenson/dinghy"
+  },
+  {
+    "id": "drift",
+    "name": "DRIFT",
+    "version": "0.9.6",
+    "author": "FBNFRTG",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/FBNFRTG/drift-fm1"
+  },
+  {
+    "id": "drumlab",
+    "name": "Drumlab",
+    "version": "0.1.4-insertbluetoothpunhere",
+    "author": "pbarilla",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/pbarilla/drumlab"
+  },
+  {
+    "id": "dub",
+    "name": "DUB-1",
+    "version": "1.4.3",
+    "author": "sbegueria",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/sbegueria/fm1-dub"
+  },
+  {
+    "id": "duell",
+    "name": "DUELL",
+    "version": "1.2",
+    "author": "OSCILL/R",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/oscillr/DUELL"
+  },
+  {
+    "id": "dungeontracker",
+    "name": "Dungeon Tracker",
+    "version": "1.5",
+    "author": "Bourbon Weather",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/BourbonWX/Dungeon-Tracker"
+  },
+  {
+    "id": "dx747",
+    "name": "DX747",
+    "version": "0.1",
+    "author": "Esben von Buchwald",
+    "license": "GPL-3.0 + SDK exception",
+    "repo": "https://github.com/esbenvb/fm1-dx747"
+  },
+  {
+    "id": "echofield",
+    "name": "ECHOFIELD",
+    "version": "0.2.11",
+    "author": "PhilipsKnobs",
+    "license": "MIT",
+    "repo": "https://github.com/Philip-Bos/echofield-fm1"
+  },
+  {
+    "id": "elixir",
+    "name": "Elixir",
+    "version": "1.3.1",
+    "author": "Dan Majka",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/dmajka/elixir"
+  },
+  {
+    "id": "emb",
+    "name": "Evander's Music Box",
+    "version": "1.5.2",
+    "author": "Michail Tsakiroglou",
+    "license": "see the repository",
+    "repo": "https://github.com/MikeTsak/Evanders-Music-Box--FM-1-LARP-firmware"
+  },
+  {
+    "id": "estampie",
+    "name": "ESTAMPIE",
+    "version": "0.3.8",
+    "author": "Drew Robinson",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/ocean/estampie"
+  },
+  {
+    "id": "etch",
+    "name": "ETCH",
+    "version": "1.88",
+    "author": "SikkenWorks",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/SikkenWorks/ETCH"
+  },
+  {
+    "id": "fart",
+    "name": "Fart Machine One",
+    "version": "1.1.0",
+    "author": "adamcharleswilsonmusic-code",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/adamcharleswilsonmusic-code/Fart-Machine-One"
+  },
+  {
+    "id": "felucca8",
+    "name": "Felucca 8 Patterns",
+    "version": "1.8.3",
+    "author": "echoe",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/echoe/Felucca_8_patterns"
+  },
+  {
+    "id": "fimba",
+    "name": "FiMba-1",
+    "version": "0.7.0",
+    "author": "jadamsowers",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/jadamsowers/fm1-fimba"
+  },
+  {
+    "id": "fizz",
+    "name": "FIZZ",
+    "version": "0.12.0-beta.17",
+    "author": "Quixotic7",
+    "license": "MPL-2.0",
+    "repo": "https://github.com/Quixotic7/FIZZ"
+  },
+  {
+    "id": "flyfish",
+    "name": "Flyfish",
+    "version": "1.1.1-9abe2e8",
+    "author": "delirioux",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/delirioux/flyfish"
+  },
+  {
+    "id": "fm106",
+    "name": "FM-106",
+    "version": "1.0",
+    "author": "PatttF",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/PatttF/fm-106"
+  },
+  {
+    "id": "fm1amy",
+    "name": "fm1-amy",
+    "version": "0.1.0",
+    "author": "Dan Ellis",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/dpwe/fm1-amy"
+  },
+  {
+    "id": "fm1dock",
+    "name": "fm1-dock",
+    "version": "0.8.2",
+    "author": "joakimeriksson",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/joakimeriksson/fm1-dock"
+  },
+  {
+    "id": "fm1doom",
+    "name": "FM-1 Doom",
+    "version": "0.5",
+    "author": "zvenson",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/zvenson/fm1doom"
+  },
+  {
+    "id": "fm1gm",
+    "name": "FM1-GM",
+    "version": "1.2.0",
+    "author": "jartificer",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/jartificer/fm1-gm"
+  },
+  {
+    "id": "fm1trax",
+    "name": "FM1-TRAX",
+    "version": "0.9.5",
+    "author": "jartificer",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/jartificer/fm1-trax"
+  },
+  {
+    "id": "fmdj",
+    "name": "FMDj",
+    "version": "2026.10.22",
+    "author": "DEADACTIVE",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/DeadActive/FMDj"
+  },
+  {
+    "id": "fmel",
+    "name": "FMEL-1",
+    "version": "1.0",
+    "author": "Antonio Altea",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/AntonioAltea/fmel-1"
+  },
+  {
+    "id": "fmfam",
+    "name": "FM-FAM",
+    "version": "0.3.1",
+    "author": "David Amo",
+    "license": "MPL-2.0",
+    "repo": "https://github.com/davidamomusic/fm-fam"
+  },
+  {
+    "id": "fmini",
+    "name": "FMini-1",
+    "version": "2.5.12",
+    "author": "Ruppert",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/ruppert/fmini-1"
+  },
+  {
+    "id": "fomajam",
+    "name": "FOMAJAM",
+    "version": "0.1.12",
+    "author": "konsumer",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/konsumer/fomajam"
+  },
+  {
+    "id": "fomni",
+    "name": "FoMni",
+    "version": "0.4.1",
+    "author": "charlesvestal",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/charlesvestal/fm1-fomni"
+  },
+  {
+    "id": "frasil",
+    "name": "FRASIL",
+    "version": "3.3",
+    "author": "Styves Goupil",
+    "license": "MPL-2.0",
+    "repo": "https://github.com/styvesgoupil/frasil"
+  },
+  {
+    "id": "frodhes",
+    "name": "Frodhes",
+    "version": "0.9.11",
+    "author": "Leonardo Mirabal",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/leonardoMirabal/frodhes"
+  },
+  {
+    "id": "fumi",
+    "name": "FuMi-1",
+    "version": "1.1.0",
+    "author": "cartesive",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/cartesive/fumi-1"
+  },
+  {
+    "id": "gammawave",
+    "name": "Pocket GammaWave",
+    "version": "1.2.1-GW",
+    "author": "ShadowTune (GammaWave Audio)",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/fvalente/GammaWave-FM1"
+  },
+  {
+    "id": "gator",
+    "name": "GATOR",
+    "version": "0.6",
+    "author": "ivanvoid",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/npi3pak/fm1-gator"
+  },
+  {
+    "id": "ghoulbox",
+    "name": "GHOULBOX",
+    "version": "2.4",
+    "author": "jasonpersinger",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth"
+  },
+  {
+    "id": "golana",
+    "name": "Golana",
+    "version": "1.3",
+    "author": "Gadlele",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/Gadlele/Golana"
+  },
+  {
+    "id": "golanadz",
+    "name": "Golana DZ Edition",
+    "version": "0.1.0-beta",
+    "author": "dzwerg",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/dzwerg/Golana-DZ"
+  },
+  {
+    "id": "grimm",
+    "name": "GR!MM",
+    "version": "2.0.2",
+    "author": "GRiMMBIENT",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/GRiMMBIENT/grimm"
+  },
+  {
+    "id": "guitchordi",
+    "name": "GuitChordi",
+    "version": "0.1.0-beta.1",
+    "author": "Stoogs",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/stoogs/guitchordi"
+  },
+  {
+    "id": "guru600",
+    "name": "Guru-600",
+    "version": "1.0.2",
+    "author": "Marc Massé",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/MarcGoudy/guru-600"
+  },
+  {
+    "id": "hawkchua",
+    "name": "hawk-chua",
+    "version": "2.2.0-beta",
+    "author": "plieuwski",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/Plieuw/hawk-chua"
+  },
+  {
+    "id": "hera",
+    "name": "HERA",
+    "version": "1.1",
+    "author": "Ben Badio",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/benbadio/hera-fm1"
+  },
+  {
+    "id": "hortator",
+    "name": "Hortator",
+    "version": "1.0.1",
+    "author": "DeadActive",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/DeadActive/hortator"
+  },
+  {
+    "id": "hortator-bt",
+    "name": "Hortator (Bluetooth)",
+    "version": "1.0.1",
+    "author": "DEADACTIVE",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/deadactive/hortator"
+  },
+  {
+    "id": "hungrytravis",
+    "name": "Hungry Travis",
+    "version": "2026.11.10",
+    "author": "Trust This Mechanism",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/adamcharleswilsonmusic-code/Hungry-Travis"
+  },
+  {
+    "id": "hyp1",
+    "name": "HYP-1",
+    "version": "1.5.62",
+    "author": "RedtailWorks",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/RustyPawz/fm1-HYP1"
+  },
+  {
+    "id": "j6",
+    "name": "J6",
+    "version": "1.4.0",
+    "author": "JackieAlacrity2373",
+    "license": "MPL-2.0",
+    "repo": "https://github.com/JackieAlacrity2373/fm1-j6"
+  },
+  {
+    "id": "jam",
+    "name": "Jam Playground",
+    "version": "1.2.0",
+    "author": "Bob Perry",
+    "license": "GPL-3.0",
+    "repo": "https://github.com/BunnyOrchard/jam-playground"
+  }
+]

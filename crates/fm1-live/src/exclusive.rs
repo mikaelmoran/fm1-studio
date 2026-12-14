@@ -135,7 +135,7 @@ fn run(ring: Arc<AudioRing>, ready: &std::sync::mpsc::Sender<Result<String, Stri
     let block = wf.get_blockalign() as usize;
     let buffer = client.get_buffer_size().map_err(e)?;
 
-    let step = 44_100.0 / fmt.rate as f64;
+    let step = super::dac_resample_step(fmt.rate);
     let (mut pos, mut cur, mut next) = (0.0f64, (0.0f32, 0.0f32), (0.0f32, 0.0f32));
     let mut data: Vec<u8> = Vec::new();
     let mut fill = |n: usize, data: &mut Vec<u8>| {

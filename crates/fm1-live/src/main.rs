@@ -39,6 +39,10 @@ use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use fm1_core::{Bus, Cpu};
 use fm1_soc::{machine, machine::RAM_SIZE, Action, Soc, RAM_BASE};
 use minifb::{Key, KeyRepeat, MouseButton, MouseMode, Window, WindowOptions};
+#[cfg(target_os = "macos")]
+mod mac_studio;
+#[cfg(target_os = "macos")]
+mod midifile;
 use panel::{Ctl, ENCS, H, W};
 
 #[path = "../../fm1-emu/src/buildinfo.rs"]
@@ -107,6 +111,17 @@ struct AudioTarget {
 impl AudioTarget {
     fn new(floor: f64, now: Instant) -> AudioTarget {
         AudioTarget { ms: floor, floor, low: floor, calm_since: now, probe: None }
+    }
+
+    /// Change the requested floor without dropping already queued sound.
+    fn set_floor(&mut self, floor: f64, now: Instant) {
+        self.floor = floor;
+        self.low = floor;
+        // The queue is not discarded: lowering the target lets it drain naturally, so an
+        // explicit latency change takes effect promptly without cutting off queued sound.
+        self.ms = floor;
+        self.calm_since = now;
+        self.probe = None;
     }
 
     /// One look at the device: `underran` since the last.
@@ -740,6 +755,12 @@ fn bench(o: &Opts, ms: u64, theme: &'static panel::Theme) {
     }
     usb_audio_save(&m);
     dump_ram(&mut m);
+    if let Ok(path) = std::env::var("FM1_BENCH_LCD") {
+        if let Err(e) = std::fs::write(&path, lcd_ppm(&m.soc.lcd.fb)) {
+            eprintln!("{path}: {e}");
+            std::process::exit(1);
+        }
+    }
     if let Ok(path) = std::env::var("FM1_BENCH_PANEL") {
         let leds = m.soc.periph.led_take();
         match write_panel(&mut m, &[false; 41], &leds, &path, theme) {
@@ -790,9 +811,48 @@ struct AudioRing {
     /// Set once the firmware has produced sound (silence before that is boot).
     started: AtomicBool,
     underruns: AtomicU64,
-    /// The stream died after it had started (the exclusive one: the device unplugged or no
-    /// longer answering): the emulation goes by the clock instead.
+    /// The output stream failed: pace the machine by the clock instead of a dead device.
     dead: AtomicBool,
+}
+
+/// The emulated DAC emits one stereo frame every 544 ticks of its 24 MHz clock.
+/// Use that modeled rate for the host rather than slowing the machine to 44,100 Hz.
+const DAC_SAMPLE_RATE: f64 = 24_000_000.0 / 544.0;
+
+fn queued_audio_ms(samples: usize) -> f64 {
+    samples as f64 * 1000.0 / (2.0 * DAC_SAMPLE_RATE)
+}
+
+/// Blend RGB frames for a brief visual transition. `amount` is 0..=256.
+#[cfg(target_os = "macos")]
+fn blend_frames(out: &mut [u32], from: &[u32], to: &[u32], amount: u32) {
+    let t = amount.min(256);
+    let s = 256 - t;
+    for ((out, a), b) in out.iter_mut().zip(from).zip(to) {
+        let rb = (((a & 0xff00ff) * s + (b & 0xff00ff) * t) >> 8) & 0xff00ff;
+        let g = (((a & 0x00ff00) * s + (b & 0x00ff00) * t) >> 8) & 0x00ff00;
+        *out = rb | g;
+    }
+}
+
+/// Fade the last panel frame before the firmware is saved and restarted. Audio keeps running
+/// until the regular shutdown; cancelling by closing the window must not restart the machine.
+#[cfg(target_os = "macos")]
+fn fade_before_restart(win: &mut Window, frame: &[u32], scratch: &mut [u32]) -> bool {
+    let black = vec![0; frame.len()];
+    let start = Instant::now();
+    let duration = Duration::from_millis(180);
+    while win.is_open() && !win.is_key_down(Key::Escape) {
+        let fraction = (start.elapsed().as_secs_f64() / duration.as_secs_f64()).min(1.0);
+        blend_frames(scratch, frame, &black, (fraction * 256.0).round() as u32);
+        if win.update_with_buffer(scratch, W, H).is_err() { return false; }
+        if fraction >= 1.0 { return true; }
+    }
+    false
+}
+
+fn dac_resample_step(output_rate: u32) -> f64 {
+    DAC_SAMPLE_RATE / output_rate as f64
 }
 
 fn start_audio(ring: Arc<AudioRing>, buffer: Option<u32>) -> Result<cpal::Stream, String> {
@@ -828,11 +888,12 @@ fn start_audio(ring: Arc<AudioRing>, buffer: Option<u32>) -> Result<cpal::Stream
     Ok(stream)
 }
 
-/// The output stream: the ring's 44.1 kHz frames, resampled to the device's rate.
+/// The output stream: the modeled DAC frames, resampled to the device's rate.
 fn output_stream(dev: &cpal::Device, config: &cpal::StreamConfig, ring: Arc<AudioRing>) -> Result<cpal::Stream, String> {
     let channels = config.channels as usize;
-    let step = 44_100.0 / config.sample_rate.0 as f64; // source frames per output frame
+    let step = dac_resample_step(config.sample_rate.0); // source frames per output frame
     let (mut pos, mut cur, mut next) = (0.0f64, (0.0f32, 0.0f32), (0.0f32, 0.0f32));
+    let error_ring = ring.clone();
     dev.build_output_stream(
         config,
         move |out: &mut [f32], _| {
@@ -853,18 +914,27 @@ fn output_stream(dev: &cpal::Device, config: &cpal::StreamConfig, ring: Arc<Audi
                 }
                 let f = pos as f32;
                 let (l, r) = (cur.0 + (next.0 - cur.0) * f, cur.1 + (next.1 - cur.1) * f);
-                for (c, s) in frame.iter_mut().enumerate() {
-                    *s = if c % 2 == 0 { l } else { r };
-                }
+                write_output_frame(frame, l, r);
             }
             if starved && ring.started.load(Ordering::Relaxed) {
                 ring.underruns.fetch_add(1, Ordering::Relaxed);
             }
         },
-        |e| eprintln!("audio: {e}"),
+        move |e| { eprintln!("audio: {e}"); error_ring.dead.store(true, Ordering::Relaxed); },
         None,
     )
     .map_err(|e| e.to_string())
+}
+
+/// A mono device needs both sides of the synth; multi-channel devices get stereo pairs.
+fn write_output_frame(frame: &mut [f32], left: f32, right: f32) {
+    if frame.len() == 1 {
+        frame[0] = (left + right) * 0.5;
+    } else {
+        for (channel, sample) in frame.iter_mut().enumerate() {
+            *sample = if channel % 2 == 0 { left } else { right };
+        }
+    }
 }
 
 /// --flash: the flash chip back to its file; and how many erases / programs it saw
@@ -1541,6 +1611,7 @@ env: FM1_BENCH_KEYS='T:PLAY,T:PLAY^,T:C4@100,T:e0:+3,T:pot:512,T:mHEX'  scripted
                          bytes into the DIN jack; @FILE: the script from a file)
      FM1_BENCH_WAV=FILE    --bench: the audio (44.1 kHz stereo s16le, no header)
      FM1_BENCH_PANEL=FILE  --bench: the panel at the end (PPM)
+     FM1_BENCH_LCD=FILE    --bench: the 240x240 display at the end (PPM)
      FM1_BENCH_FRAMES=DIR[,MS]  --bench: a film: the panel every MS ms (40) as DIR/000000.ppm..., and
                            DIR/audio.raw from the boot (tools/film.py turns them into a video)
      FM1_DUMPRAM=FILE      --bench, --shot: the 1 MiB of RAM at the end
@@ -1767,6 +1838,7 @@ fn main() {
     let status = Arc::new(Mutex::new(String::from("booting")));
     let quit = Arc::new(AtomicBool::new(false));
     let (tx, rx) = mpsc::channel::<Action>();
+    let (_latency_tx, latency_rx) = mpsc::channel::<f64>();
     // the MIDI inputs, through the controller profile (--map) to the panel and the MIDI IN jack
     // (the profiles are the FM-1's panel: an SMK-37 firmware takes MIDI as it comes)
     let names = midi_input_names(&o);
@@ -1809,6 +1881,7 @@ fn main() {
             let mut underruns_seen = 0u64;
             let mut audio_lost = false;
             while !quit.load(Ordering::Relaxed) {
+                while let Ok(floor) = latency_rx.try_recv() { target.set_floor(floor, Instant::now()); }
                 while let Ok(a) = rx.try_recv() {
                     m.soc.periph.apply(&a);
                 }
@@ -1820,7 +1893,7 @@ fn main() {
                 if real - emu_ms > 250.0 {
                     offset_ms += real - emu_ms - LEAD_MS; // too far behind: resync, do not race
                 }
-                let buffered = ring.q.lock().unwrap().len() as f64 / 88.2;
+                let buffered = queued_audio_ms(ring.q.lock().unwrap().len());
                 // an underrun: a little more queued from now on; a calm while: a little less
                 let u = ring.underruns.load(Ordering::Relaxed);
                 target.update(u > underruns_seen, Instant::now());
@@ -1862,7 +1935,7 @@ fn main() {
                     let mut q = ring.q.lock().unwrap();
                     q.extend(m.soc.periph.audio.drain(..));
                     ring.started.store(true, Ordering::Relaxed);
-                    let cap = 44_100 * 2 / 4; // 250 ms
+                    let cap = DAC_SAMPLE_RATE.round() as usize * 2 / 4; // 250 ms
                     if q.len() > cap {
                         let extra = q.len() - cap;
                         q.drain(..extra);
@@ -1883,7 +1956,7 @@ fn main() {
                 if last_stat.elapsed() >= Duration::from_millis(500) {
                     let e = m.soc.periph.ms();
                     let speed = (e - stat_emu) as f64 / stat_wall.elapsed().as_secs_f64() / 1000.0;
-                    let buffered = ring.q.lock().unwrap().len() as f64 / 88.2;
+                    let buffered = queued_audio_ms(ring.q.lock().unwrap().len());
                     *status.lock().unwrap() = format!(
                         "{:.2}x real time | {} MHz | audio {:.0} ms queued (target {:.0}), {} underruns{}",
                         speed, m.soc.periph.hz / 1_000_000, buffered, target.ms, ring.underruns.load(Ordering::Relaxed),
@@ -1924,13 +1997,24 @@ fn main() {
             return;
         }
     };
-    win.set_target_fps(60);
+    #[cfg(target_os = "macos")]
+    let studio = mac_studio::Studio::attach(win.get_window_handle());
+    // Poll the Mac keyboard twice as often as the panel is redrawn. Input does not need to
+    // wait for a 60 Hz frame, while the expensive panel rasterization stays at 60 Hz.
+    win.set_target_fps(if cfg!(target_os = "macos") { 120 } else { 60 });
     if let Some((x, y)) = at {
         win.set_position(x, y);
     }
     let mut fit = fit::Fit::new(W, H);
-    let base = panel::base(theme);
+    #[allow(unused_mut)]
+    let mut theme = theme;
+    #[allow(unused_mut)]
+    let mut base = panel::base(theme);
     let mut buf = vec![0u32; W * H];
+    #[cfg(target_os = "macos")]
+    let (mut transition_from, mut transition_buf) = (vec![0u32; W * H], vec![0u32; W * H]);
+    #[cfg(target_os = "macos")]
+    let mut transition_at = if studio.is_some() { Some(Instant::now()) } else { None };
     let mut fb = Vec::new();
     let mut down = [false; 41];
     let mut enc_clicks = [0i32; 7];
@@ -1941,6 +2025,7 @@ fn main() {
     let mut mouse_vel = 0u8;                    // the key under the mouse: how hard (its height; lower = harder)
     let (mut last_y, mut drag_acc) = (0f32, 0f32);
     let mut last_title = Instant::now();
+    let mut last_panel_draw = Instant::now() - Duration::from_millis(16);
     // the controller: its labels over the panel, MIDI learn, the keys' mode
     let mut labels = false;
     let mut right_was = false;
@@ -1960,7 +2045,48 @@ fn main() {
 
     // F4 picked another firmware: what to start once this run has ended
     let mut next: Option<Vec<String>> = None;
+    #[cfg(target_os = "macos")]
+    let mut next_strict: Option<bool> = None;
+    #[cfg(target_os = "macos")]
+    let mut live_latency = o.latency_ms;
+    #[cfg(target_os = "macos")]
+    let mut midi_file = midifile::Player::default();
     while win.is_open() && !win.is_key_down(Key::Escape) && next.is_none() {
+        #[cfg(target_os = "macos")]
+        if let Some(change) = studio.as_ref().and_then(|s| s.next()) {
+            match change {
+                mac_studio::Change::Live { theme: new_theme, latency } => {
+                    if !std::ptr::eq(theme, new_theme) {
+                        if transition_at.is_some() { transition_from.copy_from_slice(&transition_buf); }
+                        else { transition_from.copy_from_slice(&buf); }
+                        theme = new_theme; base = panel::base(theme); transition_at = Some(Instant::now());
+                    }
+                    if live_latency != latency { live_latency = latency; let _ = _latency_tx.send(latency); }
+                }
+                mac_studio::Change::MidiAnalyze { path } => {
+                    let route = midifile::recommended(o.fwsc.as_deref());
+                    match midifile::analyze(&path, route) {
+                        Ok(info) => {
+                            let mode = match info.route { midifile::Routing::AutoStock => "auto_stock", midifile::Routing::AutoFour => "auto_four", _ => "original" };
+                            let json = serde_json::json!({ "path": path.to_string_lossy(), "tracks": info.tracks, "notes": info.notes, "map": info.map, "mode": mode, "sysex": info.has_sysex });
+                            if let Some(s) = &studio { s.show_midi_analysis(&json.to_string()); }
+                        }
+                        Err(e) => { if let Some(s) = &studio { s.show_error(&e); } }
+                    }
+                }
+                mac_studio::Change::MidiStart { path, route } => {
+                    match midi_file.start(&path, route, tx.clone()) {
+                        Ok(()) => say(format!("MIDI spelar: {}", path.file_name().unwrap_or_default().to_string_lossy()), &mut note, &mut note_at),
+                        Err(e) => { if let Some(s) = &studio { s.show_error(&e); } say(e, &mut note, &mut note_at); }
+                    }
+                }
+                mac_studio::Change::MidiStop => { midi_file.stop(); say("MIDI stoppad".into(), &mut note, &mut note_at); }
+                mac_studio::Change::Restart(args, strict) => {
+                    if fade_before_restart(&mut win, &buf, &mut transition_buf) { next = Some(args); next_strict = Some(strict); }
+                    break;
+                }
+            }
+        }
         let turn = |i: usize, clicks: i32, enc_clicks: &mut [i32; 7], turning: &mut [u32; 8]| {
             enc_clicks[i] += clicks;
             turning[i] = 10;
@@ -1968,6 +2094,9 @@ fn main() {
         };
 
         // ---- mouse
+        #[cfg(target_os = "macos")]
+        let pos = if let Some(s) = &studio { s.mouse() } else { mouse_pos(&win).map(|(x, y)| fit.to_panel(x, y)) };
+        #[cfg(not(target_os = "macos"))]
         let pos = mouse_pos(&win).map(|(x, y)| fit.to_panel(x, y));
         let pressed = win.get_mouse_down(MouseButton::Left);
         if let Some((mx, my)) = pos {
@@ -2162,19 +2291,19 @@ fn main() {
                 Key::Up => turn(1, 1, &mut enc_clicks, &mut turning),
                 Key::Comma => turn(2, -1, &mut enc_clicks, &mut turning),
                 Key::Period => turn(2, 1, &mut enc_clicks, &mut turning),
-                Key::F4 => next = open_another(),
+                Key::F4 if std::env::var_os("FM1_STUDIO_MANAGED").is_none() => next = open_another(),
                 _ => {}
             }
         }
         if win.is_key_pressed(Key::F3, KeyRepeat::No) {
             toggle_record(&recorder, &o.name);
         }
-        for t in turning.iter_mut() {
-            *t = t.saturating_sub(1);
-        }
-
-        // ---- draw
-        {
+        let draw_due = last_panel_draw.elapsed() >= Duration::from_millis(16);
+        if draw_due {
+            last_panel_draw = Instant::now();
+            for t in turning.iter_mut() {
+                *t = t.saturating_sub(1);
+            }
             // the emulator thread waits on this lock to publish a frame: copy, then draw unlocked
             fb.clone_from(&lcd.lock().unwrap());
             let lit = *leds.lock().unwrap();
@@ -2185,16 +2314,27 @@ fn main() {
             }
             let st = panel::State { lcd: &fb, enc_clicks: &enc_clicks, pot, down: &shown_down, leds: &lit, turning: &turning };
             panel::draw(&mut buf, &base, &st, theme);
+            if labels && control.on {
+                control.draw_labels(&mut buf);
+            }
+            if let Some(w) = recorder.lock().unwrap().as_ref() {
+                let s = w.frames / DAC_SAMPLE_RATE.round() as u64;
+                panel::text(&mut buf, (W - 90) as f32, 12.0, &format!("REC {}:{:02}", s / 60, s % 60), 2, 0xff5050);
+            }
         }
-        if labels && control.on {
-            control.draw_labels(&mut buf);
-        }
-        if let Some(w) = recorder.lock().unwrap().as_ref() {
-            let s = w.frames / 44_100;
-            panel::text(&mut buf, (W - 90) as f32, 12.0, &format!("REC {}:{:02}", s / 60, s % 60), 2, 0xff5050);
-        }
+        #[cfg(target_os = "macos")]
+        let display = if let Some(at) = transition_at {
+            let progress = (at.elapsed().as_secs_f64() / 0.22).min(1.0);
+            // Smoothstep makes the transition start and end gently.
+            let smooth = progress * progress * (3.0 - 2.0 * progress);
+            blend_frames(&mut transition_buf, &transition_from, &buf, (smooth * 256.0).round() as u32);
+            if progress >= 1.0 { transition_at = None; }
+            &transition_buf[..]
+        } else { &buf[..] };
+        #[cfg(not(target_os = "macos"))]
+        let display = &buf[..];
         let (ww, wh) = if cfg!(windows) { win.get_size() } else { (W, H) };
-        let (frame, fw, fh) = fit.frame(&buf, ww, wh);
+        let (frame, fw, fh) = fit.frame(display, ww, wh);
         if win.update_with_buffer(frame, fw, fh).is_err() {
             break;
         }
@@ -2211,6 +2351,8 @@ fn main() {
             last_title = Instant::now();
         }
     }
+    #[cfg(target_os = "macos")]
+    midi_file.stop();
     quit.store(true, Ordering::Relaxed);
     let _ = emu.join();
     // the window closed while recording: the file keeps what was played, with its length
@@ -2227,6 +2369,8 @@ fn main() {
         drop(win);
         drop(_midi);
         drop(_stream);
+        #[cfg(target_os = "macos")]
+        if let Some(strict) = next_strict { if strict { std::env::set_var("FM1_STRICT", "1"); } else { std::env::remove_var("FM1_STRICT"); } }
         restart(&args);
     }
 }
@@ -2241,7 +2385,7 @@ fn toggle_record(rec: &Mutex<Option<wav::Wav>>, name: &str) {
             Ok(p) => eprintln!("recorded {}", p.display()),
             Err(e) => eprintln!("recording: {e}"),
         },
-        None => match wav::Wav::create(name) {
+        None => match wav::Wav::create_at_rate(name, DAC_SAMPLE_RATE.round() as u32) {
             Ok(w) => {
                 eprintln!("recording to {} (F3 stops)", w.path.display());
                 *rec.lock().unwrap() = Some(w);
@@ -2436,6 +2580,53 @@ fn window_smk(o: &Opts, tx: &mpsc::Sender<Action>, lcd: &Mutex<Vec<u16>>, leds: 
 mod tests {
     use super::AudioTarget;
     use std::time::{Duration, Instant};
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn visual_fade_has_exact_endpoints_and_blends_channels() {
+        let from = [0x102030, 0xffffff];
+        let to = [0x90a0b0, 0x000000];
+        let mut out = [0; 2];
+        super::blend_frames(&mut out, &from, &to, 0);
+        assert_eq!(out, from);
+        super::blend_frames(&mut out, &from, &to, 256);
+        assert_eq!(out, to);
+        super::blend_frames(&mut out, &from, &to, 128);
+        assert_eq!(out, [0x506070, 0x7f7f7f]);
+    }
+
+    #[test]
+    fn audio_queue_uses_the_same_clock_as_the_emulated_dac() {
+        let frames = fm1_soc::Periph::audio_frames_at(5440 * 100, 240_000_000) as usize;
+        assert_eq!(frames, 100);
+        let ms = super::queued_audio_ms(frames * 2);
+        assert!((ms - (5440.0 * 100.0 / 240_000.0)).abs() < 1e-9);
+        for output_rate in [44_100, 48_000, 96_000] {
+            assert!((super::dac_resample_step(output_rate) * output_rate as f64 - super::DAC_SAMPLE_RATE).abs() < 1e-8);
+        }
+    }
+
+    #[test]
+    fn changing_latency_keeps_queued_audio_and_adapts_smoothly() {
+        let now = Instant::now();
+        let mut target = AudioTarget::new(25.0, now);
+        target.set_floor(12.0, now);
+        assert_eq!((target.floor, target.low, target.ms), (12.0, 12.0, 12.0));
+        target.update(false, now + Duration::from_secs(10));
+        assert_eq!(target.ms, 12.0);
+        target.set_floor(50.0, now + Duration::from_secs(11));
+        assert_eq!((target.floor, target.low, target.ms), (50.0, 50.0, 50.0));
+    }
+
+    #[test]
+    fn mono_output_preserves_both_stereo_channels() {
+        let mut mono = [0.0];
+        super::write_output_frame(&mut mono, 0.0, 0.8);
+        assert_eq!(mono, [0.4]);
+        let mut stereo = [0.0; 2];
+        super::write_output_frame(&mut stereo, -0.5, 0.75);
+        assert_eq!(stereo, [-0.5, 0.75]);
+    }
 
     /// The target over a run: `needs` ms keep the device fed; each look is a second apart.
     fn run(t: &mut AudioTarget, t0: Instant, from_s: u64, to_s: u64, needs: f64) -> Vec<f64> {

@@ -2209,7 +2209,7 @@ mod tests {
             Some(JitMem { ram: self.data.as_mut_ptr(), ram_base: 0, ram_len: self.window, ram_code: self.flags.as_ptr(), xip, xip_base, xip_len })
         }
     }
-    fn op(fast: Fast) -> BOp { BOp { fast, len: 2, careful: false, pair_head: false, glue: false } }
+    fn op(fast: Fast) -> BOp { BOp { fast, len: 2, careful: false, pair_head: false, glue: false, cost: [0; 3] } }
     fn hot(j: &mut Jit, id: usize, pc: u32, ops: &[BOp], mem: &JitMem) -> *const u8 {
         for _ in 0..HOT { j.entry::<Memory>(id, ops, &[], None, pc, mem, true, false); }
         j.entry::<Memory>(id, ops, &[], None, pc, mem, true, false).unwrap().code
@@ -2483,7 +2483,7 @@ mod tests {
             let _ = e.exec_fast_paired(&mut reference, head, true, 2);
             let pc = e.exec_fast_paired(&mut reference, tail, false, 4).unwrap_or(4);
             // the pair alone: it fits a limit of 2, not 1
-            let swap = BOp { fast: Fast::Swap { idx: 0 }, len: 4, careful: true, pair_head: true, glue: false };
+            let swap = BOp { fast: Fast::Swap { idx: 0 }, len: 4, careful: true, pair_head: true, glue: false, cost: [0; 3] };
             for _ in 0..HOT { jit.entry::<Memory>(id, &[swap], &[(head, tail, 2)], None, 0, &mem, true, false); }
             let code = jit.entry::<Memory>(id, &[swap], &[(head, tail, 2)], None, 0, &mem, true, false).unwrap().code;
             id += 1;

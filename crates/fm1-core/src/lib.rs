@@ -21,6 +21,7 @@ use fm1_isa::{DecodeError, Instruction};
 /// not silently widen into a word read of a peripheral register.
 #[cfg(native_jit)]
 mod jit;
+mod pi32v2_exec;
 #[cfg(all(native_jit, target_arch = "aarch64"))]
 mod jit_a64;
 #[cfg(all(native_jit, target_arch = "x86_64"))]
@@ -102,6 +103,12 @@ pub trait Bus {
     /// Interrupts may have just been unmasked (`sti`, `icfg = R`): with one pending, the run
     /// loop must look before the next instruction, as it does after a slow-path instruction.
     fn irq_window(&mut self) {}
+    /// `swi n`: software interrupt n (0..7) is requested, IRQ 120 + n, pending in the interrupt
+    /// controller's software latch until it is taken and acknowledged. False: the bus has no
+    /// interrupt controller (the instruction is then unsupported).
+    fn swi(&mut self, _n: u32) -> bool {
+        false
+    }
     /// The run loop must look before the next instruction, as it does after an instruction off
     /// the micro-op paths: `rti` (the SoC keeps "in an ISR" for its idle skipping, updated there).
     fn service(&mut self) {}
@@ -254,6 +261,9 @@ pub struct Cpu {
     /// first instruction's register results are held here, (values, the bits it wrote), and
     /// committed after the second has run: where both write, the first's value stays.
     pub pair_pending: Option<([u32; 16], [u32; 16])>,
+    /// The bits of each register the last pi32v2-isa form wrote (`pi32v2_exec`): its writes for a
+    /// dual-issue pair's rule, also where it wrote a register's old value back.
+    pub pi_wrote: [u32; 16],
     /// Name of the last class with no semantics (halt reason).
     pub stuck_on: Option<&'static str>,
     /// `R = #h` rows not found in the observed-encoding table.
@@ -1001,7 +1011,8 @@ impl Cpu {
                     n += 1;
                     if COST {
                         let at = next_pc - op.len as u32;
-                        bus.add_ticks((op_cost8(&op.fast, op.len, pc != next_pc, pc < at) - 1) as u64);
+                        let cost = if pc == next_pc { op.cost[0] } else if pc < at { op.cost[2] } else { op.cost[1] };
+                        bus.add_ticks((cost as u64) - 1);
                     }
                 } else {
                     sync!();
@@ -1029,7 +1040,7 @@ impl Cpu {
                                     op_cost8(&head, hlen, pc != mid, pc < at)
                                 }
                             }
-                            f => op_cost8(&f, op.len, pc != next_pc, pc < at),
+                            _ => u32::from(if pc == next_pc { op.cost[0] } else if pc < at { op.cost[2] } else { op.cost[1] }),
                         };
                         bus.add_ticks(c.saturating_sub(k) as u64);
                     }
@@ -1416,7 +1427,8 @@ impl Cpu {
             let slot = self.fetch_at(bus, p)?;
             let l = self.icache[slot];
             let Some(f) = l.fast else { break };
-            let mut op = BOp { fast: f, len: l.len, careful: l.careful, pair_head: l.pair_head, glue: false };
+            let mut op = BOp { fast: f, len: l.len, careful: l.careful, pair_head: l.pair_head, glue: false,
+                cost: [op_cost8(&f, l.len, false, false) as u16, op_cost8(&f, l.len, true, false) as u16, op_cost8(&f, l.len, true, true) as u16] };
             let q = p + l.len as u32;
             glued = false;
             // (a head whose flags are read later keeps the careful path: the JITs do not set them)
@@ -1434,7 +1446,7 @@ impl Cpu {
                             // second first (`exec_careful_op`; careful, the compilers keep away)
                             self.swaps.push((f, tf, l.len));
                             let idx = self.swaps.len() as u32 - 1;
-                            self.bops.push(BOp { fast: Fast::Swap { idx }, len: l.len + t.len, careful: true, pair_head: true, glue: false });
+                            self.bops.push(BOp { fast: Fast::Swap { idx }, len: l.len + t.len, careful: true, pair_head: true, glue: false, cost: [0; 3] });
                             p = q + t.len as u32;
                             instructions += 2;
                             if tf.may_jump() {
@@ -1652,6 +1664,12 @@ impl Cpu {
             let part = head_part(x.pre.syntax);
             let dest = head_dest(&insn, &x.pre);
             self.pair_hold(before, l.fast, part, dest);
+            // a pi32v2-isa form says what it wrote: that, not what changed
+            if x.pre.route == ROUTE_PI {
+                if let Some((_, wrote)) = self.pair_pending.as_mut() {
+                    *wrote = self.pi_wrote;
+                }
+            }
         }
         res
     }
@@ -1713,6 +1731,8 @@ impl Cpu {
         self.ie = v & 0x200 != 0;
     }
     fn set_sreg(&mut self, n: &str, v: u32) {
+        // Return addresses are stored as aligned addresses on the device.
+        let v = if matches!(n, "reti" | "rete" | "retx") { v & RETS_MASK } else { v };
         if n == "psr" {
             self.flags = v & 0xf;
         }
@@ -3484,6 +3504,18 @@ impl Cpu {
                 }
             }
 
+            ROUTE_PI => {
+                let k = fm1_isa::pi32v2_table::index_of(insn.entry).expect("a pi32v2-isa form");
+                match pi32v2_exec::run(self, bus, k, insn.raw, next_pc) {
+                    Some(Ok(pi32v2_exec::Done::Next)) => {}
+                    Some(Ok(pi32v2_exec::Done::Jump(t))) => jumped = Some(t),
+                    Some(Err(e)) => return Err(e),
+                    None => {
+                        self.stuck_on = Some(name);
+                        return Err(CoreError::Unsupported { name, pc: self.pc, raw: insn.raw });
+                    }
+                }
+            }
             ROUTE_FPU => {
                 let (op, d, a, b) = decode_fpu(insn.raw);
                 let (x, y) = (self.regs[a as usize], self.regs[b as usize]);
@@ -3931,6 +3963,104 @@ static PAIR_OP_PAIR_RAW: fm1_isa::IsaEntry = fm1_isa::IsaEntry {
 /// and `block_end` both decode through here, so a block's size counts the same instructions
 /// the core executes.
 fn decode_any(win: u64, pc: u32) -> Result<fm1_isa::Instruction, fm1_isa::DecodeError> {
+    // These encodings are known to be shadowed by overly broad legacy classes.
+    // Keep the legacy fast paths for all other instructions.
+    let dsp = matches!(win & 0xfffe, 0xe428 | 0xf428 | 0xe42a | 0xf42a | 0xe432 | 0xf432)
+        || matches!(win & 0xfffc, 0xe400 | 0xf400 | 0xe41c | 0xf41c);
+    if win & 0xfff0 == 0x00a0 || win & 0x1ffff == 0x1ff80
+        || matches!(win & 0xffff, 0xe1d4 | 0xf1d4 | 0xe940 | 0x0480 | 0x04c0) || dsp
+        || win & 0xffff_ffff == 0x8000_e950 || win & 0x1fff0 == 0xffa0
+        || matches!((win >> 8) & 0xff, 0xe4 | 0xe5 | 0xf4 | 0xf5)
+        || matches!(win & 0xfff0, 0xe9e0 | 0xec60 | 0xece0 | 0xed60 | 0xede0)
+        || win & 0xffff == 0xee64
+    {
+        if let Some(k) = pi32v2_exec::decode(win) {
+            let form = &fm1_isa::pi32v2_table::FORMS[k];
+            // These specific forms were compared with recorded FM-1 inputs and outputs;
+            // keep other forms on the established decoder even if their prefix overlaps.
+            if matches!(form.id,
+                  "add.rhrhi"
+                | "add.rhrhi.p"
+                | "add.rhrhrh"
+                | "add.rhrhrh.p"
+                | "add.rrre"
+                | "add.rrre.p"
+                | "addsub.pqq.sat"
+                | "addsub.rhrhi.mode"
+                | "addsub.rhrhi.mode.p"
+                | "addsub.rhrhi.sat"
+                | "addsub.rhrhi.sat.p"
+                | "alls.le.rrr.v"
+                | "lsl.v.rri.p"
+                | "lsl.v.rrr.p"
+                | "lsr.v.rrr.p"
+                | "madd.rrhi.ssat.p"
+                | "madd.rrhi.usat"
+                | "madd.rrhi.usat.p"
+                | "msub.rrhi.ssat.p"
+                | "msub.rrhi.usat.p"
+                | "mul.rhrhrhe"
+                | "mul.rrhi.ssat.p"
+                | "mul.rrhi.usat"
+                | "mul.rrhi.usat.p"
+                | "negs.rhrh"
+                | "smin.v.rrr.p"
+                | "sub.rhrhi"
+                | "sub.rhrhi.p"
+                | "sub.rhrhrh.p"
+                | "sub.rrre.p"
+                | "umax.v.rrr.p"
+                | "umin.v.rrr.p"
+                | "unpackb.u.pr"
+                | "unpackb.u.pr.p"
+                | "xchg.rhrhr.p"
+                | "xchg.v.rrr.p"
+                | "add.rhrhrhe"
+                | "lsl.rhrhi"
+                | "lsl.v.rrr"
+                | "lsr.rri.vb.p"
+                | "lsr.v.rri"
+                | "madd.mem1.w.r.u"
+                | "madd.mem2.hw.i.u"
+                | "madd.mem2.ww.i.s"
+                | "madd.mem2.ww.i.u"
+                | "madd.mul2.prhrhi.ssat"
+                | "madd.mul4.m.prr.p"
+                | "madd.mul4.u.prr.p"
+                | "madd.rrhrhe"
+                | "msub.mem2.hw.i.u"
+                | "msub.mem2.ww.i.u"
+                | "msub.rrhi.usat"
+                | "msub.rrhrhe"
+                | "mts0.prr.p"
+                | "mul.mem2.hw.i.s"
+                | "mul.rrhi.ssat"
+                | "mul2.prhrhi.ssat.p"
+                | "mul4.m.pri"
+                | "mul4.m.pri.p"
+                | "mul4.m.prr"
+                | "mul4.m.prr.p"
+                | "mul4.u.prr"
+                | "pack.rrhrh"
+                | "pack.rrhrh.p"
+                | "packb.rp.p"
+                | "packb.rpe"
+                | "shl3.v.rri.p"
+                | "smin.v.rrr"
+                | "sub.rhrhrh"
+                | "subadd.rrhrhrhrh.usat.x2"
+                | "xchg.rhrhr.sat.p"
+                | "xchg.v.rrr"
+            ) || matches!(form.base_id(), "swi" | "gotoss.xl" | "cycc.pi" | "bc.cs"
+                | "pop.srl" | "push.srl" | "pop.srmask" | "ld.w.npc"
+                | "abs.v.rr" | "negs.v.rr" | "negs.rr" | "align8.rrr"
+                | "align16.rrr" | "align24.rrr" | "xchg.rrr.sat.v") {
+                let entry = &fm1_isa::pi32v2_table::ENTRIES[k];
+                let len_mask = (1u64 << (8 * entry.len as u32)) - 1;
+                return Ok(fm1_isa::Instruction { addr: pc, raw: win & len_mask, entry });
+            }
+        }
+    }
     // the add / subtract-with-carry family before the table: its corpus classes fit only
     // the registers the corpora used (see carry_op_raw)
     let decoded = match carry_op_raw(win) {
@@ -4050,7 +4180,19 @@ fn decode_any(win: u64, pc: u32) -> Result<fm1_isa::Instruction, fm1_isa::Decode
         Err(_) if matches!(win & 0xffff, 0xe1c4 | 0xf1c4) && win & 0x0e00_0000 == 0 => {
             raw(if win & 0xffff == 0xf1c4 { &ROT_PAIR_CRAW } else { &ROT_CRAW })
         }
-        Err(e) => Err(e),
+        Err(e) => {
+            // Preserve all existing fast decoders. New coverage is used only for a word no
+            // existing path can execute, and does not silently approximate system transitions.
+            if let Some(k) = pi32v2_exec::decode(win) {
+                let form = &fm1_isa::pi32v2_table::FORMS[k];
+                if !matches!(form.base_id(), "rte" | "rtx" | "rtns" | "rtss" | "rthw" | "wfe" | "sevl" | "sevg") {
+                    let entry = &fm1_isa::pi32v2_table::ENTRIES[k];
+                    let len_mask = if entry.len >= 8 { u64::MAX } else { (1u64 << (8 * entry.len as u32)) - 1 };
+                    return Ok(fm1_isa::Instruction { addr: pc, raw: win & len_mask, entry });
+                }
+            }
+            Err(e)
+        }
     }
 }
 
@@ -5040,6 +5182,34 @@ mod tests {
     }
 
     #[test]
+    fn measured_noops_preserve_registers_and_flags_in_step_and_block_paths() {
+        struct Xip(FlatRam);
+        impl Bus for Xip {
+            fn read8(&mut self, a: u32) -> u8 { self.0.read8(a & 0xffff) }
+            fn read16(&mut self, a: u32) -> u16 { self.0.read16(a & 0xffff) }
+            fn read32(&mut self, a: u32) -> u32 { self.0.read32(a & 0xffff) }
+            fn write8(&mut self, a: u32, v: u8) { self.0.write8(a & 0xffff, v) }
+            fn write16(&mut self, a: u32, v: u16) { self.0.write16(a & 0xffff, v) }
+            fn write32(&mut self, a: u32, v: u32) { self.0.write32(a & 0xffff, v) }
+            fn next_tick_due(&self) -> bool { false }
+        }
+        for word in 0x45u8..=0x48 {
+            for how in ["step", "block"] {
+                let mut bytes = vec![0u8; 0x10000]; bytes[0] = word;
+                let mut ram = Xip(FlatRam::new(bytes));
+                let mut cpu = Cpu::new(0x0200_0000);
+                for i in 0..16 { cpu.regs[i] = 0x1020_3040u32.wrapping_add(i as u32); }
+                cpu.flags = 0b1010;
+                let before = (cpu.regs, cpu.flags, cpu.sp);
+                if how == "step" { cpu.step(&mut ram).unwrap(); }
+                else { let (n, _) = cpu.run_fast(&mut ram, 1).unwrap(); assert_eq!(n, 1, "{word:02x} {how}"); }
+                assert_eq!((cpu.regs, cpu.flags, cpu.sp), before, "{word:02x} {how}");
+                assert_eq!(cpu.pc, 0x0200_0002, "{word:02x} {how}");
+            }
+        }
+    }
+
+    #[test]
     fn goto_rel_jumps() {
         // `04 81` = goto +2 (from entry 0)
         let mut ram = FlatRam::new(vec![0x04, 0x81, 0, 0, 0u8, 0, 0, 0, 0, 0, 0, 0]);
@@ -5084,12 +5254,12 @@ mod tests {
     }
     #[test]
     fn unsupported_class_halts() {
-        // `a0 00` = swi 0 — no semantics yet; must halt, not nop-slide
-        let mut ram = FlatRam::new(vec![0xa0, 0x00, 0, 0, 0, 0, 0, 0]);
+        // `21 00` = syscall — no semantics (pi32v2-isa has no model of it either); must halt, not nop-slide
+        let mut ram = FlatRam::new(vec![0x21, 0x00, 0, 0, 0, 0, 0, 0]);
         let mut cpu = Cpu::new(0);
         match cpu.step(&mut ram) {
             Err(CoreError::Unsupported { name, .. }) => {
-                assert_eq!(name, "swi_i");
+                assert_eq!(name, "syscall");
             }
             other => panic!("expected Unsupported, got {other:?}"),
         }
@@ -5397,6 +5567,30 @@ mod tests {
         assert!(never.is_empty(), "sets_flags says these write the flags, exec_fast never changed them: {never:#?}");
     }
 
+    /// The same through `gotoss` (a pi32v2-isa form with no micro-op): its target is followed too.
+    #[test]
+    fn flags_read_after_a_gotoss_keep_the_add_careful() {
+        let mut mem = vec![0u8; 0x100];
+        mem[..0x12].copy_from_slice(&[
+            0xb4, 0xe0, 0x00, 0x00, // 0x00 r0 = r0 + r0
+            0x80, 0xff, 0x05, 0x00, 0x00, 0x00, // 0x04 gotoss +4 (0x0e)
+            0xb4, 0xe0, 0x00, 0x00, // 0x0a r0 = r0 + r0
+            0x64, 0xe0, 0x00, 0x15, // 0x0e r1 = psr
+        ]);
+        let mut bus = FlatRam::new(mem);
+        assert!(flags_read_later(&mut bus, 0x04), "the psr read at gotoss's target reads them");
+        let mut cpu = Cpu::new(0);
+        let slot = cpu.fetch(&mut bus).unwrap();
+        assert!(cpu.icache[slot].flags_live && cpu.icache[slot].careful, "the add stays on the careful path");
+        // run: r1 = Z, C and V of 0x80000000 + 0x80000000
+        let mut cpu = Cpu::new(0);
+        cpu.regs[0] = 0x8000_0000;
+        for _ in 0..3 {
+            cpu.step(&mut bus).unwrap();
+        }
+        assert_eq!((cpu.pc, cpu.regs[1] & 15), (0x12, 7));
+    }
+
     #[test]
     fn pair_head_and_not_shifted_runs() {
         // `94 f1 13 13` r1 = r1 & ~(1 << r3) #, then a nop (DUELL 0.2.20, when HOME is pressed):
@@ -5496,7 +5690,8 @@ mod tests {
         for _ in 0..3 {
             cpu.step(&mut ram).unwrap();
         }
-        assert_eq!(cpu.regs[2], 0x0201_2345, "r2 = reti");
+        // (reti keeps bits 26..1 of what is written to it, as an FM-1)
+        assert_eq!(cpu.regs[2], 0x0201_2344, "r2 = reti");
         assert_eq!(cpu.rets, 0x0200_0abc, "rets = r1");
     }
 
@@ -6231,9 +6426,14 @@ mod tests {
         assert_eq!(run_regs(&[0xde, 0xe1, 0x6d, 0x39], &[(7, 0x8000_0000), (6, 0)]).regs[3], i32::MIN as u32);
         // `de e1 01 02` r0 = r1_r0 >> 33 (u)
         assert_eq!(run_regs(&[0xde, 0xe1, 0x01, 0x02], &[(1, 0xffff_fffe), (0, 5)]).regs[0], 0x7fff_ffff);
-        // `d4 f1 05 eb` r15_r14 <c>= #i (a carry rotate, bit 27) is not the plain pair rotate: it halts
+        // `d4 f1 05 eb` r15_r14 <c>= 53 # (a carry rotate, bit 27) is not the plain pair rotate: pi32v2-isa's
+        // cycc.pi.p (pi32v2_exec), the 65-bit (C, r15_r14) rotated right (the value its model gives)
         let mut ram = FlatRam::new([0xd4, 0xf1, 0x05, 0xeb].iter().copied().chain([0; 0x3ffc]).collect());
-        assert!(Cpu::new(0).step(&mut ram).is_err());
+        let mut cpu = Cpu::new(0);
+        (cpu.regs[14], cpu.regs[15], cpu.flags) = (0x41, 0, F_C);
+        cpu.step(&mut ram).unwrap();
+        cpu.step(&mut ram).unwrap();
+        assert_eq!((cpu.regs[14], cpu.regs[15], cpu.flags), (0x0004_1800, 0, 0), "r15_r14 <c>= 53");
         // `39 e4 20 13` r1 = r2 + r3 (ssat), `39 e4 28 13` r1 = r2 - r3 (ssat)
         assert_eq!(run_regs(&[0x39, 0xe4, 0x20, 0x13], &[(2, 0x7fff_fff0), (3, 0x100)]).regs[1], 0x7fff_ffff);
         assert_eq!(run_regs(&[0x39, 0xe4, 0x20, 0x13], &[(2, 5), (3, -7i32 as u32)]).regs[1], -2i32 as u32);
@@ -6253,6 +6453,89 @@ mod tests {
         assert_eq!(run_regs(&[0x20, 0xe0, 0xff, 0x24], &[(2, 0x1234_5678)]).regs[2], 0x1234_ff78);
         // `94 e1 13 16` r1 = r1 & ~(1 << r6)
         assert_eq!(run_regs(&[0x94, 0xe1, 0x13, 0x16], &[(1, 0xff), (6, 3)]).regs[1], 0xf7);
+    }
+
+    #[test]
+    fn hardware_vector_operations_are_not_shadowed_by_legacy_decoder() {
+        // Inputs and outputs recorded on an FM-1 in pi32v2-isa's hardware captures.
+        for (code, input, expected) in [
+            ([0x28, 0xe4, 0x00, 0x00], 0xbf80_0000, 0x4080_0000),
+            ([0x2a, 0xe4, 0x00, 0x00], 0x3f80_0000, 0xc080_0000),
+            ([0x32, 0xe4, 0x00, 0x00], 0x6c5c_0685, 0x93a3_f97b),
+        ] {
+            assert_eq!(run_regs(&code, &[(0, input)]).regs[0], expected, "{code:02x?}");
+        }
+    }
+
+    #[test]
+    fn carry_branch_takes_the_hardware_recorded_target() {
+        // FM-1 capture: `40 e9 02 00` is ifcs +4, relative to the next instruction.
+        for (flags, expected_pc) in [(0, 4), (F_C, 8)] {
+            let mut ram = FlatRam::new(vec![0x40, 0xe9, 0x02, 0x00, 0, 0, 0, 0, 0, 0]);
+            let mut cpu = Cpu::new(0);
+            cpu.flags = flags;
+            cpu.step(&mut ram).unwrap();
+            assert_eq!(cpu.pc, expected_pc);
+            assert_eq!(cpu.flags, flags);
+        }
+    }
+
+    #[test]
+    fn hardware_saturating_dsp_forms_are_not_shadowed() {
+        // Recorded FM-1 cases for lane negation, saturating addition and multiply-accumulate.
+        for (code, reg, input, flags, expected) in [
+            ([0x22, 0xe4, 0x00, 0x00], 0, 0x0000_00ff, 7, 0x0000_ff01),
+            ([0x38, 0xe4, 0x00, 0x00], 0, 0x0000_00ff, 2, 0x0000_01fe),
+            ([0x9e, 0xe4, 0xfc, 0xff], 15, 0x0000_0080, 3, 0x00ff_0080),
+            ([0xbe, 0xe5, 0xf6, 0xff], 15, 0x3bb6_1edd, 10, 0x3c2d_4f27),
+            ([0x04, 0xe4, 0x00, 0x00], 0, 0x0000_8000, 11, 0x8000_8000),
+            ([0x10, 0xe4, 0x00, 0x00], 0, 0x0000_0002, 4, 0x0000_0000),
+            ([0x00, 0xe5, 0x01, 0x00], 0, 0xffff_ffff, 7, 0xffff_0000),
+            ([0xbe, 0xe5, 0xf7, 0xff], 15, 0xb2c5_8488, 11, 0xb160_ad4d),
+        ] {
+            let mut ram = FlatRam::new(code.into_iter().chain([0; 12]).collect());
+            let mut cpu = Cpu::new(0);
+            cpu.regs[reg] = input;
+            cpu.flags = flags;
+            cpu.step(&mut ram).unwrap();
+            assert_eq!(cpu.regs[reg], expected, "{code:02x?}");
+            assert_eq!(cpu.flags, flags, "{code:02x?}");
+        }
+    }
+
+    #[test]
+    fn npc_relative_load_uses_hardware_word_alignment() {
+        // A six-byte load uses (instruction address + 4) rounded up to a word.
+        for start in [0usize, 2] {
+            let mut ram = FlatRam::new(vec![0; 64]);
+            for (i, byte) in [0xa0, 0xff, 0x08, 0, 0, 0].into_iter().enumerate() {
+                ram.mem[start + i] = byte;
+            }
+            let addr = ((start as u32 + 7) & !3) + 8;
+            ram.write32(addr, 0x9abc_def0);
+            let mut cpu = Cpu::new(start as u32);
+            cpu.step(&mut ram).unwrap();
+            assert_eq!(cpu.regs[0], 0x9abc_def0);
+            assert_eq!(cpu.pc, start as u32 + 6);
+        }
+    }
+
+    #[test]
+    fn empty_special_register_lists_and_pc_pop() {
+        for code in [[0x80, 0x04], [0xc0, 0x04]] {
+            let mut ram = FlatRam::new(code.into_iter().chain([0; 254]).collect());
+            let mut cpu = Cpu::new(0);
+            cpu.sp = 0x80;
+            cpu.step(&mut ram).unwrap();
+            assert_eq!((cpu.pc, cpu.sp), (2, 0x80));
+        }
+        let mut ram = FlatRam::new(vec![0; 256]);
+        ram.mem[..4].copy_from_slice(&[0x50, 0xe9, 0x00, 0x80]);
+        ram.write32(0x80, 0x40);
+        let mut cpu = Cpu::new(0);
+        cpu.sp = 0x80;
+        cpu.step(&mut ram).unwrap();
+        assert_eq!((cpu.pc, cpu.sp), (0x40, 0x84));
     }
 
     #[test]
@@ -6572,7 +6855,7 @@ mod tests {
             let x = rnd();
             let w = [1u8, 2, 4][x as usize % 3];
             let (target, cond) = (0x0200_0040, conds[x as usize / 8 % conds.len()]);
-            let tail = match x % 23 {
+            let tail = match x % 24 {
                 0 => Fast::Ld { d: r(), b: Base::Reg(r()), off: x >> 24, w, signed: x & 8 != 0 },
                 1 => Fast::St { s: r(), b: Base::Reg(r()), off: x >> 24, w },
                 2 => Fast::LdPost { d: r(), b: r(), w, signed: x & 8 != 0, inc: x >> 26 },
@@ -6591,6 +6874,7 @@ mod tests {
                 15 => Fast::DecBr { r: r(), cond, v: x >> 20, target },
                 16 => Fast::Ld { d: r(), b: Base::Sp, off: x >> 26, w, signed: false },
                 17 => Fast::St { s: r(), b: Base::Sp, off: x >> 26, w },
+                18 => Fast::Raw { route: 21, raw: (rnd() & 0xffff_0000) | 0xe100 | PAIR_OPS[x as usize / 32 % PAIR_OPS.len()] },
                 _ => reg_op(rnd(), &r),
             };
             // (as build_block: a pair that cannot be glued, the second reads what the head writes)
@@ -6629,6 +6913,82 @@ mod tests {
             }
         }
         assert!(order_matters > swapped / 2, "{order_matters} of {swapped}");
+    }
+
+    /// The low bytes of the 64-bit pair ops' words (`.. e1`, `exec_raw`'s arm 21): the shifts and rotates by a
+    /// count and by a register, the pair shifted into one register, the multiplies and the divide.
+    const PAIR_OPS: [u32; 10] = [0xd0, 0xd4, 0xd8, 0xdc, 0xde, 0xdf, 0xf8, 0xfc, 0xfe, 0xf6];
+
+    /// The 64-bit pair ops' registers (`Fast::regs_rw`) against the executor: one changes no register it is not
+    /// said to write, and what it leaves in those and in the flags depends on no register it is not said to read;
+    /// those it writes are the ones `raw_dest` gives the pair rule. Then gluing's rule with one as a pair's
+    /// head: a second instruction that reads and writes nothing the head writes leaves, run after it, what the
+    /// pair rule (`exec_fast_paired`, as `step` runs pairs) leaves: registers, flags, sp, memory.
+    #[test]
+    fn the_pair_ops_registers_are_the_ones_they_use() {
+        let seed = std::cell::Cell::new(0x2545_f491_4f6c_dd1du64);
+        let rnd = || { let mut s = seed.get(); s ^= s << 13; s ^= s >> 7; s ^= s << 17; seed.set(s); s as u32 };
+        let value = || match rnd() % 4 { 0 => rnd() % 70, 1 => 0u32.wrapping_sub(rnd() % 70), _ => rnd() };
+        let word = |i: usize| (rnd() & 0xffff_0000) | 0xe100 | PAIR_OPS[i % PAIR_OPS.len()];
+        for i in 0..20_000 {
+            let raw = word(i);
+            let f = Fast::Raw { route: 21, raw };
+            let (reads, writes) = f.regs_rw().unwrap();
+            // (the registers the pair rule holds back for one of these, from its word: `pair_hold`'s `dest`)
+            assert_eq!(raw_dest(21, raw as u64).iter().filter(|d| d.1 != 0).fold(0, |a, d| a | 1 << d.0), writes, "{f:x?}");
+            for _ in 0..8 {
+                let (mut a, mut b, mut ram) = (Cpu::new(0), Cpu::new(0), FlatRam::new(vec![0; 16]));
+                for r in 0..16 {
+                    a.regs[r] = value();
+                    b.regs[r] = if reads >> r & 1 != 0 { a.regs[r] } else { value() };
+                }
+                a.flags = rnd() & 15;
+                b.flags = a.flags;
+                let before = (a.regs, b.regs);
+                assert_eq!((a.exec_fast(&mut ram, f, 4), b.exec_fast(&mut ram, f, 4)), (None, None));
+                for r in 0..16 {
+                    if writes >> r & 1 == 0 {
+                        assert!(a.regs[r] == before.0[r] && b.regs[r] == before.1[r], "{f:x?} wrote r{r}");
+                    } else {
+                        assert_eq!(a.regs[r], b.regs[r], "{f:x?}: r{r} from a register it does not read");
+                    }
+                }
+                assert_eq!(a.flags, b.flags, "{f:x?}: the flags from a register it does not read");
+            }
+        }
+        let mut glued = 0;
+        while glued < 4000 {
+            let (r, x) = (|| (rnd() % 16) as u8, rnd());
+            let head = Fast::Raw { route: 21, raw: word(x as usize) };
+            let tail = match x >> 8 & 7 {
+                0 => Fast::Ld { d: r(), b: Base::Sp, off: x >> 26, w: 4, signed: false },
+                1 => Fast::St { s: r(), b: Base::Sp, off: x >> 26, w: 4 },
+                2 => Fast::Ld { d: r(), b: Base::Reg(r()), off: x >> 24, w: 4, signed: false },
+                3 => Fast::St { s: r(), b: Base::Reg(r()), off: x >> 24, w: 2 },
+                4 => Fast::Mov { d: r(), s: r() },
+                5 => Fast::Alu3 { d: r(), a: r(), b: r(), op: Op::Add },
+                6 => Fast::Raw { route: 21, raw: word(rnd() as usize) },
+                _ => Fast::MovI { d: r(), v: x },
+            };
+            let (hw, (tr, tw)) = (head.regs_rw().unwrap().1, tail.regs_rw().unwrap());
+            if hw & (tr | tw) != 0 {
+                continue; // (as build_block: not glued)
+            }
+            glued += 1;
+            let mut mem = vec![0u8; 0x8000];
+            mem.iter_mut().for_each(|b| *b = rnd() as u8);
+            let (mut pair, mut pair_ram, mut plain, mut plain_ram) = (Cpu::new(0), FlatRam::new(mem.clone()), Cpu::new(0), FlatRam::new(mem));
+            for i in 0..16 {
+                pair.regs[i] = match rnd() % 4 { 0 => rnd() % 70, 1 => 0x1000 + rnd() % 0x4000, _ => rnd() };
+            }
+            (pair.flags, pair.sp) = (rnd() & 15, 0x6000 + rnd() % 0x100);
+            (plain.regs, plain.flags, plain.sp) = (pair.regs, pair.flags, pair.sp);
+            let _ = pair.exec_fast_paired(&mut pair_ram, head, true, 4);
+            assert_eq!(pair.exec_fast_paired(&mut pair_ram, tail, false, 8), None);
+            assert!(pair.pair_pending.is_none());
+            assert_eq!((plain.exec_fast(&mut plain_ram, head, 4), plain.exec_fast(&mut plain_ram, tail, 8)), (None, None));
+            assert!((pair.regs, pair.flags, pair.sp) == (plain.regs, plain.flags, plain.sp) && pair_ram.mem == plain_ram.mem, "{head:x?} then {tail:x?}");
+        }
     }
 
     /// The eight register-base block moves (`eb 00..70`: bit 4 the base written back, bit 5 a
@@ -7139,9 +7499,10 @@ const FLAG_SCAN: usize = 8;
 const FLAG_VISITS: usize = 4 * FLAG_SCAN;
 
 /// Does this instruction read the psr flags: a carry add or subtract, a psr read or push, `ifeq` /
-/// `ifne` (`flags_read_later`'s readers)?
+/// `ifne`, a pi32v2-isa form that does (`pi32v2_exec::reads_flags`)? (`flags_read_later`'s readers)
 fn reads_psr_flags(i: &Instruction) -> bool {
     flags_read(i.entry.syntax) != 0
+        || fm1_isa::pi32v2_table::index_of(i.entry).is_some_and(pi32v2_exec::reads_flags)
 }
 
 /// The psr flags an instruction of this form reads: a carry add or subtract C, `ifeq` / `ifne` Z, a
@@ -7239,6 +7600,13 @@ fn successors(insn: &Instruction) -> (bool, Option<u32>) {
     let bittest = if insn.entry.name.starts_with("if") { decode_bittest(insn.raw, insn.entry.len) } else { None };
     let route = route_of(insn, &alu4, &bittest);
     let fast = if route == ROUTE_SYNTAX { fast_of(insn, canon_syntax(insn.entry)) } else { fast_raw(route, insn, &alu4, &bittest) };
+    // (a pi32v2-isa jump with no micro-op: `gotoss`'s target)
+    if fast.is_none() && route == ROUTE_PI {
+        let next_pc = insn.addr.wrapping_add(insn.entry.len as u32);
+        if let Some((on, t)) = fm1_isa::pi32v2_table::index_of(insn.entry).and_then(|k| pi32v2_exec::jump(k, insn.raw, next_pc)) {
+            return (on, Some(t));
+        }
+    }
     match fast.map(Fast::specialise) {
         Some(Fast::Goto { target }) => (false, Some(target)),
         Some(Fast::Call { target }) => (true, Some(target)),
@@ -7307,6 +7675,8 @@ impl Line {
 #[derive(Clone, Copy, Debug)]
 struct BOp {
     fast: Fast,
+    /// Strict-clock cost for fall-through, forward branch and backward branch.
+    cost: [u16; 3],
     len: u8,
     careful: bool,
     pair_head: bool,
@@ -7374,6 +7744,24 @@ impl Fast {
             Fast::PopRegs { mask } => (0, mask),
             Fast::PushSregs { .. } | Fast::PopSregs { .. } | Fast::Rti => (0, 0),
             Fast::AddC { d, a, b, .. } => (m(a) | m(b), m(d)),
+            // the 64-bit pair ops (`exec_raw`'s arm 21, whose forms these are): the pair at bits 29..31,
+            // or the one register a pair is shifted into (`de` / `df`), from the pair at bits 21..23,
+            // the registers at bits 20..23 and 24..27, or itself. SHRUB's filters and voices are
+            // pairs with one of these as the head and a load or store after it: glued, compiled
+            // code runs them (they were a third of what its two cores ran interpreted)
+            Fast::Raw { route: 21, raw } => {
+                let (p, q, a, b) = (((raw >> 29) & 7) as u8, ((raw >> 21) & 7) as u8, (raw >> 20) as u8, (raw >> 24) as u8);
+                let pair = |p: u8| m(2 * p) | m(2 * p + 1);
+                match raw & 0xff {
+                    0xd0 | 0xd4 => (pair(p), pair(p)),
+                    0xd8 | 0xdc => (pair(p) | m(b), pair(p)),
+                    0xde => (pair(q), m((raw >> 28) as u8)),
+                    0xdf => (pair(q) | m(b), m((raw >> 28) as u8)),
+                    0xf8 => (m(a) | m(b), pair(p)),
+                    0xfc | 0xfe => (m(a) | m(b) | pair(p), pair(p)),
+                    _ => (pair(q) | m(b), pair(p)),
+                }
+            }
             Fast::IfBlk { .. } | Fast::SetIe { .. } | Fast::IcfgWr { .. } | Fast::Raw { .. } | Fast::Swap { .. } => return None,
         })
     }
@@ -7507,6 +7895,9 @@ pub struct LineX {
 /// Which arm of `Cpu::execute` handles this instruction: the guards in the
 /// same order as there, evaluated once per instruction word and cached.
 fn route_of(insn: &Instruction, alu4: &Option<Alu4>, bittest: &Option<BitTest>) -> u16 {
+    if fm1_isa::pi32v2_table::index_of(insn.entry).is_some() {
+        return ROUTE_PI;
+    }
     let name = insn.entry.name;
     match name {
             // `[++R=R]` / `[R++=R]`, the table's classes too (one executed `h[r9++=r0] = r0.h`
@@ -7634,6 +8025,8 @@ fn sreg_list_mask(list: &str) -> Option<u16> {
 /// The route of the generic, syntax-keyed executor (`exec_syntax`).
 const ROUTE_SYNTAX: u16 = 30;
 const ROUTE_FPU: u16 = 31;
+/// A form of pi32v2-isa's table fm1-core runs from it (`pi32v2_exec`).
+const ROUTE_PI: u16 = 60;
 
 #[derive(Clone, Copy, Debug)]
 enum Base { Reg(u8), Sp }
@@ -8025,6 +8418,9 @@ fn fast_raw(route: u16, insn: &Instruction, alu4: &Option<Alu4>, bittest: &Optio
     let raw = insn.raw;
     let next_pc = insn.addr.wrapping_add(insn.entry.len as u32);
     match route {
+        // the pi32v2-isa forms that are one of the micro-ops (`pi32v2_exec::fast`): the JITs and the
+        // polling-loop skip take them as they took fm1-isa's classes
+        ROUTE_PI => pi32v2_exec::fast(fm1_isa::pi32v2_table::index_of(insn.entry)?, raw, next_pc),
         0 => {
             let t = (*bittest)?;
             let (mk, mv) = rhs_kind(t.mask);

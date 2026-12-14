@@ -84,6 +84,27 @@ pub const THEMES: &[(&str, &str, Theme)] = &[
         key_top: 0x516F8F, key_bot: 0x3E5C7A,
         key_line: blend_toward_white(0x516F8F, 35),
     }),
+    ("studio", "FM1 Studio", Theme {
+        body_top: 0x28343b, body_bot: 0x172229, tray: 0x0d161d, silk: 0xc5d4d5,
+        brand: 0x63d4c5,
+        btn_top: 0x40535a, btn_bot: 0x26363d, btn_ink: 0xd9e7e4,
+        key_top: 0xe1e9e4, key_bot: 0xa9beb7, key_line: 0xf3fff7,
+    }),
+    ("navy", "Navy", Theme {
+        body_top: 0x35495c, body_bot: 0x253747, tray: 0x172633, silk: 0xd0dce2, brand: 0xaacbd5,
+        btn_top: 0x495d6a, btn_bot: 0x304451, btn_ink: 0xd3dde0,
+        key_top: 0x59717d, key_bot: 0x3e5562, key_line: 0xa0b9bd,
+    }),
+    ("brown", "Brown", Theme {
+        body_top: 0x806456, body_bot: 0x624a40, tray: 0x3d302b, silk: 0xe8d8c9, brand: 0xd8bda5,
+        btn_top: 0x967d6e, btn_bot: 0x705a4e, btn_ink: 0xf1e1d1,
+        key_top: 0xaa9180, key_bot: 0x806e60, key_line: 0xe1cbb5,
+    }),
+    ("green", "Green", Theme {
+        body_top: 0x587565, body_bot: 0x405c4e, tray: 0x263d34, silk: 0xd4e2ce, brand: 0xb9d8bd,
+        btn_top: 0x789482, btn_bot: 0x536e5c, btn_ink: 0xe0ebd9,
+        key_top: 0x8daa92, key_bot: 0x647e6a, key_line: 0xc8dec9,
+    }),
 ];
 
 impl Theme {
@@ -95,6 +116,10 @@ impl Theme {
     #[cfg_attr(not(test), allow(dead_code))]
     pub fn by_name(name: &str) -> &'static Theme {
         Self::try_by_name(name).unwrap_or(&THEMES[0].2)
+    }
+
+    fn is_studio(&self) -> bool {
+        std::ptr::eq(self, &THEMES[7].2)
     }
 }
 
@@ -318,12 +343,34 @@ pub fn base(theme: &Theme) -> Vec<u32> {
     canvas(W);
     let mut b = vec![ROOM; W * H];
     rrect(&mut b, 14.0, 14.0, (W - 28) as f32, (H - 28) as f32, 30.0, theme.body_top, theme.body_bot);
+    if theme.is_studio() {
+        // An inset instrument chassis: these are decorations only; control hit areas stay put.
+        rrect(&mut b, 19.0, 19.0, 1242.0, 782.0, 26.0, 0x334650, 0x142128);
+        rrect(&mut b, 21.0, 21.0, 1238.0, 778.0, 24.0, 0x202f38, 0x101b22);
+        rrect(&mut b, 34.0, 31.0, 282.0, 342.0, 18.0, 0x2c3c44, 0x1c2930);
+        rrect(&mut b, 36.0, 33.0, 278.0, 338.0, 16.0, 0x22323a, 0x19272e);
+        rrect(&mut b, 884.0, 31.0, 372.0, 160.0, 18.0, 0x2c3c44, 0x1b2930);
+        rrect(&mut b, 886.0, 33.0, 368.0, 156.0, 16.0, 0x22323a, 0x19272e);
+        rrect(&mut b, 62.0, 477.0, 166.0, 2.0, 1.0, 0x46c7b4, 0x46c7b4);
+        text(&mut b, 156.0, 492.0, "DESKTOP INSTRUMENT", 2, 0x8ea9aa);
+        text(&mut b, 1165.0, 416.0, "FM1", 5, 0xd8ebe5);
+        text(&mut b, 1162.0, 466.0, "STUDIO", 2, 0x61d2bf);
+        rrect(&mut b, 1074.0, 492.0, 168.0, 2.0, 1.0, 0x46c7b4, 0x46c7b4);
+    }
     // screen bezel
+    if theme.is_studio() {
+        rrect(&mut b, 348.0, 20.0, 524.0, 524.0, 26.0, 0x586d70, 0x243b40);
+    }
     rrect(&mut b, 352.0, 24.0, 516.0, 516.0, 22.0, 0x0e0e10, 0x0b0b0c);
     // OCT tray, button tray, keyboard tray
     rrect(&mut b, 50.0, 388.0, 260.0, 64.0, 14.0, theme.tray, theme.tray);
     rrect(&mut b, 896.0, 222.0, 360.0, 160.0, 16.0, theme.tray, theme.tray);
-    rrect(&mut b, 34.0, 562.0, 1212.0, 236.0, 26.0, 0x2f2f33, 0x27272a);
+    if theme.is_studio() {
+        rrect(&mut b, 30.0, 558.0, 1220.0, 244.0, 28.0, 0x3e5558, 0x1c3033);
+        rrect(&mut b, 34.0, 562.0, 1212.0, 236.0, 26.0, 0x1c2b30, 0x101c22);
+    } else {
+        rrect(&mut b, 34.0, 562.0, 1212.0, 236.0, 26.0, 0x2f2f33, 0x27272a);
+    }
     // knob labels
     text(&mut b, POT.0, POT.1 - POT.2 - 24.0, "MASTER", 2, theme.silk);
     for (name, _, cx, cy, r) in ENCS.iter() {
@@ -332,7 +379,17 @@ pub fn base(theme: &Theme) -> Vec<u32> {
     // PLAY / REC outlined, as on the panel
     rrect(&mut b, 1134.0, 302.0, 112.0, 72.0, 10.0, 0x3c6b43, 0x3c6b43);
     rrect(&mut b, 1136.0, 304.0, 108.0, 68.0, 9.0, theme.tray, theme.tray);
-    text(&mut b, 640.0, 552.0 - 2.0, "FM-1  FELUCCA", 1, theme.brand);
+    if !theme.is_studio() { text(&mut b, 640.0, 550.0, "FM1 STUDIO", 1, theme.brand); }
+    if theme.is_studio() {
+        // Small perimeter marks help read the knobs without implying a parameter value.
+        for (_, _, cx, cy, r) in ENCS.iter().copied().chain(std::iter::once(("MASTER", 0, POT.0, POT.1, POT.2))) {
+            for n in 0..11 {
+                let a = (-135.0f32 + n as f32 * 27.0).to_radians();
+                let (s, c) = a.sin_cos();
+                disc(&mut b, cx + s * (r + 9.0), cy - c * (r + 9.0), 1.4, |_, _| 0x739998);
+            }
+        }
+    }
     // the buttons' and keys' shadows
     for (_, _, x, y, w, h) in buttons() {
         rrect(&mut b, x as f32 + 1.0, y as f32 + 3.0, w as f32, h as f32, 9.0, 0x1c1d20, 0x1c1d20);
@@ -363,6 +420,24 @@ pub fn knob(buf: &mut [u32], cx: f32, cy: f32, r: f32, angle: f32, glow: f32) {
         let d = r * 0.12 + t as f32;
         let (px, py) = (cx + s * d, cy - c * d);
         disc(buf, px, py, 1.6, |_, _| 0xeeeae2);
+    }
+}
+
+fn studio_knob(buf: &mut [u32], cx: f32, cy: f32, r: f32, angle: f32, glow: f32) {
+    disc(buf, cx + 1.0, cy + 4.0, r + 2.0, |_, _| 0x0b151a);
+    disc(buf, cx, cy, r + 1.0, |_, _| mix(0x426264, 0x65e4cc, glow * 0.7));
+    disc(buf, cx, cy, r - 1.0, |dx, dy| {
+        let ridge = ((dy.atan2(dx) * 24.0).sin() * 0.5 + 0.5) * 0.12;
+        mix(0x17272e, 0x577076, ridge + (-dy / r) * 0.16 + 0.22)
+    });
+    disc(buf, cx, cy, r * 0.72, |dx, dy| {
+        let light = (-(dx + dy) / (r * 1.2)).clamp(-1.0, 1.0) * 0.5 + 0.5;
+        mix(0x23383e, 0x667f80, light)
+    });
+    let (s, c) = angle.sin_cos();
+    for t in 0..((r * 0.48) as i32) {
+        let d = r * 0.18 + t as f32;
+        disc(buf, cx + s * d, cy - c * d, 1.7, |_, _| 0xc9fff1);
     }
 }
 
@@ -398,10 +473,13 @@ pub fn draw(buf: &mut [u32], base: &[u32], st: &State, theme: &Theme) {
     // knobs: encoders turn 18 degrees a click; the pot sweeps 270 degrees
     for (i, (_, _, cx, cy, r)) in ENCS.iter().enumerate() {
         let glow = (st.turning[i] as f32 / 10.0).min(1.0);
-        knob(buf, *cx, *cy, *r, (st.enc_clicks[i] as f32 * 18.0).to_radians(), glow);
+        let angle = (st.enc_clicks[i] as f32 * 18.0).to_radians();
+        if theme.is_studio() { studio_knob(buf, *cx, *cy, *r, angle, glow); }
+        else { knob(buf, *cx, *cy, *r, angle, glow); }
     }
     let pa = (-135.0 + 270.0 * st.pot as f32 / 1023.0).to_radians();
-    knob(buf, POT.0, POT.1, POT.2, pa, (st.turning[7] as f32 / 10.0).min(1.0));
+    if theme.is_studio() { studio_knob(buf, POT.0, POT.1, POT.2, pa, (st.turning[7] as f32 / 10.0).min(1.0)); }
+    else { knob(buf, POT.0, POT.1, POT.2, pa, (st.turning[7] as f32 / 10.0).min(1.0)); }
     // buttons: pressed sinks, LED tints the cap
     for (name, id, x, y, w, h) in buttons() {
         let down = st.down[id as usize];
@@ -414,13 +492,14 @@ pub fn draw(buf: &mut [u32], base: &[u32], st: &State, theme: &Theme) {
         text(buf, (x + w / 2) as f32, (y + h / 2) as f32 - 7.0 + off, name, 2, ink);
     }
     // note keys: pills with a ridge; pressed and lit keys glow
-    for (id, x, y, w, h, _) in keys() {
+    for (id, x, y, w, h, black) in keys() {
         let down = st.down[id as usize];
         let led = bright(st.leds[id as usize]);
         let off = if down { 3.0 } else { 0.0 };
         let heat = if down { 0.55 } else { led * 0.6 };
-        rrect(buf, x as f32, y as f32 + off, w as f32, h as f32, w as f32 / 2.0, mix(theme.key_top, AMBER, heat), mix(theme.key_bot, AMBER, heat * 0.8));
-        let line = mix(theme.key_line, 0xffe2b0, if down { 1.0 } else { led });
+        let (key_top, key_bot, key_line) = if theme.is_studio() && black { (0x526c70, 0x2a4449, 0xb6d3cd) } else { (theme.key_top, theme.key_bot, theme.key_line) };
+        rrect(buf, x as f32, y as f32 + off, w as f32, h as f32, w as f32 / 2.0, mix(key_top, AMBER, heat), mix(key_bot, AMBER, heat * 0.8));
+        let line = mix(key_line, 0xffe2b0, if down { 1.0 } else { led });
         rrect(buf, (x + w / 2) as f32 - 2.5, y as f32 + 18.0 + off, 5.0, h as f32 - 36.0, 2.5, line, line);
     }
 }
@@ -445,14 +524,14 @@ mod tests {
     }
 
     #[test]
-    fn themes_array_has_seven_entries() {
-        assert_eq!(THEMES.len(), 7);
+    fn themes_array_has_eleven_entries() {
+        assert_eq!(THEMES.len(), 11);
     }
 
     #[test]
     fn themes_have_correct_names() {
         let names: Vec<&str> = THEMES.iter().map(|(n, _, _)| *n).collect();
-        assert_eq!(names, &["default", "cool-gray", "black", "orange", "black-green", "purple", "white-blue"]);
+        assert_eq!(names, &["default", "cool-gray", "black", "orange", "black-green", "purple", "white-blue", "studio", "navy", "brown", "green"]);
     }
 
     #[test]

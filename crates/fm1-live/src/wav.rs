@@ -15,13 +15,20 @@ pub struct Wav {
     pub path: PathBuf,
     pub frames: u64,
     patched: u64,
+    sample_rate: u32,
     /// Why the recording stopped taking samples (a failed write, the size limit); `finish` reports it.
     pub error: Option<String>,
 }
 
 impl Wav {
     /// A new file in the user's Music folder (fm1-emu/), else the temporary folder's fm1-emu/.
+    #[allow(dead_code)] // Also used by the plugin, which shares this module.
     pub fn create(name: &str) -> std::io::Result<Wav> {
+        Self::create_at_rate(name, 44_100)
+    }
+
+    /// Record at an explicitly supplied sample rate (the live DAC differs slightly from 44.1 kHz).
+    pub fn create_at_rate(name: &str, sample_rate: u32) -> std::io::Result<Wav> {
         let home = std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" })
             .map(|h| PathBuf::from(h).join("Music").join("fm1-emu"));
         let dir = home
@@ -31,11 +38,19 @@ impl Wav {
             .ok_or_else(|| std::io::Error::other("no folder to record into (Music/fm1-emu, nor the temporary folder)"))?;
         let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
         let clean: String = name.chars().map(|c| if c.is_ascii_alphanumeric() { c } else { '-' }).collect();
-        Self::create_in(&dir, &format!("fm1-{}-{secs}", clean.trim_matches('-')))
+        Self::create_in_at_rate(&dir, &format!("fm1-{}-{secs}", clean.trim_matches('-')), sample_rate)
     }
 
     /// A new file `<stem>.wav` in `dir`, or `<stem>-2.wav`, `-3`, ... : never one that exists.
+    #[allow(dead_code)] // Used by the recorder tests and shared callers.
     pub fn create_in(dir: &Path, stem: &str) -> std::io::Result<Wav> {
+        Self::create_in_at_rate(dir, stem, 44_100)
+    }
+
+    fn create_in_at_rate(dir: &Path, stem: &str, sample_rate: u32) -> std::io::Result<Wav> {
+        if sample_rate == 0 || sample_rate > u32::MAX / 4 {
+            return Err(std::io::Error::new(std::io::ErrorKind::InvalidInput, "invalid WAV sample rate"));
+        }
         let mut n = 1;
         let (path, file) = loop {
             let path = dir.join(if n == 1 { format!("{stem}.wav") } else { format!("{stem}-{n}.wav") });
@@ -46,8 +61,8 @@ impl Wav {
             }
         };
         let mut file = std::io::BufWriter::new(file);
-        file.write_all(&header(0))?;
-        Ok(Wav { file, path, frames: 0, patched: 0, error: None })
+        file.write_all(&header(0, sample_rate))?;
+        Ok(Wav { file, path, frames: 0, patched: 0, sample_rate, error: None })
     }
 
     /// Interleaved stereo samples. After a failed write or at the size limit it takes no more and
@@ -79,7 +94,7 @@ impl Wav {
     /// The header's lengths to what has been written, and back to the end.
     fn patch(&mut self) -> std::io::Result<()> {
         self.file.seek(SeekFrom::Start(0))?;
-        self.file.write_all(&header((self.frames * 4) as u32))?;
+        self.file.write_all(&header((self.frames * 4) as u32, self.sample_rate))?;
         self.file.seek(SeekFrom::End(0))?;
         self.patched = self.frames;
         Ok(())
@@ -97,9 +112,9 @@ impl Wav {
     }
 }
 
-fn header(data: u32) -> [u8; 44] {
+fn header(data: u32, rate: u32) -> [u8; 44] {
     let mut h = [0u8; 44];
-    let (rate, ch, bits) = (44_100u32, 2u16, 16u16);
+    let (ch, bits) = (2u16, 16u16);
     h[0..4].copy_from_slice(b"RIFF");
     h[4..8].copy_from_slice(&(36 + data).to_le_bytes());
     h[8..16].copy_from_slice(b"WAVEfmt ");
@@ -107,7 +122,7 @@ fn header(data: u32) -> [u8; 44] {
     h[20..22].copy_from_slice(&1u16.to_le_bytes());
     h[22..24].copy_from_slice(&ch.to_le_bytes());
     h[24..28].copy_from_slice(&rate.to_le_bytes());
-    h[28..32].copy_from_slice(&(rate * ch as u32 * bits as u32 / 8).to_le_bytes());
+    h[28..32].copy_from_slice(&(rate * (ch as u32 * bits as u32 / 8)).to_le_bytes());
     h[32..34].copy_from_slice(&(ch * bits / 8).to_le_bytes());
     h[34..36].copy_from_slice(&bits.to_le_bytes());
     h[36..40].copy_from_slice(b"data");
@@ -118,6 +133,17 @@ fn header(data: u32) -> [u8; 44] {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn explicit_dac_sample_rate_is_kept_after_recording_finishes() {
+        let d = dir("dac-rate");
+        let mut wav = Wav::create_in_at_rate(&d, "dac", 44_118).unwrap();
+        wav.write(&[100, -100, 200, -200]);
+        let bytes = std::fs::read(wav.finish().unwrap()).unwrap();
+        assert_eq!(u32::from_le_bytes(bytes[24..28].try_into().unwrap()), 44_118);
+        assert_eq!(u32::from_le_bytes(bytes[28..32].try_into().unwrap()), 44_118 * 4);
+        assert_eq!(u32::from_le_bytes(bytes[40..44].try_into().unwrap()), 8);
+    }
 
     fn dir(tag: &str) -> PathBuf {
         let d = std::env::temp_dir().join(format!("fm1-wav-test-{tag}-{}", std::process::id()));

@@ -8,6 +8,8 @@
 //! bytes wins ties against sibling masks.
 
 mod fpu;
+mod pi32v2;
+pub mod pi32v2_table;
 mod generated_isa;
 pub use fpu::{FALLBACK, FPU};
 pub use generated_isa::ISA;
@@ -242,6 +244,13 @@ pub fn decode_win(win: u64, addr: u32) -> Result<Instruction, DecodeError> {
     if best.is_none() {
         best = fpu::FALLBACK.iter().find(|e| (win & e.mask) == e.match_);
     }
+    // Four words measured on real hardware do nothing; the corpus-derived immediate-move
+    // mask incorrectly classifies them as register writes. Limit this correction to the
+    // four observed words, and only when that broad class actually won the decode.
+    // Source: pi32v2-isa hw/fm1-2026-11-15-excprobe group 14; upstream PR #201.
+    if best.is_some_and(|e| e.name == "r_mov_i_l2") && matches!(win & 0xffff, 0x0045..=0x0048) {
+        best = generated_isa::ISA.iter().find(|e| e.name == "nop");
+    }
     match best {
         Some(e) => Ok(Instruction {
             addr,
@@ -322,6 +331,16 @@ mod tests {
         let i = le("0000").unwrap();
         assert_eq!(i.syntax(), "nop");
         assert_eq!(i.len(), 2);
+    }
+
+    #[test]
+    fn four_hardware_observed_noops_do_not_decode_as_register_writes() {
+        for bytes in ["4500", "4600", "4700", "4800"] {
+            let instruction = le(bytes).unwrap();
+            assert_eq!(instruction.syntax(), "nop", "{bytes}");
+            assert_eq!(instruction.len(), 2);
+        }
+        assert_eq!(le("4520").unwrap().entry.name, "r_mov_i_l2");
     }
 
     #[test]

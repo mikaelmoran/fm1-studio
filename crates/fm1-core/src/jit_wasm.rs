@@ -2145,7 +2145,7 @@ pub fn int_selftest() -> u32 {
         }
     }
     for fast in ops {
-        let bop = crate::BOp { fast, len: 2, careful: false, pair_head: false, glue: false };
+        let bop = crate::BOp { fast, len: 2, careful: false, pair_head: false, glue: false, cost: [0; 3] };
         let m = compile::<NoBus>(&[(0, 0x0200_0000, vec![bop])], &mem, false, false);
         let [r, w, o] = helpers::<NoBus>(false);
         // SAFETY: a plain byte slice; the host copies it before returning
@@ -2220,7 +2220,7 @@ pub fn fop_selftest() -> u32 {
     for op in (0..=0xffu8).filter(|&op| fop_inline(op)) {
         for (d, a, b) in [(0u8, 1u8, 2u8), (1, 1, 2), (0, 1, 1), (2, 1, 2)] {
             let fast = Fast::FOp { d, a, b, op };
-            let bop = crate::BOp { fast, len: 4, careful: false, pair_head: false, glue: false };
+            let bop = crate::BOp { fast, len: 4, careful: false, pair_head: false, glue: false, cost: [0; 3] };
             // the instruction word (fm1-isa's fpu.rs): `3f e5 b2 b3`, binary b2 = a << 4 | op,
             // b3 = d << 4 | b; unary b2 = op, b3 = d << 4 | a
             let (b2, b3) = if op <= 6 { (a << 4 | op, d << 4 | b) } else { (op, d << 4 | a) };
@@ -2324,7 +2324,7 @@ fn exits_selftest() -> u32 {
             unsafe { SELFTEST_DETAIL += &format!("{what}\n"); }
         }
     };
-    let bop = |fast| crate::BOp { fast, len: 2, careful: false, pair_head: false, glue: false };
+    let bop = |fast| crate::BOp { fast, len: 2, careful: false, pair_head: false, glue: false, cost: [0; 3] };
     let build = |blocks: &[(usize, u32, Vec<crate::BOp>)], mem: &JitMem| {
         let m = compile::<Probe>(blocks, mem, false, false);
         let [r, w, o] = helpers::<Probe>(false);

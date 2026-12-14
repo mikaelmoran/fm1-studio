@@ -12,6 +12,7 @@ minifb = "0.28"
 cpal = "0.15"
 midir = "0.10"
 fm1-map = { path = "../fm1-map" }
+midly = { version = "0.5.3", default-features = false, features = ["std"] }
 
 # --exclusive: WASAPI exclusive mode
 [target.'cfg(windows)'.dependencies]
@@ -20,3 +21,7 @@ wasapi = "0.26"
 # a file picker for the firmware (started with no arguments, F4)
 [target.'cfg(any(windows, target_os = "macos"))'.dependencies]
 rfd = "0.15"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libloading = "0.8"
+serde_json = "1"

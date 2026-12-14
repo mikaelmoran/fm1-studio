@@ -30,3 +30,8 @@ _site/
 # tools/hwdsp.py run: raw results (tests/hwdsp/fm1.txt is the reference, from export)
 tests/hwdsp/*.json
 work/film/
+
+# local Mac app builds and settings
+/dist/
+.DS_Store
+/integrated-settings.json

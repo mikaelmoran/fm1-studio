@@ -1,0 +1,502 @@
+[
+  {
+    "id": "mvave-v15",
+    "exit": 0,
+    "output": "steady: Some(2.2294291939374347)x real time; 59008 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 38235 decodes for 199400000 instructions\ncpu1: 18977352 instructions (12.7 M per emulated s)\nloop skip: 14.0% of cycles (50908 probes, 49559 found a loop)\nflash: 103 erases / programs\n1500 ms emulated at 240 MHz in 0.65 s wall: 2.30x real time, 305.2 M instructions/s, 45% of cycles skipped as idle\n"
+  },
+  {
+    "id": "felucca",
+    "exit": 0,
+    "output": "steady: Some(3.5910079523373843)x real time; 59520 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 11877 decodes for 255400000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.36 s wall: 4.20x real time, 715.7 M instructions/s, 29% of cycles skipped as idle\n"
+  },
+  {
+    "id": "sloop",
+    "exit": 0,
+    "output": "steady: Some(3.7664946371923285)x real time; 58368 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 8644 decodes for 122400000 instructions\ncpu1: 3324310 instructions (2.2 M per emulated s)\nloop skip: 0.0% of cycles (83 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.30 s wall: 5.02x real time, 409.8 M instructions/s, 66% of cycles skipped as idle\n"
+  },
+  {
+    "id": "sid",
+    "exit": 0,
+    "output": "steady: Some(3.2590619831677663)x real time; 58880 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 9929 decodes for 320000000 instructions\nloop skip: 0.1% of cycles (139 probes, 14 found a loop)\n1500 ms emulated at 240 MHz in 0.47 s wall: 3.22x real time, 686.3 M instructions/s, 11% of cycles skipped as idle\n"
+  },
+  {
+    "id": "x0x",
+    "exit": 0,
+    "output": "steady: Some(2.605439826281177)x real time; 58368 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 13122 decodes for 266700000 instructions\ncpu1: 1601019 instructions (1.1 M per emulated s)\nloop skip: 0.0% of cycles (93 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.47 s wall: 3.18x real time, 565.9 M instructions/s, 26% of cycles skipped as idle\n"
+  },
+  {
+    "id": "melodee",
+    "exit": 0,
+    "output": "steady: Some(1.6426406866966088)x real time; 49408 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 22857 decodes for 233600000 instructions\ncpu1: 31566911 instructions (21.0 M per emulated s)\nloop skip: 0.0% of cycles (48 probes, 0 found a loop)\nflash: 6 erases / programs\n1500 ms emulated at 240 MHz in 0.65 s wall: 2.30x real time, 358.6 M instructions/s, 35% of cycles skipped as idle\n"
+  },
+  {
+    "id": "scintilla",
+    "exit": 0,
+    "output": "steady: Some(3.518543864935412)x real time; 58880 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 7143 decodes for 334200000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.40 s wall: 3.79x real time, 844.0 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "felucca-salt",
+    "exit": 0,
+    "output": "steady: Some(3.959789227388655)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 5939 decodes for 249300000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.31 s wall: 4.90x real time, 813.6 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "386dx",
+    "exit": 0,
+    "output": "steady: Some(2.6519800717487905)x real time; 60416 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 15572 decodes for 269900000 instructions\ncpu1: 26723798 instructions (17.8 M per emulated s)\nloop skip: 0.0% of cycles (92 probes, 0 found a loop)\nflash: 87 erases / programs\n1500 ms emulated at 240 MHz in 0.75 s wall: 1.99x real time, 358.5 M instructions/s, 25% of cycles skipped as idle\n"
+  },
+  {
+    "id": "aisling",
+    "exit": 0,
+    "output": "steady: Some(10.213006892613036)x real time; 61440 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 10587 decodes for 100300000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.18 s wall: 8.39x real time, 560.8 M instructions/s, 72% of cycles skipped as idle\n"
+  },
+  {
+    "id": "amb",
+    "exit": 0,
+    "output": "steady: Some(3.094305744080431)x real time; 60672 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 10666 decodes for 248800000 instructions\nloop skip: 0.5% of cycles (246 probes, 113 found a loop)\n1500 ms emulated at 240 MHz in 0.38 s wall: 3.96x real time, 657.4 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "amenity",
+    "exit": 0,
+    "output": "steady: Some(14.832927247339772)x real time; 60672 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 9419 decodes for 63000000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\nflash: 3 erases / programs\n1503 ms emulated at 240 MHz in 0.14 s wall: 10.55x real time, 442.4 M instructions/s, 83% of cycles skipped as idle\n"
+  },
+  {
+    "id": "april",
+    "exit": 0,
+    "output": "steady: Some(3.7834339321572252)x real time; 60544 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 8082 decodes for 145300000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\nflash: 158 erases / programs\n1500 ms emulated at 240 MHz in 0.24 s wall: 6.38x real time, 618.1 M instructions/s, 60% of cycles skipped as idle\n"
+  },
+  {
+    "id": "arctic",
+    "exit": 0,
+    "output": "steady: Some(3.5343758413139894)x real time; 58368 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 8008 decodes for 332100000 instructions\ncpu1: 6258663 instructions (4.2 M per emulated s)\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.48 s wall: 3.12x real time, 691.5 M instructions/s, 8% of cycles skipped as idle\n"
+  },
+  {
+    "id": "arcturus",
+    "exit": 0,
+    "output": "steady: Some(5.509390562610888)x real time; 58624 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 7111 decodes for 334000000 instructions\nloop skip: 54.5% of cycles (10434 probes, 10351 found a loop)\nflash: 3 erases / programs\n1500 ms emulated at 240 MHz in 0.29 s wall: 5.16x real time, 1149.1 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "argo",
+    "exit": 0,
+    "output": "steady: Some(3.3651310851143816)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 12580 decodes for 256200000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.38 s wall: 3.97x real time, 677.6 M instructions/s, 29% of cycles skipped as idle\n"
+  },
+  {
+    "id": "artihive",
+    "exit": 0,
+    "output": "steady: Some(3.268349960527783)x real time; 58624 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 4435 decodes for 334000000 instructions\nloop skip: 48.5% of cycles (9552 probes, 9508 found a loop)\n1500 ms emulated at 240 MHz in 0.45 s wall: 3.34x real time, 744.1 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "assid",
+    "exit": 0,
+    "output": "steady: Some(3.350098656385312)x real time; 60416 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 13361 decodes for 245600000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.34 s wall: 4.46x real time, 730.8 M instructions/s, 32% of cycles skipped as idle\n"
+  },
+  {
+    "id": "atek303",
+    "exit": 0,
+    "output": "steady: Some(3.0172172088380256)x real time; 60416 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 12539 decodes for 248800000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.38 s wall: 3.98x real time, 660.4 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "atlatl",
+    "exit": 0,
+    "output": "steady: Some(2.215865877999229)x real time; 60800 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 15151 decodes for 260100000 instructions\ncpu1: 1382033 instructions (0.9 M per emulated s)\nloop skip: 0.0% of cycles (89 probes, 0 found a loop)\nflash: 10 erases / programs\n1500 ms emulated at 240 MHz in 0.54 s wall: 2.75x real time, 477.4 M instructions/s, 28% of cycles skipped as idle\n"
+  },
+  {
+    "id": "b1",
+    "exit": 0,
+    "output": "steady: Some(13.66281708597579)x real time; 30464 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 4763 decodes for 263800000 instructions\nloop skip: 52.2% of cycles (9766 probes, 9614 found a loop)\n1500 ms emulated at 240 MHz in 0.17 s wall: 8.61x real time, 1513.4 M instructions/s, 27% of cycles skipped as idle\n"
+  },
+  {
+    "id": "b3organ",
+    "exit": 0,
+    "output": "steady: Some(2.5406613669791693)x real time; 58624 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 4895 decodes for 333400000 instructions\ncpu1: 5397990 instructions (3.6 M per emulated s)\nloop skip: 0.0% of cycles (94 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.60 s wall: 2.51x real time, 558.0 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "bb1",
+    "exit": 0,
+    "output": "steady: Some(4.313226769545062)x real time; 0 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 6744 decodes for 359100000 instructions\ncpu1: 1924130 instructions (1.3 M per emulated s)\nloop skip: 0.0% of cycles (96 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.42 s wall: 3.55x real time, 850.8 M instructions/s, 0% of cycles skipped as idle\n"
+  },
+  {
+    "id": "beetle",
+    "exit": 0,
+    "output": "steady: Some(2.32346782852326)x real time; 57216 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 5045 decodes for 336300000 instructions\nloop skip: 0.0% of cycles (96 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.64 s wall: 2.35x real time, 526.7 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "beetleblue",
+    "exit": 0,
+    "output": "steady: Some(2.255079634529166)x real time; 57216 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 5380 decodes for 336300000 instructions\nloop skip: 0.0% of cycles (96 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.70 s wall: 2.14x real time, 480.9 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "berlinan",
+    "exit": 0,
+    "output": "steady: Some(2.4224791293899144)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 7046 decodes for 243300000 instructions\nloop skip: 0.0% of cycles (96 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.45 s wall: 3.33x real time, 539.6 M instructions/s, 32% of cycles skipped as idle\n"
+  },
+  {
+    "id": "bigorna",
+    "exit": 0,
+    "output": "steady: Some(1.3826284570342255)x real time; 58368 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 19710 decodes for 187700000 instructions\ncpu1: 42205014 instructions (28.1 M per emulated s)\nloop skip: 0.0% of cycles (70 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.71 s wall: 2.11x real time, 264.7 M instructions/s, 48% of cycles skipped as idle\n"
+  },
+  {
+    "id": "blop",
+    "exit": 0,
+    "output": "steady: Some(2.980699067406029)x real time; 59136 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 8942 decodes for 249600000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.39 s wall: 3.86x real time, 641.6 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "bocjuhn",
+    "exit": 0,
+    "output": "steady: Some(2.3837637465099912)x real time; 50176 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 16570 decodes for 181000000 instructions\ncpu1: 12694870 instructions (8.5 M per emulated s)\nloop skip: 0.0% of cycles (84 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.48 s wall: 3.10x real time, 374.0 M instructions/s, 50% of cycles skipped as idle\n"
+  },
+  {
+    "id": "bubba",
+    "exit": 0,
+    "output": "steady: Some(5.732391100324448)x real time; 41216 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 16780 decodes for 35400000 instructions\ncpu1: 28254011 instructions (18.8 M per emulated s)\nloop skip: 0.0% of cycles (84 probes, 0 found a loop)\nflash: 41 erases / programs\n1504 ms emulated at 240 MHz in 0.39 s wall: 3.81x real time, 89.8 M instructions/s, 90% of cycles skipped as idle\n"
+  },
+  {
+    "id": "bunker",
+    "exit": 0,
+    "output": "steady: Some(3.756507425987844)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 10381 decodes for 255400000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.35 s wall: 4.34x real time, 738.1 M instructions/s, 29% of cycles skipped as idle\n"
+  },
+  {
+    "id": "bytemania",
+    "exit": 0,
+    "output": "steady: Some(4.715591811959552)x real time; 58880 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 3744 decodes for 333900000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.33 s wall: 4.51x real time, 1003.2 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "caravel",
+    "exit": 0,
+    "output": "steady: Some(2.9194607146476645)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 17963 decodes for 219700000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\nflash: 6 erases / programs\n1500 ms emulated at 240 MHz in 0.39 s wall: 3.88x real time, 568.0 M instructions/s, 39% of cycles skipped as idle\n"
+  },
+  {
+    "id": "carnac",
+    "exit": 0,
+    "output": "steady: Some(310.4591605086131)x real time; 0 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 4580 decodes for 34600000 instructions\nloop skip: 0.0% of cycles (108 probes, 0 found a loop)\n1713 ms emulated at 240 MHz in 0.06 s wall: 26.53x real time, 535.9 M instructions/s, 92% of cycles skipped as idle\n"
+  },
+  {
+    "id": "chipbox",
+    "exit": 0,
+    "output": "steady: Some(4.2568133810034)x real time; 58880 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 3944 decodes for 334100000 instructions\nloop skip: 58.1% of cycles (11719 probes, 11361 found a loop)\nflash: 3 erases / programs\n1500 ms emulated at 240 MHz in 0.35 s wall: 4.23x real time, 942.3 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "choppah",
+    "exit": 0,
+    "output": "steady: Some(11.929401226313585)x real time; 59136 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 13541 decodes for 76500000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\nflash: 3 erases / programs\n1500 ms emulated at 240 MHz in 0.17 s wall: 8.65x real time, 441.3 M instructions/s, 79% of cycles skipped as idle\n"
+  },
+  {
+    "id": "choralroot",
+    "exit": 0,
+    "output": "steady: Some(245.61595609652457)x real time; 64896 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 4797 decodes for 71800000 instructions\nloop skip: 0.0% of cycles (1 probes, 0 found a loop)\n1540 ms emulated at 240 MHz in 0.09 s wall: 17.34x real time, 808.5 M instructions/s, 81% of cycles skipped as idle\n"
+  },
+  {
+    "id": "chord",
+    "exit": 0,
+    "output": "steady: Some(3.173855797055231)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 9762 decodes for 252600000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.38 s wall: 3.94x real time, 662.8 M instructions/s, 30% of cycles skipped as idle\n"
+  },
+  {
+    "id": "clatter",
+    "exit": 0,
+    "output": "steady: Some(24.268277524852703)x real time; 43008 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 23215 decodes for 133100000 instructions\ncpu1: 690693 instructions (0.5 M per emulated s)\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\nflash: 19 erases / programs\n1501 ms emulated at 240 MHz in 0.27 s wall: 5.66x real time, 501.5 M instructions/s, 63% of cycles skipped as idle\n"
+  },
+  {
+    "id": "clipper",
+    "exit": 0,
+    "output": "steady: Some(2.594461017174448)x real time; 58368 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 11332 decodes for 129700000 instructions\ncpu1: 16621506 instructions (11.1 M per emulated s)\nloop skip: 0.0% of cycles (82 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.38 s wall: 3.97x real time, 343.7 M instructions/s, 64% of cycles skipped as idle\n"
+  },
+  {
+    "id": "coqui",
+    "exit": 0,
+    "output": "steady: Some(4.697574183068031)x real time; 58624 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 8710 decodes for 333800000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\nflash: 1212 erases / programs\n1500 ms emulated at 240 MHz in 0.37 s wall: 4.03x real time, 896.4 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "coralflower",
+    "exit": 0,
+    "output": "steady: Some(4.1016219494853265)x real time; 57856 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 18873 decodes for 236600000 instructions\nloop skip: 0.0% of cycles (52 probes, 0 found a loop)\nflash: 2 erases / programs\n1500 ms emulated at 240 MHz in 0.33 s wall: 4.51x real time, 711.5 M instructions/s, 34% of cycles skipped as idle\n"
+  },
+  {
+    "id": "cord",
+    "exit": 0,
+    "output": "steady: Some(3.6623441995744956)x real time; 57728 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 21797 decodes for 236500000 instructions\nloop skip: 0.1% of cycles (101 probes, 28 found a loop)\nflash: 2 erases / programs\n1500 ms emulated at 240 MHz in 0.37 s wall: 4.07x real time, 641.7 M instructions/s, 34% of cycles skipped as idle\n"
+  },
+  {
+    "id": "cs1",
+    "exit": 0,
+    "output": "steady: Some(2.4004588986081976)x real time; 58624 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 5777 decodes for 333900000 instructions\ncpu1: 47686799 instructions (31.8 M per emulated s)\nloop skip: 0.0% of cycles (94 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.60 s wall: 2.50x real time, 556.3 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "ctl",
+    "exit": 0,
+    "output": "steady: Some(15.187380636680308)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 17549 decodes for 50800000 instructions\nloop skip: 0.0% of cycles (96 probes, 0 found a loop)\nflash: 12 erases / programs\n1504 ms emulated at 240 MHz in 0.15 s wall: 9.98x real time, 337.2 M instructions/s, 86% of cycles skipped as idle\n"
+  },
+  {
+    "id": "cultbox",
+    "exit": 0,
+    "output": "steady: Some(4.524259405989814)x real time; 58624 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 6670 decodes for 333600000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\nflash: 38 erases / programs\n1500 ms emulated at 240 MHz in 0.35 s wall: 4.31x real time, 957.9 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "cutador",
+    "exit": 0,
+    "output": "steady: Some(4.003572467784453)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 4496 decodes for 249700000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.30 s wall: 4.95x real time, 824.0 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "dark1",
+    "exit": 0,
+    "output": "steady: Some(1.639652936368198)x real time; 59392 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 19641 decodes for 244200000 instructions\ncpu1: 86172205 instructions (57.4 M per emulated s)\nloop skip: 0.0% of cycles (89 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.70 s wall: 2.13x real time, 346.5 M instructions/s, 32% of cycles skipped as idle\n"
+  },
+  {
+    "id": "daurade",
+    "exit": 0,
+    "output": "steady: Some(3.4750545847673955)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 9797 decodes for 187100000 instructions\nloop skip: 0.6% of cycles (300 probes, 120 found a loop)\n1500 ms emulated at 240 MHz in 0.29 s wall: 5.23x real time, 652.6 M instructions/s, 48% of cycles skipped as idle\n"
+  },
+  {
+    "id": "deepfield",
+    "exit": 0,
+    "output": "steady: Some(8.977197589688133)x real time; 60416 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 20299 decodes for 77800000 instructions\ncpu1: 1414468 instructions (0.9 M per emulated s)\nloop skip: 0.0% of cycles (85 probes, 0 found a loop)\nflash: 12 erases / programs\n1500 ms emulated at 240 MHz in 0.22 s wall: 6.78x real time, 351.9 M instructions/s, 78% of cycles skipped as idle\n"
+  },
+  {
+    "id": "delrio",
+    "exit": 0,
+    "output": "steady: Some(4.602127825094401)x real time; 60672 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 6534 decodes for 243500000 instructions\nloop skip: 0.2% of cycles (157 probes, 33 found a loop)\n1500 ms emulated at 240 MHz in 0.29 s wall: 5.23x real time, 849.2 M instructions/s, 32% of cycles skipped as idle\n"
+  },
+  {
+    "id": "demake",
+    "exit": 0,
+    "output": "steady: Some(1.2428166875796782)x real time; 58624 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 13008 decodes for 304200000 instructions\ncpu1: 69452214 instructions (46.3 M per emulated s)\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.98 s wall: 1.54x real time, 311.8 M instructions/s, 16% of cycles skipped as idle\n"
+  },
+  {
+    "id": "dinghy",
+    "exit": 0,
+    "output": "steady: Some(4.936911999443875)x real time; 58624 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 2202 decodes for 333500000 instructions\nloop skip: 0.0% of cycles (140 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.32 s wall: 4.72x real time, 1049.4 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "drift",
+    "exit": 0,
+    "output": "steady: Some(3.9381673076821593)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 9101 decodes for 258400000 instructions\nloop skip: 2.3% of cycles (754 probes, 461 found a loop)\n1500 ms emulated at 240 MHz in 0.33 s wall: 4.51x real time, 777.5 M instructions/s, 28% of cycles skipped as idle\n"
+  },
+  {
+    "id": "drumlab",
+    "exit": 0,
+    "output": "steady: Some(5.924046071450786)x real time; 58880 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 3876 decodes for 333900000 instructions\nloop skip: 75.4% of cycles (14665 probes, 14233 found a loop)\nflash: 118 erases / programs\n1500 ms emulated at 240 MHz in 0.27 s wall: 5.64x real time, 1254.4 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "dub",
+    "exit": 0,
+    "output": "steady: Some(9.881823470749772)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 10567 decodes for 96100000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.20 s wall: 7.43x real time, 476.2 M instructions/s, 73% of cycles skipped as idle\n"
+  },
+  {
+    "id": "duell",
+    "exit": 0,
+    "output": "steady: Some(1.199620408432793)x real time; 60160 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 24691 decodes for 335500000 instructions\ncpu1: 326056020 instructions (217.4 M per emulated s)\nloop skip: 0.0% of cycles (94 probes, 0 found a loop)\nflash: 20 erases / programs\n1500 ms emulated at 240 MHz in 1.31 s wall: 1.15x real time, 256.2 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "dungeontracker",
+    "exit": 0,
+    "output": "steady: Some(2.6995252156036553)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 13456 decodes for 205700000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.40 s wall: 3.78x real time, 517.8 M instructions/s, 43% of cycles skipped as idle\n"
+  },
+  {
+    "id": "dx747",
+    "exit": 0,
+    "output": "steady: Some(2.1221149305295697)x real time; 41088 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 31315 decodes for 197100000 instructions\ncpu1: 6365227 instructions (4.2 M per emulated s)\nloop skip: 0.0% of cycles (96 probes, 0 found a loop)\nflash: 19 erases / programs\n1500 ms emulated at 240 MHz in 0.74 s wall: 2.03x real time, 266.8 M instructions/s, 45% of cycles skipped as idle\n"
+  },
+  {
+    "id": "echofield",
+    "exit": 0,
+    "output": "steady: Some(3.659260547752662)x real time; 48640 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 9236 decodes for 256300000 instructions\ncpu1: 2127901 instructions (1.4 M per emulated s)\nloop skip: 16.3% of cycles (57745 probes, 57606 found a loop)\nflash: 664 erases / programs\n1500 ms emulated at 240 MHz in 0.42 s wall: 3.61x real time, 616.4 M instructions/s, 29% of cycles skipped as idle\n"
+  },
+  {
+    "id": "elixir",
+    "exit": 0,
+    "output": "steady: Some(3.315537561234332)x real time; 59776 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 9213 decodes for 90200000 instructions\ncpu1: 35236026 instructions (23.5 M per emulated s)\nloop skip: 0.0% of cycles (81 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.52 s wall: 2.88x real time, 173.1 M instructions/s, 75% of cycles skipped as idle\n"
+  },
+  {
+    "id": "emb",
+    "exit": 0,
+    "output": "steady: Some(2.4605573154445697)x real time; 53888 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 5436 decodes for 307700000 instructions\nloop skip: 7.7% of cycles (2069 probes, 1573 found a loop)\n1500 ms emulated at 240 MHz in 0.57 s wall: 2.63x real time, 539.3 M instructions/s, 15% of cycles skipped as idle\n"
+  },
+  {
+    "id": "estampie",
+    "exit": 0,
+    "output": "steady: Some(3.4265493650083187)x real time; 58752 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 12916 decodes for 246000000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.37 s wall: 4.10x real time, 671.6 M instructions/s, 32% of cycles skipped as idle\n"
+  },
+  {
+    "id": "etch",
+    "exit": 0,
+    "output": "steady: Some(43.16870533993486)x real time; 0 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 1620 decodes for 38700000 instructions\nloop skip: 0.0% of cycles (97 probes, 0 found a loop)\n1518 ms emulated at 240 MHz in 0.08 s wall: 18.18x real time, 463.6 M instructions/s, 89% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fart",
+    "exit": 0,
+    "output": "steady: Some(4.140914588777711)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 3863 decodes for 251500000 instructions\nloop skip: 0.0% of cycles (118 probes, 9 found a loop)\n1500 ms emulated at 240 MHz in 0.30 s wall: 5.07x real time, 849.8 M instructions/s, 30% of cycles skipped as idle\n"
+  },
+  {
+    "id": "felucca8",
+    "exit": 0,
+    "output": "steady: Some(3.362789327752251)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 12580 decodes for 256200000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.38 s wall: 3.99x real time, 681.4 M instructions/s, 29% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fimba",
+    "exit": 0,
+    "output": "steady: Some(3.103934199972041)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 8258 decodes for 251300000 instructions\nloop skip: 0.7% of cycles (295 probes, 150 found a loop)\n1500 ms emulated at 240 MHz in 0.39 s wall: 3.86x real time, 647.1 M instructions/s, 30% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fizz",
+    "exit": 0,
+    "output": "steady: Some(5.331179264069152)x real time; 58112 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 33187 decodes for 101900000 instructions\ncpu1: 878447 instructions (0.6 M per emulated s)\nloop skip: 0.0% of cycles (91 probes, 0 found a loop)\nflash: 23 erases / programs\n1501 ms emulated at 240 MHz in 0.28 s wall: 5.30x real time, 359.5 M instructions/s, 72% of cycles skipped as idle\n"
+  },
+  {
+    "id": "flyfish",
+    "exit": 0,
+    "output": "steady: Some(3.7135388049208253)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 9049 decodes for 193700000 instructions\nloop skip: 0.4% of cycles (256 probes, 88 found a loop)\n1500 ms emulated at 240 MHz in 0.29 s wall: 5.17x real time, 667.7 M instructions/s, 46% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fm106",
+    "exit": 0,
+    "output": "steady: Some(3.733130533754716)x real time; 55296 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 7545 decodes for 317000000 instructions\nloop skip: 0.0% of cycles (51 probes, 0 found a loop)\nflash: 4 erases / programs\n1500 ms emulated at 240 MHz in 0.37 s wall: 4.03x real time, 852.4 M instructions/s, 12% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fm1amy",
+    "exit": 0,
+    "output": "steady: Some(1.5084540659490868)x real time; 60416 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 13060 decodes for 267400000 instructions\ncpu1: 1403069 instructions (0.9 M per emulated s)\nloop skip: 0.0% of cycles (90 probes, 54 found a loop)\n1500 ms emulated at 240 MHz in 0.80 s wall: 1.88x real time, 335.9 M instructions/s, 26% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fm1dock",
+    "exit": 0,
+    "output": "steady: Some(3.5734988747080862)x real time; 58368 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 4633 decodes for 318300000 instructions\ncpu1: 101977114 instructions (68.0 M per emulated s)\nloop skip: 0.1% of cycles (479 probes, 379 found a loop)\n1500 ms emulated at 240 MHz in 0.49 s wall: 3.07x real time, 652.5 M instructions/s, 12% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fm1doom",
+    "exit": 0,
+    "output": "steady: Some(12.667152775117245)x real time; 58752 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 1431 decodes for 333800000 instructions\nloop skip: 79.7% of cycles (15319 probes, 15286 found a loop)\n1500 ms emulated at 240 MHz in 0.15 s wall: 10.10x real time, 2247.7 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fm1gm",
+    "exit": 0,
+    "output": "steady: Some(3.0242324426990965)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 5899 decodes for 247300000 instructions\nloop skip: 0.5% of cycles (237 probes, 101 found a loop)\n1500 ms emulated at 240 MHz in 0.39 s wall: 3.87x real time, 638.0 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fm1trax",
+    "exit": 0,
+    "output": "steady: Some(3.2228317127312223)x real time; 59648 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 9031 decodes for 248700000 instructions\nloop skip: 0.5% of cycles (241 probes, 98 found a loop)\n1500 ms emulated at 240 MHz in 0.40 s wall: 3.79x real time, 628.5 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fmdj",
+    "exit": 0,
+    "output": "steady: Some(36.3452602000792)x real time; 61056 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 2505 decodes for 345500000 instructions\nloop skip: 84.8% of cycles (15981 probes, 15951 found a loop)\n1500 ms emulated at 240 MHz in 0.08 s wall: 18.50x real time, 4261.2 M instructions/s, 4% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fmel",
+    "exit": 0,
+    "output": "steady: Some(3.9686356651405483)x real time; 58624 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 6277 decodes for 334000000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.38 s wall: 3.93x real time, 874.3 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fmfam",
+    "exit": 0,
+    "output": "steady: Some(3.663877526998262)x real time; 55296 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 6830 decodes for 247900000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.31 s wall: 4.79x real time, 791.6 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fmini",
+    "exit": 0,
+    "output": "steady: Some(14.223045340987822)x real time; 60544 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 8471 decodes for 81800000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\nflash: 143 erases / programs\n1500 ms emulated at 240 MHz in 0.17 s wall: 8.93x real time, 486.7 M instructions/s, 77% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fomajam",
+    "exit": 0,
+    "output": "steady: Some(3.6681257639513825)x real time; 45568 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 5628 decodes for 264500000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.33 s wall: 4.52x real time, 796.9 M instructions/s, 27% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fomni",
+    "exit": 0,
+    "output": "steady: Some(3.12425896482678)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 5376 decodes for 248800000 instructions\nloop skip: 0.4% of cycles (213 probes, 83 found a loop)\n1500 ms emulated at 240 MHz in 0.37 s wall: 4.07x real time, 674.6 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "frasil",
+    "exit": 0,
+    "output": "steady: Some(3.066940798013702)x real time; 60416 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 26131 decodes for 251300000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.43 s wall: 3.51x real time, 587.5 M instructions/s, 30% of cycles skipped as idle\n"
+  },
+  {
+    "id": "frodhes",
+    "exit": 0,
+    "output": "steady: Some(2.241659050069629)x real time; 58496 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 12987 decodes for 332300000 instructions\ncpu1: 3595159 instructions (2.4 M per emulated s)\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.64 s wall: 2.33x real time, 516.5 M instructions/s, 8% of cycles skipped as idle\n"
+  },
+  {
+    "id": "fumi",
+    "exit": 0,
+    "output": "steady: Some(3.052897506244335)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 6889 decodes for 250100000 instructions\nloop skip: 0.4% of cycles (221 probes, 88 found a loop)\n1500 ms emulated at 240 MHz in 0.39 s wall: 3.85x real time, 641.5 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "gammawave",
+    "exit": 0,
+    "output": "steady: Some(3.3185893497029704)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 9268 decodes for 164500000 instructions\ncpu1: 28329463 instructions (18.9 M per emulated s)\nloop skip: 0.0% of cycles (93 probes, 0 found a loop)\nflash: 5 erases / programs\n1500 ms emulated at 240 MHz in 0.47 s wall: 3.22x real time, 353.3 M instructions/s, 54% of cycles skipped as idle\n"
+  },
+  {
+    "id": "gator",
+    "exit": 0,
+    "output": "steady: Some(11.562641512278809)x real time; 58624 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 7240 decodes for 136400000 instructions\nloop skip: 17.0% of cycles (3299 probes, 3179 found a loop)\n1500 ms emulated at 240 MHz in 0.16 s wall: 9.57x real time, 870.6 M instructions/s, 62% of cycles skipped as idle\n"
+  },
+  {
+    "id": "ghoulbox",
+    "exit": 0,
+    "output": "steady: Some(3.398199594435753)x real time; 58752 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 12596 decodes for 248300000 instructions\nloop skip: 0.0% of cycles (96 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.37 s wall: 4.10x real time, 678.8 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "golana",
+    "exit": 0,
+    "output": "steady: Some(3.9515690637537935)x real time; 58368 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 10184 decodes for 212800000 instructions\nloop skip: 1.3% of cycles (452 probes, 255 found a loop)\n1500 ms emulated at 240 MHz in 0.30 s wall: 5.06x real time, 717.6 M instructions/s, 41% of cycles skipped as idle\n"
+  },
+  {
+    "id": "golanadz",
+    "exit": 0,
+    "output": "steady: Some(4.137140652306939)x real time; 58368 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 10170 decodes for 212700000 instructions\nloop skip: 2.3% of cycles (723 probes, 477 found a loop)\n1500 ms emulated at 240 MHz in 0.29 s wall: 5.20x real time, 737.7 M instructions/s, 41% of cycles skipped as idle\n"
+  },
+  {
+    "id": "grimm",
+    "exit": 0,
+    "output": "steady: Some(4.024076843642119)x real time; 58624 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 8439 decodes for 333800000 instructions\nloop skip: 0.0% of cycles (96 probes, 0 found a loop)\nflash: 1212 erases / programs\n1500 ms emulated at 240 MHz in 0.40 s wall: 3.71x real time, 826.6 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "guitchordi",
+    "exit": 0,
+    "output": "steady: Some(3.8435892260258155)x real time; 59136 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 5120 decodes for 343200000 instructions\nloop skip: 63.3% of cycles (12308 probes, 12024 found a loop)\n1500 ms emulated at 240 MHz in 0.33 s wall: 4.61x real time, 1055.7 M instructions/s, 5% of cycles skipped as idle\n"
+  },
+  {
+    "id": "guru600",
+    "exit": 0,
+    "output": "steady: Some(7.719573124623303)x real time; 60800 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 6935 decodes for 131900000 instructions\ncpu1: 1003655 instructions (0.7 M per emulated s)\nloop skip: 0.0% of cycles (87 probes, 0 found a loop)\n1501 ms emulated at 240 MHz in 0.26 s wall: 5.84x real time, 513.6 M instructions/s, 63% of cycles skipped as idle\n"
+  },
+  {
+    "id": "hawkchua",
+    "exit": 0,
+    "output": "steady: Some(5.195004554131787)x real time; 60160 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 7686 decodes for 109000000 instructions\ncpu1: 927053 instructions (0.6 M per emulated s)\nloop skip: 0.0% of cycles (80 probes, 0 found a loop)\n1501 ms emulated at 240 MHz in 0.34 s wall: 4.45x real time, 323.3 M instructions/s, 70% of cycles skipped as idle\n"
+  },
+  {
+    "id": "hera",
+    "exit": 0,
+    "output": "steady: Some(2.0373818911038324)x real time; 58624 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 6210 decodes for 334600000 instructions\nloop skip: 0.1% of cycles (157 probes, 30 found a loop)\n1500 ms emulated at 240 MHz in 0.57 s wall: 2.63x real time, 585.6 M instructions/s, 7% of cycles skipped as idle\n"
+  },
+  {
+    "id": "hortator",
+    "exit": 0,
+    "output": "steady: Some(3.5085513219660016)x real time; 60416 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 8407 decodes for 248100000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.34 s wall: 4.36x real time, 721.9 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "hortator-bt",
+    "exit": 0,
+    "output": "steady: Some(3.36839972179713)x real time; 60416 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 8923 decodes for 247800000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.36 s wall: 4.15x real time, 686.3 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "hungrytravis",
+    "exit": 0,
+    "output": "steady: Some(3.613005098564405)x real time; 60928 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 7498 decodes for 246700000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.33 s wall: 4.52x real time, 743.5 M instructions/s, 31% of cycles skipped as idle\n"
+  },
+  {
+    "id": "hyp1",
+    "exit": 0,
+    "output": "steady: Some(2.9623913574815353)x real time; 60672 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 15095 decodes for 245100000 instructions\nloop skip: 0.3% of cycles (182 probes, 54 found a loop)\n1500 ms emulated at 240 MHz in 0.40 s wall: 3.71x real time, 606.9 M instructions/s, 32% of cycles skipped as idle\n"
+  },
+  {
+    "id": "j6",
+    "exit": 0,
+    "output": "steady: Some(4.275444836808507)x real time; 60672 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 6465 decodes for 244600000 instructions\nloop skip: 0.0% of cycles (95 probes, 0 found a loop)\n1500 ms emulated at 240 MHz in 0.29 s wall: 5.17x real time, 843.5 M instructions/s, 32% of cycles skipped as idle\n"
+  },
+  {
+    "id": "jam",
+    "exit": 0,
+    "output": "steady: Some(3.101370503068595)x real time; 59904 real audio frames\nstarved: 0 audio halves the firmware did not refill in time\nicache: 15711 decodes for 243800000 instructions\nloop skip: 0.3% of cycles (195 probes, 56 found a loop)\n1500 ms emulated at 240 MHz in 0.39 s wall: 3.81x real time, 619.0 M instructions/s, 32% of cycles skipped as idle\n"
+  }
+]

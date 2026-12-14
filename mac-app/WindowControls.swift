@@ -1,0 +1,297 @@
+import AppKit
+
+private final class Controls: NSObject, NSToolbarDelegate {
+    weak var window: NSWindow?
+    var pending: String?
+    var pendingRestart = false
+    var midiRequests: [String] = []
+    let firmware = NSPopUpButton()
+    let clock = NSPopUpButton()
+    let latency = NSPopUpButton()
+    let accuracy = NSPopUpButton()
+    let theme = NSPopUpButton()
+    var browser: FirmwareBrowser?
+    let themes: [(String, String)] = [("Studio", "studio"), ("Grå", "default"), ("Ljusgrå", "cool-gray"), ("Svart", "black"), ("Orange", "orange"), ("Svart och grön", "black-green"), ("Lila", "purple"), ("Vit och blå", "white-blue"), ("Marinblå", "navy"), ("Brun", "brown"), ("Grön", "green")]
+    var fw = "", bank = ""
+    var names: [[String: Any]] = []
+    let resources = ProcessInfo.processInfo.environment["FM1_STUDIO_RESOURCES"] ?? ""
+    let support = ProcessInfo.processInfo.environment["FM1_STUDIO_SUPPORT"] ?? ""
+    var args = ProcessInfo.processInfo.arguments
+    func arg(_ name: String, _ fallback: String = "") -> String { if let i = args.firstIndex(of: name), i + 1 < args.count { return args[i+1] }; return fallback }
+    func button(_ title: String, _ action: Selector) -> NSButton { let b = NSButton(title: title, target: self, action: action); b.bezelStyle = .rounded; b.sizeToFit(); return b }
+    func setup(_ window: NSWindow) {
+        self.window = window
+        fw = arg("--fwsc"); bank = arg("--syx")
+        if let data = try? Data(contentsOf: URL(fileURLWithPath: resources).appendingPathComponent("library.json")), let json = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] { names = json }
+        for entry in names {
+            guard let id = entry["id"] as? String, let name = entry["name"] as? String else { continue }
+            firmware.addItem(withTitle: name); firmware.lastItem?.representedObject = id
+            let path = pathFor(id)
+            if URL(fileURLWithPath: path).standardizedFileURL.path == URL(fileURLWithPath: fw).standardizedFileURL.path { firmware.select(firmware.lastItem) }
+        }
+        if !names.contains(where: { ($0["id"] as? String).map(pathFor) == fw }) { firmware.insertItem(withTitle: URL(fileURLWithPath: fw).lastPathComponent, at: 0); firmware.selectItem(at: 0) }
+        firmware.target = self; firmware.action = #selector(chooseFirmware); firmware.frame = NSRect(x: 0, y: 0, width: 200, height: 26)
+        clock.addItems(withTitles: ["240 MHz", "160 MHz", "100 MHz"]); clock.selectItem(withTitle: arg("--mhz", "240") + " MHz"); clock.target = self; clock.action = #selector(changed)
+        latency.addItems(withTitles: ["12 ms", "25 ms", "50 ms"]); latency.selectItem(withTitle: arg("--latency", "12") + " ms"); latency.target = self; latency.action = #selector(latencyChanged)
+        accuracy.addItems(withTitles: ["Snabb", "Noggrann"]); accuracy.selectItem(at: ProcessInfo.processInfo.environment["FM1_STRICT"] == nil ? 0 : 1); accuracy.target = self; accuracy.action = #selector(changed)
+        theme.addItems(withTitles: themes.map { $0.0 }); theme.selectItem(at: themes.firstIndex { $0.1 == arg("--theme", "studio") } ?? 0); theme.target = self; theme.action = #selector(themeChanged)
+        clock.sizeToFit(); latency.sizeToFit(); accuracy.sizeToFit(); theme.sizeToFit()
+        let bar = NSToolbar(identifier: "FM1IntegratedToolbar"); bar.delegate = self; bar.displayMode = .iconAndLabel; bar.allowsUserCustomization = false; window.toolbar = bar
+        window.titleVisibility = .visible
+    }
+    func pathFor(_ id: String) -> String { let dir = URL(fileURLWithPath: resources); return (id == "mvave-v15" ? dir.appendingPathComponent("mvave-v15.fwsc") : dir.appendingPathComponent("firmwares/\(id).fwsc")).path }
+    @objc func chooseFirmware() { guard let id = firmware.selectedItem?.representedObject as? String else { return }; let path = pathFor(id); guard URL(fileURLWithPath: path).standardizedFileURL != URL(fileURLWithPath: fw).standardizedFileURL else { return }; fw = path; changed() }
+    @objc func openFirmware() { let p = NSOpenPanel(); p.allowedFileTypes = ["fwsc"]; if p.runModal() == .OK, let path = p.url?.path { fw = path; changed() } }
+    @objc func openBrowser() {
+        guard let window = window, browser == nil else { return }
+        let picker = FirmwareBrowser(entries: names, resources: resources, selectedPath: fw)
+        browser = picker
+        picker.onClose = { [weak self] in self?.browser = nil }
+        picker.onChoose = { [weak self] id in
+            guard let self = self else { return }
+            let path = self.pathFor(id)
+            guard URL(fileURLWithPath: path).standardizedFileURL != URL(fileURLWithPath: self.fw).standardizedFileURL else { return }
+            self.fw = path; self.changed()
+        }
+        window.beginSheet(picker.window)
+    }
+    @objc func openBank() { let p = NSOpenPanel(); p.allowedFileTypes = ["syx"]; if p.runModal() == .OK, let path = p.url?.path { bank = path; changed() } }
+    @objc func clearBank() { bank = ""; changed() }
+    @objc func playMidiFile() {
+        let picker = NSOpenPanel(); picker.allowedFileTypes = ["mid", "midi"]; picker.title = "Välj en MIDI-fil"
+        guard picker.runModal() == .OK, let url = picker.url else { return }
+        enqueueMidi(["kind": "midi_analyze", "path": url.path])
+    }
+    func showMidiAnalysis(_ info: [String: Any]) {
+        guard let path = info["path"] as? String, let notes = info["notes"] as? [Int], let map = info["map"] as? [Any], notes.count == 16, map.count == 16 else { return }
+        let mode = info["mode"] as? String ?? "original"
+        let active = (0..<16).filter { notes[$0] > 0 }
+        let channels = active.isEmpty ? "Inga nothändelser hittades." : "Kanaler med toner: " + active.map { "\($0 + 1) (\(notes[$0]))" }.joined(separator: ", ") + "."
+        let mapping = active.map { i in (map[i] as? Int).map { "\(i + 1) → \($0 + 1)" } ?? "\(i + 1) hoppas över" }.joined(separator: ", ")
+        var explanation: String
+        switch mode {
+        case "auto_stock": explanation = "Automatik för V15: \(mapping). Melodikanaler slås ihop till kanal 2; trumkanal 10 hoppas över om melodier finns. Programbyten hoppas över."
+        case "auto_four": explanation = "Automatik för Rainbow/Felucca: \(mapping). Förutsätter MIDI-läget CH1–4; spår 4 behöver ett trumljud om kanal 10 används. Programbyten hoppas över."
+        default: explanation = "För denna firmware är mottagarkanalerna okända. Automatiken behåller därför filens kanaler."
+        }
+        if info["sysex"] as? Bool == true { explanation += " SysEx-händelser spelas inte upp." }
+        let alert = NSAlert(); alert.messageText = URL(fileURLWithPath: path).lastPathComponent
+        alert.informativeText = "\(info["tracks"] as? Int ?? 0) spår. \(channels)\n\n\(explanation)"
+        alert.addButton(withTitle: "Spela"); alert.addButton(withTitle: "Avbryt")
+        let choices = NSPopUpButton(frame: NSRect(x: 0, y: 0, width: 300, height: 26))
+        choices.addItems(withTitles: ["Automatisk mappning (rekommenderad)", "Behåll filens kanaler"])
+        for i in 1...16 { choices.addItem(withTitle: "Skicka allt till kanal \(i)") }
+        alert.accessoryView = choices
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        let index = choices.indexOfSelectedItem
+        if index == 0 { enqueueMidi(["kind": "midi_start", "path": path, "mode": mode]) }
+        else if index == 1 { enqueueMidi(["kind": "midi_start", "path": path, "mode": "original"]) }
+        else { enqueueMidi(["kind": "midi_start", "path": path, "mode": "all", "channel": index - 2]) }
+    }
+    @objc func stopMidiFile() { enqueueMidi(["kind": "midi_stop"]) }
+    func enqueueMidi(_ request: [String: Any]) {
+        guard let data = try? JSONSerialization.data(withJSONObject: request), let text = String(data: data, encoding: .utf8) else { return }
+        midiRequests.append(text)
+    }
+    @objc func changed() { publish("restart") }
+    @objc func themeChanged() { publish("theme") }
+    @objc func latencyChanged() { publish("latency") }
+    func publish(_ kind: String) {
+        pendingRestart = pendingRestart || kind == "restart"
+        let config: [String: Any] = ["kind": pendingRestart ? "restart" : "live", "firmware": fw, "bank": bank, "mhz": clock.titleOfSelectedItem?.components(separatedBy: " ").first ?? "240", "latency": latency.titleOfSelectedItem?.components(separatedBy: " ").first ?? "25", "strict": accuracy.indexOfSelectedItem == 1, "theme": themes[max(0, theme.indexOfSelectedItem)].1]
+        guard let data = try? JSONSerialization.data(withJSONObject: config), let text = String(data: data, encoding: .utf8) else { return }
+        try? data.write(to: URL(fileURLWithPath: support).appendingPathComponent("integrated-settings.json"), options: .atomic)
+        pending = text
+    }
+    func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { ["firmware", "library", "midi", "midiStop", "open", "bank", "clear", "clock", "latency", "accuracy", "theme"].map { NSToolbarItem.Identifier(rawValue: $0) } }
+    func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { toolbarAllowedItemIdentifiers(toolbar) }
+    func toolbar(_ toolbar: NSToolbar, itemForItemIdentifier id: NSToolbarItem.Identifier, willBeInsertedIntoToolbar flag: Bool) -> NSToolbarItem? {
+        let item = NSToolbarItem(itemIdentifier: id)
+        switch id.rawValue {
+        case "firmware": item.label = "Firmware"; item.view = firmware
+        case "library": item.label = "Utforska"; item.view = button("Bibliotek…", #selector(openBrowser))
+        case "midi": item.label = "MIDI-fil"; item.view = button("Spela MIDI…", #selector(playMidiFile))
+        case "midiStop": item.label = "MIDI-fil"; item.view = button("Stoppa", #selector(stopMidiFile))
+        case "open": item.label = "Egen firmware"; item.view = button("Öppna…", #selector(openFirmware))
+        case "bank": item.label = "DX7-bank"; item.view = button("Välj .syx…", #selector(openBank))
+        case "clear": item.label = "DX7-bank"; item.view = button("Rensa", #selector(clearBank))
+        case "clock": item.label = "Hastighet"; item.view = clock
+        case "latency": item.label = "Ljudbuffert"; item.view = latency
+        case "accuracy": item.label = "Emulering"; item.view = accuracy
+        case "theme": item.label = "Färg"; item.view = theme
+        default: return nil
+        }
+        if let view = item.view { item.minSize = view.frame.size; item.maxSize = view.frame.size }
+        return item
+    }
+}
+
+/// A searchable local firmware catalogue. Screenshots are reference images, not live renders.
+private final class FirmwareBrowser: NSObject, NSTableViewDataSource, NSTableViewDelegate, NSSearchFieldDelegate {
+    let window: NSWindow
+    let all: [[String: Any]]
+    var filtered: [[String: Any]]
+    let resources: String
+    let table = NSTableView()
+    let search = NSSearchField()
+    let heading = NSTextField(labelWithString: "Välj en firmware")
+    let author = NSTextField(labelWithString: "")
+    let descriptionText = NSTextField(wrappingLabelWithString: "")
+    let image = NSImageView()
+    let hint = NSTextField(wrappingLabelWithString: "Förhandsbild från firmwarebiblioteket. Den kan skilja sig från den installerade versionen.")
+    let load = NSButton(title: "Ladda firmware", target: nil, action: nil)
+    var onChoose: ((String) -> Void)?
+    var onClose: (() -> Void)?
+
+    init(entries: [[String: Any]], resources: String, selectedPath: String) {
+        self.all = entries; self.filtered = entries; self.resources = resources
+        self.window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 900, height: 620), styleMask: [.titled], backing: .buffered, defer: false)
+        super.init()
+        window.title = "Firmwarebibliotek"
+        window.appearance = NSAppearance(named: .darkAqua)
+        let content = window.contentView!
+        content.wantsLayer = true
+        content.layer?.backgroundColor = NSColor(calibratedRed: 0.075, green: 0.105, blue: 0.125, alpha: 1).cgColor
+        let title = NSTextField(labelWithString: "Utforska firmware"); title.font = .systemFont(ofSize: 25, weight: .bold); title.frame = NSRect(x: 24, y: 567, width: 550, height: 32); content.addSubview(title)
+        let subtitle = NSTextField(labelWithString: "Sök, förhandsvisa och välj din nästa synt."); subtitle.textColor = .secondaryLabelColor; subtitle.frame = NSRect(x: 25, y: 542, width: 530, height: 18); content.addSubview(subtitle)
+        search.placeholderString = "Sök namn, skapare eller beskrivning"; search.delegate = self; search.frame = NSRect(x: 24, y: 500, width: 360, height: 28); content.addSubview(search)
+        let scroll = NSScrollView(frame: NSRect(x: 24, y: 65, width: 360, height: 425)); scroll.hasVerticalScroller = true; scroll.borderType = .bezelBorder; scroll.autohidesScrollers = true
+        let col = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("firmware")); col.width = 340; table.addTableColumn(col); table.headerView = nil; table.rowHeight = 46; table.delegate = self; table.dataSource = self; table.target = self; table.doubleAction = #selector(selectFirmware); scroll.documentView = table; content.addSubview(scroll)
+        heading.font = .systemFont(ofSize: 22, weight: .semibold); heading.frame = NSRect(x: 415, y: 495, width: 455, height: 30); heading.lineBreakMode = .byTruncatingTail; content.addSubview(heading)
+        author.textColor = .secondaryLabelColor; author.frame = NSRect(x: 416, y: 470, width: 455, height: 20); author.lineBreakMode = .byTruncatingTail; content.addSubview(author)
+        let backdrop = NSView(frame: NSRect(x: 415, y: 202, width: 455, height: 254)); backdrop.wantsLayer = true; backdrop.layer?.backgroundColor = NSColor(calibratedWhite: 0.075, alpha: 1).cgColor; backdrop.layer?.cornerRadius = 12; content.addSubview(backdrop)
+        image.frame = NSRect(x: 522, y: 209, width: 240, height: 240); image.imageScaling = .scaleProportionallyUpOrDown; content.addSubview(image)
+        descriptionText.frame = NSRect(x: 415, y: 127, width: 455, height: 65); descriptionText.maximumNumberOfLines = 4; descriptionText.lineBreakMode = .byWordWrapping; descriptionText.font = .systemFont(ofSize: 12); content.addSubview(descriptionText)
+        hint.frame = NSRect(x: 415, y: 78, width: 455, height: 40); hint.font = .systemFont(ofSize: 11); hint.textColor = .secondaryLabelColor; content.addSubview(hint)
+        let close = NSButton(title: "Avbryt", target: self, action: #selector(cancel)); close.bezelStyle = .rounded; close.frame = NSRect(x: 650, y: 25, width: 82, height: 30); content.addSubview(close)
+        load.target = self; load.action = #selector(selectFirmware); load.bezelStyle = .rounded; load.keyEquivalent = "\r"; load.frame = NSRect(x: 734, y: 25, width: 142, height: 30); load.isEnabled = false; content.addSubview(load)
+        if let index = filtered.firstIndex(where: { entry in
+            let id = entry["id"] as? String ?? ""
+            return URL(fileURLWithPath: selectedPath).lastPathComponent == id + ".fwsc"
+        }) { table.selectRowIndexes(IndexSet(integer: index), byExtendingSelection: false); table.scrollRowToVisible(index); updateDetails() }
+    }
+    func numberOfRows(in tableView: NSTableView) -> Int { filtered.count }
+    func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
+        let cell = NSTableCellView(frame: NSRect(x: 0, y: 0, width: tableView.bounds.width, height: 46))
+        let name = NSTextField(labelWithString: filtered[row]["name"] as? String ?? ""); name.font = .systemFont(ofSize: 13, weight: .medium); name.frame = NSRect(x: 10, y: 24, width: 320, height: 18); name.lineBreakMode = .byTruncatingTail; cell.addSubview(name)
+        let who = NSTextField(labelWithString: filtered[row]["author"] as? String ?? ""); who.font = .systemFont(ofSize: 11); who.textColor = .secondaryLabelColor; who.frame = NSRect(x: 10, y: 7, width: 320, height: 15); who.lineBreakMode = .byTruncatingTail; cell.addSubview(who); return cell
+    }
+    func controlTextDidChange(_ notification: Notification) {
+        let q = search.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
+        filtered = q.isEmpty ? all : all.filter { entry in ["name", "id", "author", "about"].contains { (entry[$0] as? String ?? "").localizedCaseInsensitiveContains(q) } }
+        table.reloadData(); if !filtered.isEmpty { table.selectRowIndexes(IndexSet(integer: 0), byExtendingSelection: false) }; updateDetails()
+    }
+    func tableViewSelectionDidChange(_ notification: Notification) { updateDetails() }
+    func updateDetails() {
+        let row = table.selectedRow
+        guard row >= 0 && row < filtered.count else { heading.stringValue = "Välj en firmware"; author.stringValue = ""; descriptionText.stringValue = ""; image.image = nil; load.isEnabled = false; return }
+        let entry = filtered[row]; let id = entry["id"] as? String ?? ""
+        heading.stringValue = entry["name"] as? String ?? id
+        let creator = entry["author"] as? String ?? "okänd"
+        let version = entry["version"] as? String ?? ""
+        let license = entry["license"] as? String ?? ""
+        author.stringValue = (["Av \(creator)"] + (version.isEmpty ? [] : ["Version \(version)"]) + (license.isEmpty ? [] : [license])).joined(separator: " · ")
+        descriptionText.stringValue = entry["about"] as? String ?? ""
+        let file = URL(fileURLWithPath: resources).appendingPathComponent("previews/\(id).webp")
+        let generated = URL(fileURLWithPath: resources).appendingPathComponent("previews/\(id).png")
+        if entry["preview"] as? String == "boot" { image.image = NSImage(contentsOf: generated) }
+        else { image.image = NSImage(contentsOf: file) ?? NSImage(contentsOf: generated) }
+        if image.image == nil { hint.stringValue = "Ingen förhandsbild finns ännu för denna firmware." }
+        else if entry["preview"] as? String == "boot" { hint.stringValue = "Bild från startprovet i emulatorn efter 1,5 sekunder." }
+        else { hint.stringValue = "Förhandsbild från firmwarebiblioteket. Den kan skilja sig från den installerade versionen." }
+        load.isEnabled = true
+    }
+    @objc func cancel() { window.sheetParent?.endSheet(window); onClose?() }
+    @objc func selectFirmware() { let row = table.selectedRow; guard row >= 0, row < filtered.count, let id = filtered[row]["id"] as? String else { return }; let choose = onChoose; window.sheetParent?.endSheet(window); onClose?(); choose?(id) }
+}
+private var controls: Controls?
+
+@_cdecl("fm1_studio_attach") public func attach(_ raw: UnsafeMutableRawPointer) {
+    let window = Unmanaged<NSWindow>.fromOpaque(raw).takeUnretainedValue()
+    if let resources = ProcessInfo.processInfo.environment["FM1_STUDIO_RESOURCES"],
+       let icon = NSImage(contentsOfFile: URL(fileURLWithPath: resources).appendingPathComponent("FM1Studio.icns").path) {
+        NSApplication.shared.applicationIconImage = icon
+    }
+    let c = Controls(); controls = c; c.setup(window)
+}
+@_cdecl("fm1_studio_poll") public func poll() -> UnsafeMutablePointer<CChar>? {
+    guard let c = controls else { return nil }
+    if let value = c.pending { c.pending = nil; c.pendingRestart = false; return strdup(value) }
+    if !c.midiRequests.isEmpty { return strdup(c.midiRequests.removeFirst()) }
+    return nil
+}
+
+@_cdecl("fm1_studio_error") public func showError(_ message: UnsafePointer<CChar>) {
+    let alert = NSAlert(); alert.messageText = "MIDI-filen kunde inte spelas"; alert.informativeText = String(cString: message); alert.runModal()
+}
+
+@_cdecl("fm1_studio_midi_analysis") public func showMidiAnalysis(_ message: UnsafePointer<CChar>) {
+    guard let data = String(cString: message).data(using: .utf8), let value = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return }
+    controls?.showMidiAnalysis(value)
+}
+
+// minifb's macOS coordinates derive content height from the frame's style, which does not
+// account for an attached toolbar. Ask the actual panel view instead.
+@_cdecl("fm1_studio_mouse") public func mouse(_ x: UnsafeMutablePointer<Float>, _ y: UnsafeMutablePointer<Float>) -> Int32 {
+    guard let window = controls?.window, let view = window.contentView else { return 0 }
+    let point = view.convert(window.mouseLocationOutsideOfEventStream, from: nil)
+    let bounds = view.bounds
+    guard bounds.width > 0, bounds.height > 0, bounds.contains(point) else { return 0 }
+    x.pointee = Float((point.x - bounds.minX) * 1280 / bounds.width)
+    let fromTop = view.isFlipped ? point.y - bounds.minY : bounds.maxY - point.y
+    y.pointee = Float(fromTop * 820 / bounds.height)
+    return 1
+}
+
+#if FM1_STUDIO_SELF_TEST
+func runControlsSelfTest() {
+    _ = NSApplication.shared
+    let testControls = Controls()
+    testControls.theme.addItems(withTitles: testControls.themes.map { $0.0 })
+    testControls.theme.selectItem(at: 0)
+    testControls.fw = "/tmp/example.fwsc"
+    testControls.publish("theme")
+    testControls.publish("latency")
+    let live = try! JSONSerialization.jsonObject(with: Data(testControls.pending!.utf8)) as! [String: Any]
+    precondition(live["kind"] as? String == "live")
+    testControls.publish("restart")
+    testControls.publish("theme")
+    let restart = try! JSONSerialization.jsonObject(with: Data(testControls.pending!.utf8)) as! [String: Any]
+    precondition(restart["kind"] as? String == "restart")
+    testControls.enqueueMidi(["kind": "midi_start", "path": "/tmp/test.mid", "channel": 1])
+    testControls.enqueueMidi(["kind": "midi_stop"])
+    precondition(testControls.midiRequests.count == 2)
+    let start = try! JSONSerialization.jsonObject(with: Data(testControls.midiRequests[0].utf8)) as! [String: Any]
+    let stop = try! JSONSerialization.jsonObject(with: Data(testControls.midiRequests[1].utf8)) as! [String: Any]
+    precondition(start["kind"] as? String == "midi_start" && stop["kind"] as? String == "midi_stop")
+    let fixtures: [[String: Any]] = [
+        ["id": "felucca", "name": "Felucca", "author": "hugelton", "about": "FM synth"],
+        ["id": "sloop", "name": "SLOOP", "author": "isod89", "about": "Synth"]
+    ]
+    let browser = FirmwareBrowser(entries: fixtures, resources: ProcessInfo.processInfo.environment["FM1_TEST_RESOURCES"]!, selectedPath: "/tmp/felucca.fwsc")
+    precondition(browser.table.numberOfRows == 2)
+    browser.search.stringValue = "isod89"
+    browser.controlTextDidChange(Notification(name: NSControl.textDidChangeNotification))
+    precondition(browser.filtered.count == 1 && browser.filtered[0]["id"] as? String == "sloop")
+    browser.search.stringValue = "felucca"
+    browser.controlTextDidChange(Notification(name: NSControl.textDidChangeNotification))
+    precondition(browser.image.image != nil)
+    browser.search.stringValue = ""
+    browser.controlTextDidChange(Notification(name: NSControl.textDidChangeNotification))
+    let catalogPath = ProcessInfo.processInfo.environment["FM1_TEST_CATALOG"]
+    let catalogData = catalogPath.flatMap { try? Data(contentsOf: URL(fileURLWithPath: $0)) }
+    let catalog = catalogData.flatMap { (try? JSONSerialization.jsonObject(with: $0)) as? [[String: Any]] }
+    if let entry = catalog?.first(where: { $0["preview"] as? String == "boot" }), let id = entry["id"] as? String {
+        let bootPreview = FirmwareBrowser(entries: [entry], resources: ProcessInfo.processInfo.environment["FM1_TEST_RESOURCES"]!, selectedPath: "/tmp/\(id).fwsc")
+        precondition(bootPreview.image.image != nil && bootPreview.hint.stringValue.contains("startprovet"))
+    }
+    let previewBrowser = catalog.map { FirmwareBrowser(entries: $0, resources: ProcessInfo.processInfo.environment["FM1_TEST_RESOURCES"]!, selectedPath: "/tmp/felucca.fwsc") } ?? browser
+    if let output = ProcessInfo.processInfo.environment["FM1_TEST_SCREENSHOT"], let view = previewBrowser.window.contentView, let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
+        view.layoutSubtreeIfNeeded()
+        view.cacheDisplay(in: view.bounds, to: rep)
+        try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: output))
+    }
+    print("Live changes and restart coalescing OK")
+    print("Firmware search, selection and preview OK")
+}
+#endif
