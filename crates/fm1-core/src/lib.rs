@@ -2848,7 +2848,9 @@ impl Cpu {
             }
         };
         match s {
-            "nop" | "csync" | "pfetch [R]"
+            // `sevl` / `sevg` / `wfe`: on hardware no visible change, no idle peer woken, and
+            // `wfe` never blocked (pi32v2-isa hw/fm1-2026-10-24-v4, app3, app4)
+            "nop" | "csync" | "pfetch [R]" | "sevl" | "sevg" | "wfe"
             | "sti R" | "cli R" => {}
             // freezes the trace unit's PC history (Felucca's and Dinghy's fault stub runs it
             // first, so the crash report's ETM PCs are the ones before the fault): no trace here

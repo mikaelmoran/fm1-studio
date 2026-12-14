@@ -1229,6 +1229,22 @@ mod tests {
     }
 
     #[test]
+    fn send_event_runs_as_a_no_op() {
+        // `42 00` sevl, `43 00` sevg, `44 00` wfe: on hardware nothing visible changed (pi32v2-isa hw/…-v4)
+        for op in [0x42u8, 0x43, 0x44] {
+            let mut mem = vec![0u8; 0x100];
+            mem[..2].copy_from_slice(&[op, 0x00]);
+            let mut cpu = Cpu::new(0);
+            cpu.regs = std::array::from_fn(|k| 0x1234_0000 + k as u32);
+            (cpu.sp, cpu.flags, cpu.rets) = (0x80, 5, 0x40);
+            let before = (cpu.regs, cpu.sp, cpu.flags, cpu.rets);
+            cpu.step(&mut FlatRam::new(mem)).unwrap();
+            assert_eq!((cpu.regs, cpu.sp, cpu.flags, cpu.rets), before, "{op:#x}");
+            assert_eq!(cpu.pc, 2, "{op:#x} falls through");
+        }
+    }
+
+    #[test]
     fn the_forms_run_here() {
         // every form whose arm runs is decoded; a pair head runs as its base
         let run: Vec<&str> = FORMS.iter().zip(table()).filter(|(_, t)| t.is_some()).map(|(f, _)| f.id).collect();
