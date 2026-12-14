@@ -12,7 +12,13 @@ SMK-37, startar i stället en ny emuleringsprocess som tidigare.
 Panelen tonas mellan färger och in/ut vid laddning. Toningarna gäller bilden;
 de utför ingen separat ljudfade.
 
-Biblioteket innehåller 200 paket. Välj Bibliotek för att söka, läsa
+Menyraden har samma val med kortkommandon: ⌘L bibliotek, ⌘O egen firmware,
+⌘B DX7-bank, ⇧⌘M spela MIDI-fil, ⌘. stoppa MIDI, och färgerna under Visa.
+⌘Q stänger fönstret på samma sätt som stängknappen, så att flashinnehållet
+sparas innan appen avslutas.
+
+Biblioteket innehåller 700 paket. Paket med samma namn visas med skapare
+och vid behov version i firmwarelistan. Välj Bibliotek för att söka, läsa
 beskrivningar och se förhandsbilder. Egna paket väljs med Öppna. Alla paket
 har separata sparfiler under `~/Library/Application Support/FM1 Studio/`,
 som delas med den tidigare Studio-versionen. En vald DX7-bank får en egen

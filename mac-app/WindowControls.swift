@@ -29,9 +29,13 @@ private final class Controls: NSObject, NSToolbarDelegate {
         self.window = window
         fw = arg("--fwsc"); bank = arg("--syx")
         if let data = try? Data(contentsOf: URL(fileURLWithPath: resources).appendingPathComponent("library.json")), let json = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] { names = json }
-        for entry in names {
-            guard let id = entry["id"] as? String, let name = entry["name"] as? String else { continue }
-            firmware.addItem(withTitle: name); firmware.lastItem?.representedObject = id
+        // (a title shared by several packages, three "Felucca"s, gets the author and the version:
+        // `addItem(withTitle:)` would also have dropped all but the last, the chosen one among them)
+        let titles = Controls.uniqueTitles(names)
+        for (entry, title) in zip(names, titles) {
+            guard let id = entry["id"] as? String, entry["name"] is String else { continue }
+            let item = NSMenuItem(title: title, action: nil, keyEquivalent: ""); item.representedObject = id
+            firmware.menu?.addItem(item)
             let path = pathFor(id)
             if URL(fileURLWithPath: path).standardizedFileURL.path == URL(fileURLWithPath: fw).standardizedFileURL.path { firmware.select(firmware.lastItem) }
         }
@@ -44,6 +48,68 @@ private final class Controls: NSObject, NSToolbarDelegate {
         clock.sizeToFit(); latency.sizeToFit(); accuracy.sizeToFit(); theme.sizeToFit()
         let bar = NSToolbar(identifier: "FM1IntegratedToolbar"); bar.delegate = self; bar.displayMode = .iconAndLabel; bar.allowsUserCustomization = false; window.toolbar = bar
         window.titleVisibility = .visible
+        installMenu()
+    }
+    let themeMenu = NSMenu(title: "Färg")
+    /// The menu bar, in place of minifb's English one. Its Quit ended the process at once
+    /// (`terminate:`), before the emulator saved the flash: Avsluta closes the window as the
+    /// close button does, and the emulator saves and quits as after it.
+    func installMenu() {
+        func item(_ title: String, _ action: Selector?, _ key: String = "", _ mods: NSEvent.ModifierFlags = .command, target: AnyObject? = nil) -> NSMenuItem {
+            let i = NSMenuItem(title: title, action: action, keyEquivalent: key)
+            i.keyEquivalentModifierMask = mods
+            i.target = target ?? (action == nil ? nil : self)
+            return i
+        }
+        func top(_ title: String, _ items: [NSMenuItem]) -> NSMenuItem {
+            let m = NSMenu(title: title); items.forEach { m.addItem($0) }
+            let i = NSMenuItem(title: title, action: nil, keyEquivalent: ""); i.submenu = m; return i
+        }
+        let app = NSApplication.shared
+        let bar = NSMenu()
+        bar.addItem(top("FM1 Studio", [
+            item("Om FM1 Studio", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), target: app),
+            .separator(),
+            item("Göm FM1 Studio", #selector(NSApplication.hide(_:)), "h", target: app),
+            item("Göm övriga", #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option], target: app),
+            item("Visa alla", #selector(NSApplication.unhideAllApplications(_:)), target: app),
+            .separator(),
+            item("Avsluta FM1 Studio", #selector(quit), "q"),
+        ]))
+        bar.addItem(top("Arkiv", [
+            item("Firmwarebibliotek…", #selector(openBrowser), "l"),
+            item("Öppna firmware…", #selector(openFirmware), "o"),
+            .separator(),
+            item("Välj DX7-bank…", #selector(openBank), "b"),
+            item("Rensa DX7-bank", #selector(clearBank)),
+            .separator(),
+            item("Spela MIDI-fil…", #selector(playMidiFile), "m", [.command, .shift]),
+            item("Stoppa MIDI", #selector(stopMidiFile), "."),
+        ]))
+        for (k, t) in themes.enumerated() { let i = item(t.0, #selector(pickTheme(_:))); i.tag = k; themeMenu.addItem(i) }
+        let colors = NSMenuItem(title: "Färg", action: nil, keyEquivalent: ""); colors.submenu = themeMenu
+        bar.addItem(top("Visa", [colors]))
+        bar.addItem(top("Fönster", [item("Minimera", #selector(NSWindow.performMiniaturize(_:)), "m", target: window)]))
+        app.mainMenu = bar
+        markTheme()
+    }
+    func markTheme() { for i in themeMenu.items { i.state = i.tag == theme.indexOfSelectedItem ? .on : .off } }
+    @objc func pickTheme(_ sender: NSMenuItem) { theme.selectItem(at: sender.tag); themeChanged() }
+    @objc func quit() { window?.performClose(nil) }
+    /// Menu titles for the catalogue's entries, in its order: the name, then for a name several
+    /// share the author, then the version, then the id, until each title is its own.
+    static func uniqueTitles(_ entries: [[String: Any]]) -> [String] {
+        let field = { (e: [String: Any], k: String) in (e[k] as? String ?? "").trimmingCharacters(in: .whitespaces) }
+        var titles = entries.map { field($0, "name") }
+        for extra in ["author", "version", "id"] {
+            let counts = Dictionary(titles.map { ($0, 1) }, uniquingKeysWith: +)
+            for (k, e) in entries.enumerated() where counts[titles[k], default: 0] > 1 {
+                let more = field(e, extra)
+                if more.isEmpty { continue }
+                titles[k] = titles[k].hasSuffix(")") ? String(titles[k].dropLast()) + ", \(more))" : titles[k] + " (\(more))"
+            }
+        }
+        return titles
     }
     func pathFor(_ id: String) -> String { let dir = URL(fileURLWithPath: resources); return (id == "mvave-v15" ? dir.appendingPathComponent("mvave-v15.fwsc") : dir.appendingPathComponent("firmwares/\(id).fwsc")).path }
     @objc func chooseFirmware() { guard let id = firmware.selectedItem?.representedObject as? String else { return }; let path = pathFor(id); guard URL(fileURLWithPath: path).standardizedFileURL != URL(fileURLWithPath: fw).standardizedFileURL else { return }; fw = path; changed() }
@@ -100,7 +166,7 @@ private final class Controls: NSObject, NSToolbarDelegate {
         midiRequests.append(text)
     }
     @objc func changed() { publish("restart") }
-    @objc func themeChanged() { publish("theme") }
+    @objc func themeChanged() { markTheme(); publish("theme") }
     @objc func latencyChanged() { publish("latency") }
     func publish(_ kind: String) {
         pendingRestart = pendingRestart || kind == "restart"
@@ -297,6 +363,9 @@ func runControlsSelfTest() {
         view.cacheDisplay(in: view.bounds, to: rep)
         try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: output))
     }
+    let dupes: [[String: Any]] = [["id": "a", "name": "Felucca", "author": "hugelton", "version": "1.0"], ["id": "b", "name": "Felucca", "author": "hugelton", "version": "2.0"], ["id": "c", "name": "Felucca", "author": "x"], ["id": "d", "name": "Wild"]]
+    let unique = Controls.uniqueTitles(dupes)
+    precondition(Set(unique).count == unique.count && unique[3] == "Wild" && unique[2] == "Felucca (x)", "\(unique)")
     print("Live changes and restart coalescing OK")
     print("Firmware search, selection and preview OK")
 }
