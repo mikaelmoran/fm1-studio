@@ -2015,6 +2015,7 @@ fn main() {
     let (mut transition_from, mut transition_buf) = (vec![0u32; W * H], vec![0u32; W * H]);
     #[cfg(target_os = "macos")]
     let mut transition_at = if studio.is_some() { Some(Instant::now()) } else { None };
+    let mut pushed_once = false;
     let mut fb = Vec::new();
     let mut down = [false; 41];
     let mut enc_clicks = [0i32; 7];
@@ -2322,6 +2323,12 @@ fn main() {
                 panel::text(&mut buf, (W - 90) as f32, 12.0, &format!("REC {}:{:02}", s / 60, s % 60), 2, 0xff5050);
             }
         }
+        // (the Mac loop runs at 120 Hz for the keyboard; between panel redraws the frame is the one
+        // already shown, and only the events need the window: no second upload of the same pixels)
+        #[cfg(target_os = "macos")]
+        let push = draw_due || transition_at.is_some() || !pushed_once;
+        #[cfg(not(target_os = "macos"))]
+        let push = true;
         #[cfg(target_os = "macos")]
         let display = if let Some(at) = transition_at {
             let progress = (at.elapsed().as_secs_f64() / 0.22).min(1.0);
@@ -2334,9 +2341,14 @@ fn main() {
         #[cfg(not(target_os = "macos"))]
         let display = &buf[..];
         let (ww, wh) = if cfg!(windows) { win.get_size() } else { (W, H) };
-        let (frame, fw, fh) = fit.frame(display, ww, wh);
-        if win.update_with_buffer(frame, fw, fh).is_err() {
-            break;
+        if push {
+            let (frame, fw, fh) = fit.frame(display, ww, wh);
+            if win.update_with_buffer(frame, fw, fh).is_err() {
+                break;
+            }
+            pushed_once = true;
+        } else {
+            win.update();
         }
         if last_title.elapsed() >= Duration::from_millis(500) {
             let mut extra = String::new();

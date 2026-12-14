@@ -441,6 +441,77 @@ fn studio_knob(buf: &mut [u32], cx: f32, cy: f32, r: f32, angle: f32, glow: f32)
     }
 }
 
+/// A part of the panel as `memo` last drew it: the pixels under it, and what it left there.
+struct Memo {
+    key: u64,
+    rect: (usize, usize, usize, usize),
+    under: Vec<u32>,
+    drawn: Vec<u32>,
+}
+
+thread_local! {
+    static MEMOS: std::cell::RefCell<Vec<Option<Memo>>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+/// `paint` within the canvas rectangle x0..=x1, y0..=y1 (everything it may touch), slot `slot` of
+/// the frame. Where the slot's key and the pixels under it are the same as last time, the pixels
+/// it left then are copied back instead: the same frame, without the per-pixel work (the knobs'
+/// trigonometry was a third of the live app's time).
+fn memo(buf: &mut [u32], slot: usize, key: u64, (x0, y0, x1, y1): (f32, f32, f32, f32), paint: impl FnOnce(&mut [u32])) {
+    let cw = CANVAS_W.with(|c| c.get());
+    let ch = buf.len() / cw;
+    let clip = |v: f32, n: usize| (v.max(0.0) as usize).min(n);
+    let (x0, x1, y0, y1) = (clip(x0.floor(), cw), clip(x1.ceil() + 1.0, cw), clip(y0.floor(), ch), clip(y1.ceil() + 1.0, ch));
+    if x0 >= x1 || y0 >= y1 {
+        return paint(buf);
+    }
+    let rect = (x0, y0, x1, y1);
+    let rows = |b: &[u32], into: &mut Vec<u32>| {
+        into.clear();
+        for y in y0..y1 {
+            into.extend_from_slice(&b[y * cw + x0..y * cw + x1]);
+        }
+    };
+    MEMOS.with(|m| {
+        let mut m = m.borrow_mut();
+        if m.len() <= slot {
+            m.resize_with(slot + 1, || None);
+        }
+        if let Some(e) = &m[slot] {
+            let w = x1 - x0;
+            if e.key == key && e.rect == rect && (y0..y1).enumerate().all(|(k, y)| buf[y * cw + x0..y * cw + x1] == e.under[k * w..(k + 1) * w]) {
+                for (k, y) in (y0..y1).enumerate() {
+                    buf[y * cw + x0..y * cw + x1].copy_from_slice(&e.drawn[k * w..(k + 1) * w]);
+                }
+                return;
+            }
+        }
+        // (a part that changes often, an LED's colour, repaints every frame: its buffers are kept)
+        let e = m[slot].get_or_insert_with(|| Memo { key, rect, under: Vec::new(), drawn: Vec::new() });
+        (e.key, e.rect) = (key, rect);
+        rows(buf, &mut e.under);
+        paint(buf);
+        rows(buf, &mut e.drawn);
+    })
+}
+
+/// A key for `memo` from a part's parameters.
+fn memo_key(parts: &[u32]) -> u64 {
+    use std::hash::{Hash, Hasher};
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    parts.hash(&mut h);
+    h.finish()
+}
+
+/// A knob (`knob`, or `studio_knob` for the studio theme), through `memo`.
+fn knob_memo(buf: &mut [u32], slot: usize, studio: bool, cx: f32, cy: f32, r: f32, angle: f32, glow: f32) {
+    let key = memo_key(&[studio as u32, cx.to_bits(), cy.to_bits(), r.to_bits(), angle.to_bits(), glow.to_bits()]);
+    // (both reach r + 5 out from the centre, and r + 7 down, for the shadow)
+    memo(buf, slot, key, (cx - r - 8.0, cy - r - 8.0, cx + r + 8.0, cy + r + 10.0), |b| {
+        if studio { studio_knob(b, cx, cy, r, angle, glow) } else { knob(b, cx, cy, r, angle, glow) }
+    });
+}
+
 pub struct State<'a> {
     pub lcd: &'a [u16],
     pub enc_clicks: &'a [i32; 7],
@@ -474,12 +545,10 @@ pub fn draw(buf: &mut [u32], base: &[u32], st: &State, theme: &Theme) {
     for (i, (_, _, cx, cy, r)) in ENCS.iter().enumerate() {
         let glow = (st.turning[i] as f32 / 10.0).min(1.0);
         let angle = (st.enc_clicks[i] as f32 * 18.0).to_radians();
-        if theme.is_studio() { studio_knob(buf, *cx, *cy, *r, angle, glow); }
-        else { knob(buf, *cx, *cy, *r, angle, glow); }
+        knob_memo(buf, i, theme.is_studio(), *cx, *cy, *r, angle, glow);
     }
     let pa = (-135.0 + 270.0 * st.pot as f32 / 1023.0).to_radians();
-    if theme.is_studio() { studio_knob(buf, POT.0, POT.1, POT.2, pa, (st.turning[7] as f32 / 10.0).min(1.0)); }
-    else { knob(buf, POT.0, POT.1, POT.2, pa, (st.turning[7] as f32 / 10.0).min(1.0)); }
+    knob_memo(buf, ENCS.len(), theme.is_studio(), POT.0, POT.1, POT.2, pa, (st.turning[7] as f32 / 10.0).min(1.0));
     // buttons: pressed sinks, LED tints the cap
     for (name, id, x, y, w, h) in buttons() {
         let down = st.down[id as usize];
@@ -487,9 +556,16 @@ pub fn draw(buf: &mut [u32], base: &[u32], st: &State, theme: &Theme) {
         let tint = if id == 12 { GREEN } else { AMBER };
         let off = if down { 2.0 } else { 0.0 };
         let (top, bot) = (mix(theme.btn_top, tint, led * 0.85), mix(theme.btn_bot, tint, led * 0.7));
-        rrect(buf, x as f32, y as f32 + off, w as f32, h as f32, 9.0, top, bot);
         let ink = if led > 0.5 { 0x2a1a03 } else { theme.btn_ink };
-        text(buf, (x + w / 2) as f32, (y + h / 2) as f32 - 7.0 + off, name, 2, ink);
+        let (tx, ty) = ((x + w / 2) as f32, (y + h / 2) as f32 - 7.0 + off);
+        // (the label may be wider than its cap: 12 pixels a letter at scale 2, 14 high)
+        let half = (name.len() * 6) as f32 + 2.0;
+        let rect = ((x as f32).min(tx - half) - 2.0, (y as f32 + off).min(ty) - 2.0, ((x + w) as f32).max(tx + half) + 2.0, (y as f32 + off + h as f32).max(ty + 14.0) + 2.0);
+        let key = memo_key(&[id as u32, x as u32, y as u32, w as u32, h as u32, off.to_bits(), top, bot, ink]);
+        memo(buf, 16 + id as usize, key, rect, |b| {
+            rrect(b, x as f32, y as f32 + off, w as f32, h as f32, 9.0, top, bot);
+            text(b, tx, ty, name, 2, ink);
+        });
     }
     // note keys: pills with a ridge; pressed and lit keys glow
     for (id, x, y, w, h, black) in keys() {
@@ -498,9 +574,14 @@ pub fn draw(buf: &mut [u32], base: &[u32], st: &State, theme: &Theme) {
         let off = if down { 3.0 } else { 0.0 };
         let heat = if down { 0.55 } else { led * 0.6 };
         let (key_top, key_bot, key_line) = if theme.is_studio() && black { (0x526c70, 0x2a4449, 0xb6d3cd) } else { (theme.key_top, theme.key_bot, theme.key_line) };
-        rrect(buf, x as f32, y as f32 + off, w as f32, h as f32, w as f32 / 2.0, mix(key_top, AMBER, heat), mix(key_bot, AMBER, heat * 0.8));
+        let (top, bot) = (mix(key_top, AMBER, heat), mix(key_bot, AMBER, heat * 0.8));
         let line = mix(key_line, 0xffe2b0, if down { 1.0 } else { led });
-        rrect(buf, (x + w / 2) as f32 - 2.5, y as f32 + 18.0 + off, 5.0, h as f32 - 36.0, 2.5, line, line);
+        let rect = (x as f32 - 2.0, y as f32 + off - 2.0, (x + w) as f32 + 2.0, (y + h) as f32 + off + 2.0);
+        let key = memo_key(&[id as u32, x as u32, y as u32, w as u32, h as u32, off.to_bits(), top, bot, line]);
+        memo(buf, 64 + id as usize, key, rect, |b| {
+            rrect(b, x as f32, y as f32 + off, w as f32, h as f32, w as f32 / 2.0, top, bot);
+            rrect(b, (x + w / 2) as f32 - 2.5, y as f32 + 18.0 + off, 5.0, h as f32 - 36.0, 2.5, line, line);
+        });
     }
 }
 
@@ -655,6 +736,39 @@ mod tests {
             put(&mut buf, 0, 0, 0xffffff, a);
             assert_eq!(buf[0], mix(0x000000, 0xffffff, a), "a = {a}");
         }
+    }
+
+    /// `draw` with whatever `memo` kept from earlier frames, and with nothing kept (every part
+    /// painted afresh): frame by frame, the same pixels.
+    #[test]
+    fn memoised_frames_match_fresh_ones() {
+        let clear = || MEMOS.with(|m| m.borrow_mut().clear());
+        clear();
+        let mut lcd = vec![0u16; 240 * 240];
+        let (mut clicks, mut down, mut leds, mut turning) = ([0i32; 7], [false; 41], [0f32; 41], [0u32; 8]);
+        let (mut kept, mut fresh) = (vec![0u32; W * H], vec![0u32; W * H]);
+        let mut timing = (std::time::Duration::ZERO, std::time::Duration::ZERO);
+        for frame in 0..24u32 {
+            let theme = Theme::by_name(if frame < 12 { "studio" } else { "default" });
+            let base = super::base(theme);
+            // the screen changes every frame; the knobs, keys and LEDs now and then
+            lcd.iter_mut().enumerate().for_each(|(k, p)| *p = (k as u32 * 31 + frame * 977) as u16);
+            if frame % 3 == 1 { clicks[frame as usize % 7] += 1; turning[frame as usize % 8] = 10; }
+            if frame % 4 == 2 { turning.iter_mut().for_each(|t| *t = t.saturating_sub(3)); }
+            if frame % 5 == 0 { down[frame as usize % 41] ^= true; leds[(frame as usize * 7) % 41] = 0.05; }
+            let st = State { lcd: &lcd, enc_clicks: &clicks, pot: (frame * 41 % 1024) as u16 / 4 * 4, down: &down, leds: &leds, turning: &turning };
+            let t = std::time::Instant::now();
+            draw(&mut kept, &base, &st, theme);
+            timing.0 += t.elapsed();
+            let memos = MEMOS.with(|m| std::mem::take(&mut *m.borrow_mut()));
+            let t = std::time::Instant::now();
+            draw(&mut fresh, &base, &st, theme);
+            timing.1 += t.elapsed();
+            MEMOS.with(|m| *m.borrow_mut() = memos);
+            assert!(kept == fresh, "frame {frame}: memoised and fresh frames differ");
+        }
+        clear();
+        eprintln!("24 frames: memoised {:?}, fresh {:?}", timing.0, timing.1);
     }
 
     #[test]
