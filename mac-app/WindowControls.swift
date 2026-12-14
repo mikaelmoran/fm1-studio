@@ -1,4 +1,10 @@
 import AppKit
+import UniformTypeIdentifiers
+
+/// The content types for file extensions (a .fwsc or .syx has no registered type of its own).
+private func fileTypes(_ extensions: String...) -> [UTType] {
+    extensions.map { UTType(filenameExtension: $0) ?? UTType(exportedAs: "se.local.fm1studio.\($0)") }
+}
 
 private final class Controls: NSObject, NSToolbarDelegate {
     weak var window: NSWindow?
@@ -41,7 +47,7 @@ private final class Controls: NSObject, NSToolbarDelegate {
     }
     func pathFor(_ id: String) -> String { let dir = URL(fileURLWithPath: resources); return (id == "mvave-v15" ? dir.appendingPathComponent("mvave-v15.fwsc") : dir.appendingPathComponent("firmwares/\(id).fwsc")).path }
     @objc func chooseFirmware() { guard let id = firmware.selectedItem?.representedObject as? String else { return }; let path = pathFor(id); guard URL(fileURLWithPath: path).standardizedFileURL != URL(fileURLWithPath: fw).standardizedFileURL else { return }; fw = path; changed() }
-    @objc func openFirmware() { let p = NSOpenPanel(); p.allowedFileTypes = ["fwsc"]; if p.runModal() == .OK, let path = p.url?.path { fw = path; changed() } }
+    @objc func openFirmware() { let p = NSOpenPanel(); p.allowedContentTypes = fileTypes("fwsc"); if p.runModal() == .OK, let path = p.url?.path { fw = path; changed() } }
     @objc func openBrowser() {
         guard let window = window, browser == nil else { return }
         let picker = FirmwareBrowser(entries: names, resources: resources, selectedPath: fw)
@@ -55,10 +61,10 @@ private final class Controls: NSObject, NSToolbarDelegate {
         }
         window.beginSheet(picker.window)
     }
-    @objc func openBank() { let p = NSOpenPanel(); p.allowedFileTypes = ["syx"]; if p.runModal() == .OK, let path = p.url?.path { bank = path; changed() } }
+    @objc func openBank() { let p = NSOpenPanel(); p.allowedContentTypes = fileTypes("syx"); if p.runModal() == .OK, let path = p.url?.path { bank = path; changed() } }
     @objc func clearBank() { bank = ""; changed() }
     @objc func playMidiFile() {
-        let picker = NSOpenPanel(); picker.allowedFileTypes = ["mid", "midi"]; picker.title = "Välj en MIDI-fil"
+        let picker = NSOpenPanel(); picker.allowedContentTypes = fileTypes("mid", "midi"); picker.title = "Välj en MIDI-fil"
         guard picker.runModal() == .OK, let url = picker.url else { return }
         enqueueMidi(["kind": "midi_analyze", "path": url.path])
     }
