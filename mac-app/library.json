@@ -553,7 +553,7 @@
     "name": "Evander's Music Box",
     "version": "1.5.2",
     "author": "Michail Tsakiroglou",
-    "license": "see the repository",
+    "license": "GPL-3.0-or-later",
     "repo": "https://github.com/MikeTsak/Evanders-Music-Box--FM-1-LARP-firmware",
     "about": "A bard's instrument for LARP, medieval and high fantasy: recorder, hurdy-gurdy, harp and a tavern kit on four tracks, encounters and songs for the table. \"Mother Melody hears thy song.\""
   },
@@ -1566,15 +1566,6 @@
     "about": "A six-track groovebox built on Felucca 1.1.5: fourteen synth and drum engines, a 64-step sequencer with chords, ratchets and locks, songs and a performance layer."
   },
   {
-    "id": "sloop-alg",
-    "name": "SLOOP ALG",
-    "version": "ALG05-TEST",
-    "author": "shaw-core",
-    "license": "none stated (a SLOOP fork)",
-    "repo": "https://github.com/shaw-core/Sloop_ALG02",
-    "about": "A SLOOP test build with extra FM algorithms."
-  },
-  {
     "id": "sloop-banks",
     "name": "SLOOP DX7 Banks",
     "version": "2.5-b28-test",
@@ -1741,7 +1732,7 @@
     "name": "VESPER",
     "version": "2.0.2",
     "author": "Fat Cat Studios",
-    "license": "see the repository",
+    "license": "GPL-3.0-only with the FM1 SDK exception",
     "repo": "https://github.com/fatcatstudios-hub/vesper-fm1",
     "about": "An ambient worship synth. Each scene layers four lush voices in any major key around a crystal orbit home screen: pads, plucks, piano and swells. Shape them with drive, tone, granular clouds, shimmer, reverb and delay, then play live over the scene or record into it."
   },
@@ -4655,20 +4646,6 @@
     "preview": "boot"
   },
   {
-    "id": "community-codingslapfu-slap-5-acc0bb09",
-    "name": "SLAP 5",
-    "author": "CodingSlapfu",
-    "license": "MPL-2.0",
-    "repo": "https://github.com/CodingSlapfu/SLAP-5",
-    "about": "SLAP-5: Original 5-track groovebox firmware for the M-VAVE FM-1, featuring 25 synth engines, 128 patches, SLAP STUDIO web editor and SLAP FLASH installer.",
-    "version": "v0.1.48-hardware-testing",
-    "source": "https://github.com/CodingSlapfu/SLAP-5/releases/download/v0.1.48-hardware-testing/SLAP-5-0.1.48.fwsc",
-    "sha256": "9bcf3b342c0e376ab831e6439683c53a78390020cb6d352f7aa7eb248cb97fbe",
-    "boot_test_ms": 1500,
-    "boot_audio_frames": 60416,
-    "preview": "boot"
-  },
-  {
     "id": "community-comradevergreen-fm-evergreen-a72caf11",
     "name": "fm evergreen",
     "author": "Comradevergreen",
@@ -4904,20 +4881,6 @@
     "sha256": "cd4b8f82764beb3c71d065805c43cbba6c4217ab7b2607cceaf88cf0d0cf2461",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58368,
-    "preview": "boot"
-  },
-  {
-    "id": "community-dedrichvondorn-wt2-fm1-firmware-72e31fc5",
-    "name": "wt2 fm1 firmware",
-    "author": "DedrichVonDorn",
-    "license": "GPL-3.0",
-    "repo": "https://github.com/DedrichVonDorn/wt2-fm1-firmware",
-    "about": "WT-2: wavetable synth firmware for the M-Vave FM-1 (GPL-3.0)",
-    "version": "source 7cb737af",
-    "source": "https://raw.githubusercontent.com/DedrichVonDorn/wt2-fm1-firmware/7cb737afaafd84fef72f002fb04364bbd2ebb2fb/official/FM-1.fwsc",
-    "sha256": "d017fb65e70aca97ee29d944470c3515a74581df5c0576bf70de917c7b2b61d5",
-    "boot_test_ms": 1500,
-    "boot_audio_frames": 37632,
     "preview": "boot"
   },
   {
@@ -7912,20 +7875,6 @@
     "version": "build a53ecf4",
     "source": "https://github.com/2bbb/fm1-firmware-collection/releases/download/latest/rodneff__wndrfm1-a53ecf4.fwsc",
     "sha256": "7dfc4a84b6463813362cfedf83ee0acb3e998029682fffb7d9d8f93628ee3cb1",
-    "boot_test_ms": 1500,
-    "boot_audio_frames": 60928,
-    "preview": "boot"
-  },
-  {
-    "id": "community-rondlite-felucca-rainbow-dutch-addd0b97",
-    "name": "felucca rainbow dutch",
-    "author": "rondlite",
-    "license": "GPL-3.0",
-    "repo": "https://github.com/rondlite/felucca-rainbow-dutch",
-    "about": "Rainbow mode Dutch: a music toy for little hands. Firmware for the M-VAVE FM-1, a fork of Felucca.",
-    "version": "build 04a86b4",
-    "source": "https://github.com/2bbb/fm1-firmware-collection/releases/download/latest/rondlite__felucca-rainbow-dutch-04a86b4.fwsc",
-    "sha256": "2597ade6a54f7aac635000032fb679e9f7174c4be7ffe5ce18123b68ba87128a",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60928,
     "preview": "boot"

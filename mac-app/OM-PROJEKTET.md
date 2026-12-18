@@ -45,7 +45,7 @@ mått på den totala svarstiden från tangenttryckning till högtalare.
 
 Firmwarepaketen har sina respektive upphovsmän och licenser; uppgifter från
 katalogen finns i `mac-app/library.json`.
-Biblioteket innehåller 700 paket. De senaste 500 hämtades från FM-1 Firmware
+Biblioteket innehåller 696 paket. De senaste 500 hämtades från FM-1 Firmware
 Hub och projektkällor via fm1-firmware-collection, deduplicerades och kördes
 1,5 sekunder i emulatorn med tangenttryckningar. Kontrollresultat, paketets
 källadress och SHA-256 finns i `mac-app/library-700-check.json` respektive

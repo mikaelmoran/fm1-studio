@@ -17,7 +17,7 @@ Menyraden har samma val med kortkommandon: ⌘L bibliotek, ⌘O egen firmware,
 ⌘Q stänger fönstret på samma sätt som stängknappen, så att flashinnehållet
 sparas innan appen avslutas.
 
-Biblioteket innehåller 700 paket. Paket med samma namn visas med skapare
+Biblioteket innehåller 696 paket. Paket med samma namn visas med skapare
 och vid behov version i firmwarelistan. Välj Bibliotek för att söka, läsa
 beskrivningar och se förhandsbilder. Egna paket väljs med Öppna. Alla paket
 har separata sparfiler under `~/Library/Application Support/FM1 Studio/`,

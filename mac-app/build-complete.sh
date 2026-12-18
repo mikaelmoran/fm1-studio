@@ -14,6 +14,9 @@ swiftc -O -emit-library mac-app/WindowControls.swift -o "$app/Contents/Resources
 cp target/release/fm1-live reference/firmwares/mvave-v15.fwsc LICENSE "$app/Contents/Resources/"
 cp mac-app/FM1Studio.icns "$app/Contents/Resources/FM1Studio.icns"
 cp mac-app/PI32V2-CC0-1.0.txt "$app/Contents/Resources/"
+rm -rf "$app/Contents/Resources/third-party"
+rsync -a --exclude .cache --exclude .gitignore mac-app/third-party/ "$app/Contents/Resources/third-party/"
+rm -f "$app/Contents/Resources/firmwares/"*.fwsc
 cp reference/firmwares/*.fwsc "$app/Contents/Resources/firmwares/"
 cp mac-app/library.json "$app/Contents/Resources/library.json"
 cp web/shots/*.webp "$app/Contents/Resources/previews/"
