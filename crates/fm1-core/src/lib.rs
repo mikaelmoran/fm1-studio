@@ -100,6 +100,12 @@ pub trait Bus {
     }
     /// `idle` on `core`: it waits for an interrupt (a bus with a clock may skip ahead).
     fn idle(&mut self, _core: u32) {}
+    /// `core` ran a word an FM-1 raises the illegal-instruction exception on (fm1-isa's
+    /// `illegal` classes). True: the bus raised it, and the word did nothing else. False (a bus
+    /// with no exception to raise): the run halts on the word, as on one with no class.
+    fn illegal(&mut self, _core: u32) -> bool {
+        false
+    }
     /// Interrupts may have just been unmasked (`sti`, `icfg = R`): with one pending, the run
     /// loop must look before the next instruction, as it does after a slow-path instruction.
     fn irq_window(&mut self) {}
@@ -2857,6 +2863,12 @@ impl Cpu {
             "trigger" => {}
             // the core halts until an interrupt: the bus may let time pass
             "idle" => bus.idle(self.core_id),
+            // a word the chip traps on: the bus raises the exception, or the run halts here
+            "illegal" => {
+                if !bus.illegal(self.core_id) {
+                    return Ok(None);
+                }
+            }
             "sti" => self.ie = true,
             "cli" => self.ie = false,
             "R = R" => { let d = r(self, 0)?; self.regs[d] = self.regs[r(self, 1)?]; }
@@ -3393,10 +3405,10 @@ impl Cpu {
                 }
             }
             24 => {
-                // `ifeq/ifne goto #off` (40/41 e8): off = 2*sext16(bits(16,31)); eq is psr's Z
+                // `ifeq/ifne goto #off` (40 e8 / c0 e8): off = 2*sext16(bits(16,31)); eq is psr's Z
                 let raw = insn.raw;
                 let off = 2 * ((raw >> 16) as u16 as i16 as i64);
-                let want = raw & 1 == 0;
+                let want = raw & 0x80 == 0;
                 if (self.flags & F_Z != 0) == want {
                     jumped = Some((next_pc as i64 + off) as u32);
                 }
@@ -5268,6 +5280,52 @@ mod tests {
     }
 
     #[test]
+    fn a_word_the_chip_traps_on_is_the_buses_to_raise_or_the_runs_halt() {
+        // `00 e8 01 1e`: a float compare-branch's bytes with second-word bits 11..10 = 11, the
+        // illegal-instruction exception on an FM-1. A bus that raises it: the word does nothing
+        // else and the run goes on after it. A bus that does not (FlatRam): a halt, by its class.
+        struct Raises { mem: Vec<u8>, raised: Vec<u32> }
+        impl Bus for Raises {
+            fn read8(&mut self, a: u32) -> u8 { *self.mem.get(a as usize).unwrap_or(&0) }
+            fn read16(&mut self, a: u32) -> u16 { u16::from_le_bytes([self.read8(a), self.read8(a + 1)]) }
+            fn read32(&mut self, a: u32) -> u32 { u32::from_le_bytes([self.read8(a), self.read8(a + 1), self.read8(a + 2), self.read8(a + 3)]) }
+            fn write8(&mut self, _: u32, _: u8) {}
+            fn write16(&mut self, _: u32, _: u16) {}
+            fn write32(&mut self, _: u32, _: u32) {}
+            fn illegal(&mut self, core: u32) -> bool { self.raised.push(core); true }
+        }
+        let code = vec![0x00, 0xe8, 0x01, 0x1e, 0x20, 0x00, 0, 0, 0, 0];
+        let mut bus = Raises { mem: code.clone(), raised: vec![] };
+        let mut cpu = Cpu::new(0);
+        cpu.regs = std::array::from_fn(|i| 0x1000 + i as u32);
+        let before = (cpu.regs, cpu.flags, cpu.sp);
+        cpu.step(&mut bus).unwrap();
+        assert_eq!((cpu.pc, bus.raised.as_slice(), (cpu.regs, cpu.flags, cpu.sp)), (4, [0].as_slice(), before));
+        cpu.step(&mut bus).unwrap();
+        assert_eq!(cpu.pc, 6, "the next instruction runs");
+        // through the block loop too, compiled or not
+        for jit in [false, true] {
+            let mut bus = Raises { mem: code.clone(), raised: vec![] };
+            let mut cpu = Cpu::new(0);
+            cpu.jit_on = jit;
+            let mut ran = 0;
+            while cpu.pc < 6 && ran < 8 {
+                ran += match cpu.run_fast(&mut bus, 4).unwrap() {
+                    (0, _) => { cpu.step(&mut bus).unwrap(); 1 }
+                    (k, _) => k,
+                };
+            }
+            assert_eq!((cpu.pc, bus.raised.len()), (6, 1), "jit {jit}");
+        }
+        let mut ram = FlatRam::new(code);
+        let mut cpu = Cpu::new(0);
+        match cpu.step(&mut ram) {
+            Err(CoreError::Unsupported { name, .. }) => assert_eq!(name, "iff_pair_eq_ill"),
+            other => panic!("expected Unsupported, got {other:?}"),
+        }
+    }
+
+    #[test]
     fn lockset_retries_while_the_other_core_holds_it() {
         // `41 00` = lockset, `40 00` = lockclr: the cores' hardware lock (`Bus::hw_lock`). Held
         // by the other core, lockset retries (the pc stays); granted, it goes on; lockclr
@@ -6578,6 +6636,25 @@ mod tests {
         let mut c = c;
         c.step(&mut m).unwrap();
         assert_eq!(c.pc, 0, "ifeq goto back: Z set");
+        // forward, with an even offset, as pi32v2-llvm emits it after a testset (JamesOS 1.0):
+        // `b1 00; 40 e8 02 00` skips 4 bytes when the old byte's bit 2 was set (Z), else falls through
+        let (c, mut m) = run1(&[0xb1, 0x00, 0x40, 0xe8, 0x02, 0x00], &[(0x1100, 0x0000_0004)]);
+        let mut c = c;
+        c.step(&mut m).unwrap();
+        assert_eq!(c.pc, 10, "ifeq goto 4: Z set");
+        let (c, mut m) = run1(&[0xb1, 0x00, 0x40, 0xe8, 0x02, 0x00], &[(0x1100, 0x0000_0000)]);
+        let mut c = c;
+        c.step(&mut m).unwrap();
+        assert_eq!(c.pc, 6, "ifeq goto 4: Z clear");
+        // `c0 e8` ifne goto: taken when Z is clear
+        let (c, mut m) = run1(&[0xb1, 0x00, 0xc0, 0xe8, 0x02, 0x00], &[(0x1100, 0x0000_0000)]);
+        let mut c = c;
+        c.step(&mut m).unwrap();
+        assert_eq!(c.pc, 10, "ifne goto 4: Z clear");
+        let (c, mut m) = run1(&[0xb1, 0x00, 0xc0, 0xe8, 0x02, 0x00], &[(0x1100, 0x0000_0004)]);
+        let mut c = c;
+        c.step(&mut m).unwrap();
+        assert_eq!(c.pc, 6, "ifne goto 4: Z set");
         // `01 14` cc = 1 sets the carry alone
         let (c, _) = run1(&[0x01, 0x14], &[]);
         assert_eq!(c.flags, F_C);
@@ -6993,6 +7070,122 @@ mod tests {
         }
     }
 
+    /// Pairs with a 64-bit pair op as the head, from their bytes to compiled code: random loops of encoded
+    /// heads (`.. f1`, some `.. e1`), each with one or two random instructions after it (pair ops, loads, stores,
+    /// stores that raise and clear the interrupt line), stepped one instruction at a time and run through the
+    /// blocks, interpreted and compiled, under random budgets and tick deadlines. Wherever a run stops outside
+    /// a pair it has the registers, sp, pc, memory and writes that stepping has there (and the flags,
+    /// interpreted: compiled code drops flags nothing reads), and compiled and interpreted runs stop at the
+    /// same places. The blocks built must hold glued pair-op heads, or this would check nothing new.
+    #[cfg(native_jit)]
+    #[test]
+    fn pair_op_heads_from_their_bytes_run_in_blocks_as_stepped() {
+        let seed = std::cell::Cell::new(0x1234_5678_9abc_def1u64);
+        let rnd = || { let mut s = seed.get(); s ^= s << 13; s ^= s >> 7; s ^= s << 17; seed.set(s); (s >> 16) as u32 };
+        // what the decoder makes of some bytes: (its micro-op, a pair's head, its syntax, its length)
+        let (mut pcpu, mut pram) = (Cpu::new(0), FlatRam::new(vec![0u8; 0x1000]));
+        let mut probe = |bytes: &[u8], at: usize| -> Option<(Fast, bool, &'static str, u8)> {
+            pram.mem[at..at + 8].fill(0);
+            pram.mem[at..at + bytes.len()].copy_from_slice(bytes);
+            let slot = pcpu.fetch_at(&mut pram, at as u32).ok()?;
+            let (l, x) = (pcpu.icache[slot], pcpu.icache_x[slot]?);
+            Some((l.fast?, l.pair_head, x.pre.syntax, l.len))
+        };
+        // (the second instructions stay in the loop and leave the machine's state alone)
+        let leaves = |s: &str| ["rep", "if", "goto", "call", "rts", "rti", "reti", "pc", "psr", "ie", "icfg", "idle", "trap", "swi", "sys", "cnum", "ssp", "usp"].iter().any(|b| s.contains(b));
+        const STEPS: u64 = 20_000;
+        let (mut glued, mut compiled) = (0u64, 0u64);
+        let mut programs = 0;
+        while programs < 150 {
+            let (mut code, mut text): (Vec<u8>, Vec<String>) = (vec![], vec![]);
+            while code.len() < 0x100 {
+                let head = loop {
+                    let w = [PAIR_OPS[rnd() as usize % 10] as u8, if rnd() % 8 == 0 { 0xe1 } else { 0xf1 }, rnd() as u8, rnd() as u8];
+                    if let Some((Fast::Raw { route: 21, .. }, _, s, 4)) = probe(&w, 0x400) {
+                        text.push(format!("{:03x}: {w:02x?} {s}", code.len()));
+                        break w;
+                    }
+                };
+                code.extend(head);
+                for _ in 0..1 + rnd() % 2 {
+                    let after = loop {
+                        let w: Vec<u8> = match rnd() % 8 {
+                            0 | 1 => vec![PAIR_OPS[rnd() as usize % 10] as u8, 0xe1, rnd() as u8, rnd() as u8],
+                            2 => vec![rnd() as u8, rnd() as u8, rnd() as u8, rnd() as u8],
+                            _ => vec![rnd() as u8, rnd() as u8],
+                        };
+                        let Some((f, false, s, len)) = probe(&w, 0x400) else { continue };
+                        let plain = !f.may_jump() && !matches!(f, Fast::IfBlk { .. } | Fast::SetIe { .. } | Fast::IcfgWr { .. } | Fast::IcfgRd { .. }
+                            | Fast::Swap { .. } | Fast::Rti | Fast::PushSregs { .. } | Fast::PopSregs { .. });
+                        if len as usize == w.len() && plain && !leaves(s) {
+                            text.push(format!("{:03x}: {w:02x?} {s}", code.len()));
+                            break w;
+                        }
+                    };
+                    code.extend(after);
+                }
+            }
+            // (a goto back to the start: found, not encoded by hand)
+            let end = code.len();
+            let Some(back) = (0..=0xffffu32).map(|w| [w as u8, (w >> 8) as u8]).find(|w| matches!(probe(w, end), Some((Fast::Goto { target: 0 }, false, _, 2)))) else { continue };
+            code.extend(back);
+            programs += 1;
+            let text = text.join("\n");
+            let init: Vec<u32> = (0..16).map(|_| match rnd() % 4 { 0 => rnd() % 70, 1 => rnd() % 0x1000, 2 => MMIO + rnd() % 16, _ => rnd() }).collect();
+            let due_on_mmio = rnd() % 2 == 0;
+            let machine = |jit: bool| {
+                let mut xip = code.clone();
+                xip.resize(0x1000, 0);
+                let bus = Clocked { ram: vec![0; 0x1000], xip, cycles: 0, next_due: 5, irq: false, due_on_mmio, writes: 0 };
+                let mut cpu = Cpu::new(0x0200_0000);
+                (cpu.jit_on, cpu.profile, cpu.sp) = (jit, true, 0x800);
+                cpu.regs.copy_from_slice(&init);
+                (cpu, bus)
+            };
+            let state = |c: &Cpu, b: &Clocked| (c.regs, c.flags, c.sp, c.pc, b.ram.iter().fold(0u64, |a, &x| a.wrapping_mul(0x100_0000_01b3) ^ x as u64), b.writes);
+            // stepped: the state after each instruction, and whether a pair is whole there
+            let (mut cpu, mut bus) = machine(false);
+            let mut stepped = vec![(state(&cpu, &bus), true)];
+            for i in 0..STEPS {
+                if let Err(e) = cpu.step(&mut bus) { panic!("step {i} at {:x}: {e:?}\n{text}", cpu.pc); }
+                stepped.push((state(&cpu, &bus), cpu.pair_pending.is_none()));
+            }
+            let (drive, scale) = (rnd() as u64 | 1, [48u64, 300, 3000][programs % 3]);
+            let mut stops = vec![];
+            for jit in [false, true] {
+                let (mut cpu, mut bus) = machine(jit);
+                let mut rng = drive.wrapping_mul(0x9e37_79b9_7f4a_7c15);
+                let mut drnd = move || { rng ^= rng << 13; rng ^= rng >> 7; rng ^= rng << 17; rng };
+                let (mut total, mut ticked, mut trace) = (0u64, false, vec![]);
+                while total < STEPS {
+                    if ticked || bus.tick() { bus.next_due = bus.cycles + 1 + drnd() % scale; }
+                    let budget = (1 + drnd() % scale).min(STEPS - total) as u32;
+                    let (k, due) = match cpu.run_fast(&mut bus, budget).unwrap() {
+                        (0, _) => { cpu.step(&mut bus).unwrap(); (1, false) }
+                        ran => ran,
+                    };
+                    ticked = due;
+                    total += k as u64;
+                    trace.push((k, due, cpu.pc, bus.cycles, bus.irq, cpu.hold_irq, cpu.pair_pending.is_some()));
+                    if cpu.pair_pending.is_none() && cpu.hold_irq == 0 {
+                        let (mut want, whole) = stepped[total as usize];
+                        assert!(whole, "{}: stopped free after {total}, where stepping is inside a pair\n{text}", if jit { "compiled" } else { "interpreted" });
+                        let mut got = state(&cpu, &bus);
+                        if jit { (got.1, want.1) = (0, 0); }
+                        assert!(want == got, "{}: after {total} instructions\nwant {want:x?}\n got {got:x?}\n{text}", if jit { "compiled" } else { "interpreted" });
+                    }
+                }
+                if jit {
+                    compiled += cpu.jit_insns;
+                    glued += cpu.bops.iter().filter(|b| matches!(b.fast, Fast::Raw { route: 21, .. }) && b.pair_head && b.glue).count() as u64;
+                }
+                stops.push(trace);
+            }
+            assert!(stops[0] == stops[1], "compiled and interpreted runs stop at different places\n{text}");
+        }
+        assert!(glued > 1000 && compiled > 100_000, "{glued} glued pair-op heads, {compiled} instructions compiled");
+    }
+
     /// The eight register-base block moves (`eb 00..70`: bit 4 the base written back, bit 5 a
     /// store, bit 6 the block below the base), stepped and through the micro-op blocks. #59:
     /// JIANT halted on `40 eb 06 00`, {r1, r2} = [-r0].
@@ -7239,7 +7432,7 @@ mod tests {
     #[cfg(native_jit)]
     impl Bus for Clocked {
         fn read8(&mut self, a: u32) -> u8 { self.r8(a) }
-        fn read16(&mut self, a: u32) -> u16 { u16::from_le_bytes([self.r8(a), self.r8(a + 1)]) }
+        fn read16(&mut self, a: u32) -> u16 { let a = a & !1; u16::from_le_bytes([self.r8(a), self.r8(a + 1)]) }
         fn read32(&mut self, a: u32) -> u32 { u32::from_le_bytes([self.r8(a), self.r8(a + 1), self.r8(a + 2), self.r8(a + 3)]) }
         fn write8(&mut self, a: u32, v: u8) { self.w8(a, v) }
         fn write16(&mut self, a: u32, v: u16) { for (i, b) in v.to_le_bytes().into_iter().enumerate() { self.w8(a + i as u32, b) } }
@@ -7748,9 +7941,11 @@ impl Fast {
             Fast::AddC { d, a, b, .. } => (m(a) | m(b), m(d)),
             // the 64-bit pair ops (`exec_raw`'s arm 21, whose forms these are): the pair at bits 29..31,
             // or the one register a pair is shifted into (`de` / `df`), from the pair at bits 21..23,
-            // the registers at bits 20..23 and 24..27, or itself. SHRUB's filters and voices are
-            // pairs with one of these as the head and a load or store after it: glued, compiled
-            // code runs them (they were a third of what its two cores ran interpreted)
+            // the registers at bits 20..23 and 24..27, or itself. With these a pair that has one as
+            // its head can be glued, and compiled code then runs it (SHRUB's filters and voices are
+            // such pairs, with a load or store after the head). Glued only: a pair op is never
+            // swapped, as head (`reg_only` has no `Raw`) or as tail (`reads_flags` holds for every
+            // `Raw`). A form not listed here has no registers, so its pair stays on the careful path
             Fast::Raw { route: 21, raw } => {
                 let (p, q, a, b) = (((raw >> 29) & 7) as u8, ((raw >> 21) & 7) as u8, (raw >> 20) as u8, (raw >> 24) as u8);
                 let pair = |p: u8| m(2 * p) | m(2 * p + 1);
@@ -7761,7 +7956,8 @@ impl Fast {
                     0xdf => (pair(q) | m(b), m((raw >> 28) as u8)),
                     0xf8 => (m(a) | m(b), pair(p)),
                     0xfc | 0xfe => (m(a) | m(b) | pair(p), pair(p)),
-                    _ => (pair(q) | m(b), pair(p)),
+                    0xf6 => (pair(q) | m(b), pair(p)),
+                    _ => return None,
                 }
             }
             Fast::IfBlk { .. } | Fast::SetIe { .. } | Fast::IcfgWr { .. } | Fast::Raw { .. } | Fast::Swap { .. } => return None,
