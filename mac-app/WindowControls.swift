@@ -1,4 +1,5 @@
 import AppKit
+import CryptoKit
 import UniformTypeIdentifiers
 
 /// The content types for file extensions (a .fwsc or .syx has no registered type of its own).
@@ -21,7 +22,9 @@ private final class Controls: NSObject, NSToolbarDelegate {
     var fw = "", bank = ""
     var names: [[String: Any]] = []
     let resources = ProcessInfo.processInfo.environment["FM1_STUDIO_RESOURCES"] ?? ""
-    let support = ProcessInfo.processInfo.environment["FM1_STUDIO_SUPPORT"] ?? ""
+    var supportOverride: String?
+    var quietFailures = false
+    var support: String { supportOverride ?? ProcessInfo.processInfo.environment["FM1_STUDIO_SUPPORT"] ?? "" }
     var args = ProcessInfo.processInfo.arguments
     func arg(_ name: String, _ fallback: String = "") -> String { if let i = args.firstIndex(of: name), i + 1 < args.count { return args[i+1] }; return fallback }
     func button(_ title: String, _ action: Selector) -> NSButton { let b = NSButton(title: title, target: self, action: action); b.bezelStyle = .rounded; b.sizeToFit(); return b }
@@ -34,7 +37,7 @@ private final class Controls: NSObject, NSToolbarDelegate {
         let titles = Controls.uniqueTitles(names)
         for (entry, title) in zip(names, titles) {
             guard let id = entry["id"] as? String, entry["name"] is String else { continue }
-            let item = NSMenuItem(title: title, action: nil, keyEquivalent: ""); item.representedObject = id
+            let item = NSMenuItem(title: isInstalled(id) ? title : title + Controls.notDownloaded, action: nil, keyEquivalent: ""); item.representedObject = id
             firmware.menu?.addItem(item)
             let path = pathFor(id)
             if URL(fileURLWithPath: path).standardizedFileURL.path == URL(fileURLWithPath: fw).standardizedFileURL.path { firmware.select(firmware.lastItem) }
@@ -111,20 +114,63 @@ private final class Controls: NSObject, NSToolbarDelegate {
         }
         return titles
     }
-    func pathFor(_ id: String) -> String { let dir = URL(fileURLWithPath: resources); return (id == "mvave-v15" ? dir.appendingPathComponent("mvave-v15.fwsc") : dir.appendingPathComponent("firmwares/\(id).fwsc")).path }
-    @objc func chooseFirmware() { guard let id = firmware.selectedItem?.representedObject as? String else { return }; let path = pathFor(id); guard URL(fileURLWithPath: path).standardizedFileURL != URL(fileURLWithPath: fw).standardizedFileURL else { return }; fw = path; changed() }
-    @objc func openFirmware() { let p = NSOpenPanel(); p.allowedContentTypes = fileTypes("fwsc"); if p.runModal() == .OK, let path = p.url?.path { fw = path; changed() } }
-    @objc func openBrowser() {
-        guard let window = window, browser == nil else { return }
-        let picker = FirmwareBrowser(entries: names, resources: resources, selectedPath: fw)
-        browser = picker
-        picker.onClose = { [weak self] in self?.browser = nil }
-        picker.onChoose = { [weak self] id in
-            guard let self = self else { return }
+    /// M-VAVE's V15 ships in the app; every other package is downloaded from its source when it
+    /// is first chosen, and kept in Application Support/FM1 Studio/firmwares/.
+    static let notDownloaded = "  ↓"
+    func pathFor(_ id: String) -> String { id == "mvave-v15" ? URL(fileURLWithPath: resources).appendingPathComponent("mvave-v15.fwsc").path : URL(fileURLWithPath: support).appendingPathComponent("firmwares/\(id).fwsc").path }
+    func isInstalled(_ id: String) -> Bool { FileManager.default.isReadableFile(atPath: pathFor(id)) }
+    var downloading: String?
+    /// The package on disk, downloaded first if it is not: from the catalogue's `url`, kept only
+    /// with the catalogue's SHA-256 (the version that was checked), then `done` on the main thread.
+    func ensure(_ id: String, _ done: @escaping (Bool) -> Void) {
+        if isInstalled(id) { return done(true) }
+        guard downloading == nil else { return done(false) }
+        guard let entry = names.first(where: { $0["id"] as? String == id }), let link = entry["url"] as? String, let url = URL(string: link), url.scheme == "https", let want = entry["sha256"] as? String else {
+            failed("Paketet har ingen nedladdningsadress i katalogen."); return done(false)
+        }
+        let name = entry["name"] as? String ?? id
+        downloading = id; window?.subtitle = "Hämtar \(name) från \(url.host ?? "källan")…"
+        URLSession.shared.dataTask(with: url) { data, response, error in
+            var problem: String?
+            if let error = error { problem = error.localizedDescription }
+            else if let http = response as? HTTPURLResponse, http.statusCode != 200 { problem = "Servern svarade \(http.statusCode)." }
+            else if let data = data, data.count > 8 << 20 { problem = "Filen är för stor för att vara en firmware." }
+            else if let data = data, SHA256.hash(data: data).map({ String(format: "%02x", $0) }).joined() != want { problem = "Filen hos källan är inte den version som finns i biblioteket (kontrollsumman stämmer inte). Den har kanske uppdaterats." }
+            if problem == nil, let data = data {
+                let dest = URL(fileURLWithPath: self.pathFor(id))
+                do {
+                    try FileManager.default.createDirectory(at: dest.deletingLastPathComponent(), withIntermediateDirectories: true)
+                    try data.write(to: dest, options: .atomic)
+                } catch { problem = error.localizedDescription }
+            }
+            DispatchQueue.main.async {
+                self.downloading = nil; self.window?.subtitle = ""
+                if let problem = problem { self.failed("\(name) kunde inte hämtas från \(link).\n\n\(problem)"); return done(false) }
+                if let item = self.firmware.itemArray.first(where: { $0.representedObject as? String == id }), item.title.hasSuffix(Controls.notDownloaded) { item.title = String(item.title.dropLast(Controls.notDownloaded.count)) }
+                done(true)
+            }
+        }.resume()
+    }
+    func failed(_ text: String) { if quietFailures { return }; let alert = NSAlert(); alert.messageText = "Firmware kunde inte hämtas"; alert.informativeText = text; alert.runModal() }
+    /// The menu back on the firmware that runs (after a download that failed).
+    func selectRunning() { if let item = firmware.itemArray.first(where: { ($0.representedObject as? String).map(pathFor) == fw }) { firmware.select(item) } else { firmware.selectItem(at: 0) } }
+    func run(_ id: String) {
+        ensure(id) { ok in
+            guard ok else { return self.selectRunning() }
             let path = self.pathFor(id)
+            if let item = self.firmware.itemArray.first(where: { $0.representedObject as? String == id }) { self.firmware.select(item) }
             guard URL(fileURLWithPath: path).standardizedFileURL != URL(fileURLWithPath: self.fw).standardizedFileURL else { return }
             self.fw = path; self.changed()
         }
+    }
+    @objc func chooseFirmware() { guard let id = firmware.selectedItem?.representedObject as? String else { return }; run(id) }
+    @objc func openFirmware() { let p = NSOpenPanel(); p.allowedContentTypes = fileTypes("fwsc"); if p.runModal() == .OK, let path = p.url?.path { fw = path; changed() } }
+    @objc func openBrowser() {
+        guard let window = window, browser == nil else { return }
+        let picker = FirmwareBrowser(entries: names, resources: resources, selectedPath: fw, installed: { [weak self] id in self?.isInstalled(id) ?? false })
+        browser = picker
+        picker.onClose = { [weak self] in self?.browser = nil }
+        picker.onChoose = { [weak self] id in self?.run(id) }
         window.beginSheet(picker.window)
     }
     @objc func openBank() { let p = NSOpenPanel(); p.allowedContentTypes = fileTypes("syx"); if p.runModal() == .OK, let path = p.url?.path { bank = path; changed() } }
@@ -214,9 +260,10 @@ private final class FirmwareBrowser: NSObject, NSTableViewDataSource, NSTableVie
     let load = NSButton(title: "Ladda firmware", target: nil, action: nil)
     var onChoose: ((String) -> Void)?
     var onClose: (() -> Void)?
+    let installed: (String) -> Bool
 
-    init(entries: [[String: Any]], resources: String, selectedPath: String) {
-        self.all = entries; self.filtered = entries; self.resources = resources
+    init(entries: [[String: Any]], resources: String, selectedPath: String, installed: @escaping (String) -> Bool = { _ in true }) {
+        self.all = entries; self.filtered = entries; self.resources = resources; self.installed = installed
         self.window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 900, height: 620), styleMask: [.titled], backing: .buffered, defer: false)
         super.init()
         window.title = "Firmwarebibliotek"
@@ -225,7 +272,7 @@ private final class FirmwareBrowser: NSObject, NSTableViewDataSource, NSTableVie
         content.wantsLayer = true
         content.layer?.backgroundColor = NSColor(calibratedRed: 0.075, green: 0.105, blue: 0.125, alpha: 1).cgColor
         let title = NSTextField(labelWithString: "Utforska firmware"); title.font = .systemFont(ofSize: 25, weight: .bold); title.frame = NSRect(x: 24, y: 567, width: 550, height: 32); content.addSubview(title)
-        let subtitle = NSTextField(labelWithString: "Sök, förhandsvisa och välj din nästa synt."); subtitle.textColor = .secondaryLabelColor; subtitle.frame = NSRect(x: 25, y: 542, width: 530, height: 18); content.addSubview(subtitle)
+        let subtitle = NSTextField(labelWithString: "Sök, förhandsvisa och välj din nästa synt. Paket med ↓ hämtas från sin källa när du väljer dem."); subtitle.textColor = .secondaryLabelColor; subtitle.frame = NSRect(x: 25, y: 542, width: 850, height: 18); content.addSubview(subtitle)
         search.placeholderString = "Sök namn, skapare eller beskrivning"; search.delegate = self; search.frame = NSRect(x: 24, y: 500, width: 360, height: 28); content.addSubview(search)
         let scroll = NSScrollView(frame: NSRect(x: 24, y: 65, width: 360, height: 425)); scroll.hasVerticalScroller = true; scroll.borderType = .bezelBorder; scroll.autohidesScrollers = true
         let col = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("firmware")); col.width = 340; table.addTableColumn(col); table.headerView = nil; table.rowHeight = 46; table.delegate = self; table.dataSource = self; table.target = self; table.doubleAction = #selector(selectFirmware); scroll.documentView = table; content.addSubview(scroll)
@@ -245,8 +292,9 @@ private final class FirmwareBrowser: NSObject, NSTableViewDataSource, NSTableVie
     func numberOfRows(in tableView: NSTableView) -> Int { filtered.count }
     func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
         let cell = NSTableCellView(frame: NSRect(x: 0, y: 0, width: tableView.bounds.width, height: 46))
-        let name = NSTextField(labelWithString: filtered[row]["name"] as? String ?? ""); name.font = .systemFont(ofSize: 13, weight: .medium); name.frame = NSRect(x: 10, y: 24, width: 320, height: 18); name.lineBreakMode = .byTruncatingTail; cell.addSubview(name)
-        let who = NSTextField(labelWithString: filtered[row]["author"] as? String ?? ""); who.font = .systemFont(ofSize: 11); who.textColor = .secondaryLabelColor; who.frame = NSRect(x: 10, y: 7, width: 320, height: 15); who.lineBreakMode = .byTruncatingTail; cell.addSubview(who); return cell
+        let name = NSTextField(labelWithString: (filtered[row]["name"] as? String ?? "") + (installed(filtered[row]["id"] as? String ?? "") ? "" : Controls.notDownloaded)); name.font = .systemFont(ofSize: 13, weight: .medium); name.frame = NSRect(x: 10, y: 24, width: 320, height: 18); name.lineBreakMode = .byTruncatingTail; cell.addSubview(name)
+        let downloaded = installed(filtered[row]["id"] as? String ?? "")
+        let who = NSTextField(labelWithString: (filtered[row]["author"] as? String ?? "") + (downloaded ? "" : " · ↓ hämtas vid val")); who.font = .systemFont(ofSize: 11); who.textColor = .secondaryLabelColor; who.frame = NSRect(x: 10, y: 7, width: 320, height: 15); who.lineBreakMode = .byTruncatingTail; cell.addSubview(who); return cell
     }
     func controlTextDidChange(_ notification: Notification) {
         let q = search.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -271,6 +319,8 @@ private final class FirmwareBrowser: NSObject, NSTableViewDataSource, NSTableVie
         if image.image == nil { hint.stringValue = "Ingen förhandsbild finns ännu för denna firmware." }
         else if entry["preview"] as? String == "boot" { hint.stringValue = "Bild från startprovet i emulatorn efter 1,5 sekunder." }
         else { hint.stringValue = "Förhandsbild från firmwarebiblioteket. Den kan skilja sig från den installerade versionen." }
+        if !installed(id), let host = (entry["url"] as? String).flatMap(URL.init(string:))?.host { hint.stringValue += " Paketet hämtas från \(host) när du väljer det; licens och källkod finns i författarens repo." }
+        load.title = installed(id) ? "Ladda firmware" : "Hämta och ladda"
         load.isEnabled = true
     }
     @objc func cancel() { window.sheetParent?.endSheet(window); onClose?() }
@@ -366,6 +416,19 @@ func runControlsSelfTest() {
     let dupes: [[String: Any]] = [["id": "a", "name": "Felucca", "author": "hugelton", "version": "1.0"], ["id": "b", "name": "Felucca", "author": "hugelton", "version": "2.0"], ["id": "c", "name": "Felucca", "author": "x"], ["id": "d", "name": "Wild"]]
     let unique = Controls.uniqueTitles(dupes)
     precondition(Set(unique).count == unique.count && unique[3] == "Wild" && unique[2] == "Felucca (x)", "\(unique)")
+    if let catalogPath = ProcessInfo.processInfo.environment["FM1_TEST_DOWNLOAD"], let data = try? Data(contentsOf: URL(fileURLWithPath: catalogPath)), let entries = (try? JSONSerialization.jsonObject(with: data)) as? [[String: Any]], let entry = entries.first(where: { $0["id"] as? String != "mvave-v15" }), let id = entry["id"] as? String {
+        // a real download into a temporary support folder, and one with a wrong checksum refused
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("fm1-download-test-\(getpid())")
+        let c = Controls(); c.supportOverride = dir.path; c.names = [entry, entry.merging(["id": "wrong", "sha256": String(repeating: "0", count: 64)]) { $1 }]; c.quietFailures = true
+        var results: [Bool] = []
+        c.ensure(id) { results.append($0); c.ensure("wrong") { results.append($0) } }
+        let until = Date().addingTimeInterval(60)
+        while results.count < 2 && Date() < until { RunLoop.main.run(until: Date().addingTimeInterval(0.1)) }
+        precondition(results == [true, false], "download results \(results)")
+        precondition(c.isInstalled(id) && !c.isInstalled("wrong"))
+        try? FileManager.default.removeItem(at: dir)
+        print("Download with checksum, and refusal of a wrong one, OK")
+    }
     print("Live changes and restart coalescing OK")
     print("Firmware search, selection and preview OK")
 }

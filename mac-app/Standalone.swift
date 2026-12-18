@@ -14,7 +14,7 @@ final class Launcher: NSObject, NSApplicationDelegate {
             let defaultFW = root.appendingPathComponent("mvave-v15.fwsc").path
             let savedFW = config["firmware"] as? String ?? defaultFW
             let previous = URL(fileURLWithPath: savedFW)
-            let bundled = savedFW.contains(".app/Contents/Resources/firmwares/") ? root.appendingPathComponent("firmwares").appendingPathComponent(previous.lastPathComponent).path : (savedFW.hasSuffix(".app/Contents/Resources/mvave-v15.fwsc") ? defaultFW : savedFW)
+            let bundled = savedFW.contains(".app/Contents/Resources/firmwares/") ? support.appendingPathComponent("firmwares").appendingPathComponent(previous.lastPathComponent).path : (savedFW.hasSuffix(".app/Contents/Resources/mvave-v15.fwsc") ? defaultFW : savedFW)
             let fw = fm.isReadableFile(atPath: bundled) ? bundled : (fm.isReadableFile(atPath: savedFW) ? savedFW : defaultFW)
             let savedBank = config["bank"] as? String ?? ""
             let bank = fm.isReadableFile(atPath: savedBank) ? savedBank : ""

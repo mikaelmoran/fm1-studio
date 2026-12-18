@@ -93,13 +93,16 @@ def main():
     with open(os.path.join(OUT, "THIRD-PARTY-NOTICES.md"), "w") as f:
         f.write(f"""# Third-party firmware in FM1 Studio
 
-FM1 Studio bundles {len(rows)} firmware packages written by other people. Each package keeps
-its own licence; none of them is relicensed by FM1 Studio. The emulator itself is under the
+FM1 Studio's firmware library lists {len(rows)} packages written by other people. Only M-VAVE's
+V15 (Apache-2.0) ships inside the app; every other package is downloaded from its source (the
+author's release, the FM-1 Firmware Hub or the fm1-firmware-collection build) when the user
+chooses it, and is accepted only with the SHA-256 below. Each package keeps its own licence;
+none of them is relicensed by FM1 Studio. The emulator itself is under the
 MIT licence in `LICENSE`, and the pi32v2 instruction table under CC0-1.0 in `PI32V2-CC0-1.0.txt`.
 
 For each package below: its author, the licence its catalogue entry names, its source
 repository, the licence file copied verbatim from that repository (in `licenses/`), and the
-SHA-256 of the `.fwsc` file shipped in the app. The source code of each package is published
+SHA-256 of the `.fwsc` file the app accepts. The source code of each package is published
 by its author at the repository listed.
 
 Many packages are built with M-VAVE's FM1 binary SDK (`libfm1_engine.a`). Its terms, and the
@@ -107,12 +110,12 @@ notices for the components it includes, are in `M-VAVE-FM1-SDK-THIRD_PARTY.md`.
 
 Each package is provided by its authors without warranty, as its licence states.
 
-| Package | Author | Licence | Source | Licence file | SHA-256 (.fwsc) |
-|---|---|---|---|---|---|
+| Package | Author | Licence | Source | Download | Licence file | SHA-256 (.fwsc) |
+|---|---|---|---|---|---|---|
 """)
         for item, lic, name, sha in rows:
             f.write(f"| {cell(item['name'])} | {cell(item['author'])} | {cell(item['license'])} | "
-                    f"{item['repo']} | licenses/{name} | `{sha}` |\n")
+                    f"{item['repo']} | {item['url']} | licenses/{name} | `{sha}` |\n")
     print(f"{len(rows)} packages, {len(keep)} distinct licence texts -> {OUT}")
 
 

@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 cargo build --release -p fm1-live
 app="${FM1_BUILD_APP:-dist/FM1 Studio Complete.app}"
-mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources/firmwares" "$app/Contents/Resources/previews"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources/previews"
 cp mac-app/Info.plist "$app/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c 'Set :CFBundleName FM1 Studio Complete' "$app/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName FM1 Studio Complete' "$app/Contents/Info.plist"
@@ -16,8 +16,8 @@ cp mac-app/FM1Studio.icns "$app/Contents/Resources/FM1Studio.icns"
 cp mac-app/PI32V2-CC0-1.0.txt "$app/Contents/Resources/"
 rm -rf "$app/Contents/Resources/third-party"
 rsync -a --exclude .cache --exclude .gitignore mac-app/third-party/ "$app/Contents/Resources/third-party/"
-rm -f "$app/Contents/Resources/firmwares/"*.fwsc
-cp reference/firmwares/*.fwsc "$app/Contents/Resources/firmwares/"
+# (other firmware is not bundled: the app downloads each package from its source when chosen)
+rm -rf "$app/Contents/Resources/firmwares"
 cp mac-app/library.json "$app/Contents/Resources/library.json"
 cp web/shots/*.webp "$app/Contents/Resources/previews/"
 for preview in web/shots/*.png; do

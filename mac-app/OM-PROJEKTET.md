@@ -45,7 +45,7 @@ mått på den totala svarstiden från tangenttryckning till högtalare.
 
 Firmwarepaketen har sina respektive upphovsmän och licenser; uppgifter från
 katalogen finns i `mac-app/library.json`.
-Biblioteket innehåller 696 paket. De senaste 500 hämtades från FM-1 Firmware
+Biblioteket listar 694 paket. Bara M-VAVE:s V15 följer med i appen; övriga hämtas från sin källa första gången du väljer dem (markerade med ↓) och sparas i `~/Library/Application Support/FM1 Studio/firmwares/`. Ett hämtat paket används bara om dess SHA-256 stämmer med katalogens, alltså den version som har startprovats. De senaste 500 hämtades från FM-1 Firmware
 Hub och projektkällor via fm1-firmware-collection, deduplicerades och kördes
 1,5 sekunder i emulatorn med tangenttryckningar. Kontrollresultat, paketets
 källadress och SHA-256 finns i `mac-app/library-700-check.json` respektive
