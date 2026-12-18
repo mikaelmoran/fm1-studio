@@ -28,14 +28,14 @@ impl Studio {
     pub fn attach(window: *mut std::ffi::c_void) -> Option<Self> {
         let path = std::env::var_os("FM1_STUDIO_BRIDGE")?;
         unsafe {
-            let lib = match Library::new(path) { Ok(lib) => lib, Err(e) => { eprintln!("FM1 Studio: kunde inte läsa fönsterkontroller: {e}"); return None; } };
+            let lib = match Library::new(path) { Ok(lib) => lib, Err(e) => { eprintln!("FM1 Studio: could not load the window controls: {e}"); return None; } };
             let attach: unsafe extern "C" fn(*mut std::ffi::c_void) = *lib.get(b"fm1_studio_attach\0").ok()?;
             let poll = *lib.get(b"fm1_studio_poll\0").ok()?;
             let mouse = *lib.get(b"fm1_studio_mouse\0").ok()?;
             let show_error = *lib.get(b"fm1_studio_error\0").ok()?;
             let show_midi_analysis = *lib.get(b"fm1_studio_midi_analysis\0").ok()?;
             attach(window);
-            eprintln!("FM1 Studio: inbyggda fönsterkontroller laddade");
+            eprintln!("FM1 Studio: native window controls loaded");
             Some(Self { _lib: lib, poll, mouse, show_error, show_midi_analysis })
         }
     }

@@ -13,9 +13,9 @@ struct Event { at: Duration, bytes: Vec<u8> }
 pub enum Routing { Original, All(u8), AutoStock, AutoFour }
 
 fn read_file(path: &Path) -> Result<Vec<u8>, String> {
-    let size = std::fs::metadata(path).map_err(|e| format!("Kunde inte öppna MIDI-filen: {e}"))?.len();
-    if size > MAX_BYTES { return Err("MIDI-filen är större än 32 MB.".into()); }
-    std::fs::read(path).map_err(|e| format!("Kunde inte läsa MIDI-filen: {e}"))
+    let size = std::fs::metadata(path).map_err(|e| format!("Could not open the MIDI file: {e}"))?.len();
+    if size > MAX_BYTES { return Err("The MIDI file is larger than 32 MB.".into()); }
+    std::fs::read(path).map_err(|e| format!("Could not read the MIDI file: {e}"))
 }
 
 fn note_counts(smf: &Smf<'_>) -> [usize; 16] {
@@ -63,7 +63,7 @@ pub fn recommended(firmware: Option<&str>) -> Routing {
 
 pub fn analyze(path: &Path, route: Routing) -> Result<Analysis, String> {
     let bytes = read_file(path)?;
-    let smf = Smf::parse(&bytes).map_err(|e| format!("Kunde inte läsa MIDI-filen: {e}"))?;
+    let smf = Smf::parse(&bytes).map_err(|e| format!("Could not read the MIDI file: {e}"))?;
     // Check all supported timing/format rules before showing a playable recommendation.
     compile(&bytes, Routing::Original)?;
     let notes = note_counts(&smf);
@@ -73,11 +73,11 @@ pub fn analyze(path: &Path, route: Routing) -> Result<Analysis, String> {
 
 /// Merge format 0/1 tracks by tick, applying the tempo map without accumulating rounding error.
 fn compile(bytes: &[u8], route: Routing) -> Result<Vec<Event>, String> {
-    let smf = Smf::parse(bytes).map_err(|e| format!("Kunde inte läsa MIDI-filen: {e}"))?;
-    if smf.header.format == Format::Sequential { return Err("MIDI-format 2 med oberoende sekvenser stöds inte ännu.".into()); }
+    let smf = Smf::parse(bytes).map_err(|e| format!("Could not read the MIDI file: {e}"))?;
+    if smf.header.format == Format::Sequential { return Err("MIDI format 2 (independent sequences) is not supported yet.".into()); }
     let ppq = match smf.header.timing {
         Timing::Metrical(t) if t.as_int() > 0 => t.as_int() as u128,
-        _ => return Err("MIDI-filer med SMPTE-tidskod stöds inte ännu.".into()),
+        _ => return Err("MIDI files with SMPTE time code are not supported yet.".into()),
     };
     if matches!(route, Routing::All(c) if c >= 16) { return Err("Ogiltig MIDI-kanal.".into()); }
     let map = plan(route, &note_counts(&smf));
@@ -86,7 +86,7 @@ fn compile(bytes: &[u8], route: Routing) -> Result<Vec<Event>, String> {
     for (track, events) in smf.tracks.iter().enumerate() {
         let mut tick = 0u64;
         for (index, event) in events.iter().enumerate() {
-            tick = tick.checked_add(event.delta.as_int() as u64).ok_or("MIDI-filens tidsangivelser är för stora.")?;
+            tick = tick.checked_add(event.delta.as_int() as u64).ok_or("The MIDI file's timing values are too large.")?;
             let item = match event.kind {
                 TrackEventKind::Meta(MetaMessage::Tempo(t)) if t.as_int() > 0 => Some(Item::Tempo(t.as_int())),
                 TrackEventKind::Midi { channel: ch, message } => {
@@ -94,14 +94,14 @@ fn compile(bytes: &[u8], route: Routing) -> Result<Vec<Event>, String> {
                     if matches!(route, Routing::AutoStock | Routing::AutoFour) && matches!(message, midly::MidiMessage::ProgramChange { .. }) { continue; }
                     let mut data = Vec::with_capacity(3);
                     LiveEvent::Midi { channel: dest.into(), message }
-                        .write(&mut data).map_err(|_| "Kunde inte tolka ett MIDI-meddelande.")?;
+                        .write(&mut data).map_err(|_| "Could not parse a MIDI message.")?;
                     Some(Item::Midi(data))
                 }
                 // SysEx is intentionally not replayed: firmware-specific dumps are not note data.
                 _ => None,
             };
             if let Some(item) = item {
-                if merged.len() >= MAX_EVENTS { return Err("MIDI-filen innehåller för många händelser.".into()); }
+                if merged.len() >= MAX_EVENTS { return Err("The MIDI file has too many events.".into()); }
                 merged.push((tick, track, index, item));
             }
         }
@@ -111,17 +111,17 @@ fn compile(bytes: &[u8], route: Routing) -> Result<Vec<Event>, String> {
     let mut out = Vec::new();
     for (tick, _, _, item) in merged {
         let advance = (tick - last) as u128 * tempo as u128 * 1000 + remainder;
-        ns = ns.checked_add(advance / ppq).ok_or("MIDI-filen är för lång.")?;
+        ns = ns.checked_add(advance / ppq).ok_or("The MIDI file is too long.")?;
         remainder = advance % ppq; last = tick;
         match item {
             Item::Tempo(t) => tempo = t,
             Item::Midi(bytes) => {
-                let nanos = u64::try_from(ns).map_err(|_| "MIDI-filen är för lång.")?;
+                let nanos = u64::try_from(ns).map_err(|_| "The MIDI file is too long.")?;
                 out.push(Event { at: Duration::from_nanos(nanos), bytes });
             }
         }
     }
-    if out.is_empty() { return Err("MIDI-filen innehåller inga spelbara kanalhändelser.".into()); }
+    if out.is_empty() { return Err("The MIDI file has no playable channel events.".into()); }
     Ok(out)
 }
 

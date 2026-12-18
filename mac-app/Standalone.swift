@@ -39,11 +39,11 @@ final class Launcher: NSObject, NSApplicationDelegate {
             fm.createFile(atPath: log.path, contents: nil)
             if let file = try? FileHandle(forWritingTo: log) { try? file.truncate(atOffset: 0); p.standardOutput = file; p.standardError = file }
             p.terminationHandler = { process in DispatchQueue.main.async {
-                if process.terminationStatus != 0 { let alert = NSAlert(); alert.messageText = "FM-1 kunde inte köras"; alert.informativeText = "Se senaste-korning.log i Application Support/FM1 Studio."; alert.runModal() }
+                if process.terminationStatus != 0 { let alert = NSAlert(); alert.messageText = "The FM-1 could not run"; alert.informativeText = "See senaste-korning.log in Application Support/FM1 Studio."; alert.runModal() }
                 NSApp.terminate(nil)
             } }
             try p.run(); child = p
-        } catch { let alert = NSAlert(); alert.messageText = "FM-1 kunde inte starta"; alert.informativeText = error.localizedDescription; alert.runModal(); NSApp.terminate(nil) }
+        } catch { let alert = NSAlert(); alert.messageText = "The FM-1 could not start"; alert.informativeText = error.localizedDescription; alert.runModal(); NSApp.terminate(nil) }
     }
 }
 let app = NSApplication.shared; let delegate = Launcher(); app.delegate = delegate; app.setActivationPolicy(.accessory); app.run()

@@ -1,5 +1,11 @@
 # FM-1 emulator
 
+> **This is FM1 Studio**, a macOS app built on this emulator: a native Mac window, a library
+> of 694 community firmwares downloaded on demand, and MIDI file playback. See
+> [mac-app/README.md](mac-app/README.md) and the [Releases](../../releases). Everything below
+> is the upstream [fm1-emu](https://github.com/joakimeriksson/fm1-emu) README.
+
+
 The **M-VAVE FM-1** is a pocket FM synthesizer, and a small community writes its own firmwares
 for it: drum machines, grooveboxes, ambient generators, a chord harp. This project emulates the
 FM-1 itself, its CPU, screen, keys, knobs and audio, so every one of those firmwares runs
