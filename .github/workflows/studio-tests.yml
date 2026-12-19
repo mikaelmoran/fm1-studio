@@ -66,7 +66,7 @@ jobs:
       - name: App controls self-test
         run: |
           swiftc -D FM1_STUDIO_SELF_TEST mac-app/WindowControls.swift mac-app/WindowControlsSelfTest.swift -o selftest -framework AppKit
-          mkdir -p res/previews && cp web/shots/felucca.webp res/previews/
+          mkdir -p res/previews && cp web/shots/*.webp web/shots/*.png res/previews/
           # (the download test takes the first package after V15: Felucca, from its GitHub release)
           python3 -c 'import json; lib = json.load(open("mac-app/library.json")); f = next(e for e in lib if e["id"] == "felucca"); f["url"] = "https://github.com/hugelton/Felucca/releases/download/v1.8.5/felucca-1.8.5.fwsc"; json.dump([lib[0], f], open("download.json", "w"))'
           FM1_TEST_RESOURCES=res FM1_TEST_DOWNLOAD=download.json FM1_TEST_CATALOG=mac-app/library.json ./selftest
