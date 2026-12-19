@@ -13,13 +13,13 @@
   {
     "id": "felucca",
     "name": "Felucca",
-    "version": "1.8.2",
+    "version": "1.8.5",
     "author": "hugelton",
     "license": "GPL-3.0",
     "repo": "https://github.com/hugelton/Felucca",
     "about": "The original open firmware: a four-operator FM synth with sequencer, arpeggiator and effects.",
-    "sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
-    "url": "https://github.com/hugelton/Felucca/releases/download/v1.8.4/felucca-1.8.4.fwsc"
+    "sha256": "c4d82ec1a7f9fc2bfac3becaae0c871144d9143a7b79659bfce7fd8e7e95688f",
+    "url": "https://thefirmwarehub.com/fw/felucca-1.8.5.fwsc"
   },
   {
     "id": "sloop",
@@ -46,13 +46,13 @@
   {
     "id": "x0x",
     "name": "X0X",
-    "version": "1.2.2",
+    "version": "1.3.1",
     "author": "charlesvestal",
     "license": "GPL-3.0",
     "repo": "https://github.com/charlesvestal/fm1-x0x",
     "about": "A groovebox: 909, 808, two 303s and a break player. Pick a drum with a black key, set steps with the white keys, then PLAY.",
-    "sha256": "6275d8989432eb12f966a9fe80282746c631455c4ee95407d1816e198e9b3fc1",
-    "url": "https://github.com/charlesvestal/fm1-x0x/releases/download/v1.3/x0x-1.3.fwsc"
+    "sha256": "bf42d520804739ce298ebbfdb13176731851b85f95c4c451ce646bc31f91d07b",
+    "url": "https://thefirmwarehub.com/fw/x0x-1.3.1.fwsc"
   },
   {
     "id": "melodee",
@@ -101,24 +101,24 @@
   {
     "id": "aisling",
     "name": "AISLING",
-    "version": "1.4",
+    "version": "1.9.1",
     "author": "CU_STE",
     "license": "GPL-3.0",
     "repo": "https://github.com/stephencummins/fm1-aisling",
     "about": "A generative Irish ambient instrument: harps in a jig's threes and a flute over a held drone, with surf, wind and rain. Eight pieces play themselves for ever; play the flute on the white keys and it answers you. Plug it in and its **visualiser** paints what it plays as an Irish landscape, live.",
-    "sha256": "0227c321fe87011659d22ceff5760dd0eb965a90b6fd5658266818cc87143770",
-    "url": "https://github.com/stephencummins/fm1-aisling/releases/download/v1.6.1/aisling-1.6.1.fwsc"
+    "sha256": "e8bcbed42727374ef9f83ba3a240364597336aa54eca55e92a0269ad38059865",
+    "url": "https://thefirmwarehub.com/fw/aisling-1.9.1.fwsc"
   },
   {
     "id": "amb",
     "name": "AMB-1",
-    "version": "1.3.2",
+    "version": "1.3.3",
     "author": "charlesvestal",
     "license": "MPL-2.0",
     "repo": "https://github.com/charlesvestal/fm1-amb",
     "about": "A generative ambient machine inspired by Music for Airports.",
-    "sha256": "a949a6a2a1ced8b3857d156ad0409a55e6ba53bbdd4094d0a38f2779364064f3",
-    "url": "https://github.com/charlesvestal/fm1-amb/releases/download/v1.3.2/amb-1.3.2.fwsc"
+    "sha256": "e914a867ca9a817830cfb364d375ec5870a0edb68b542570840e8a327fe022c9",
+    "url": "https://thefirmwarehub.com/fw/amb-1.3.3.fwsc"
   },
   {
     "id": "amenity",
@@ -134,13 +134,13 @@
   {
     "id": "arctic",
     "name": "Arctic Scream",
-    "version": "2.0",
+    "version": "2.2.1",
     "author": "p0larpatch",
     "license": "GPL-3.0",
     "repo": "https://github.com/PolarPatch/Arctic-scream-FM-1",
     "about": "Dark ambient drones and feedback screams from the frozen tundra. Built on GR!MM, with HOWL, a feedback-loop voice after the Synthux Audrey II that wakes out of silence and grows into a howl, and 46 arctic sounds.",
-    "sha256": "6f7961c41ab62804e63b173682e22c7b0c265d9f6856682a1b0ff656a0e4fa65",
-    "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/releases/download/v2.1.9/arctic-scream-2.1.9.fwsc"
+    "sha256": "4a58d56c6aac1c374110ddf4bf926a548b89afc2017987d442c1a2386a3dcf18",
+    "url": "https://thefirmwarehub.com/fw/arctic-2.2.1.fwsc"
   },
   {
     "id": "arcturus",
@@ -156,24 +156,24 @@
   {
     "id": "argo",
     "name": "Argo",
-    "version": "1.8.3",
+    "version": "1.8.8",
     "author": "echoe",
     "license": "GPL-3.0",
     "repo": "https://github.com/echoe/argo_fm1",
     "about": "An LLM-written expansion of Felucca with samples removed and a few synth engines added, with a focus on multiple patterns per track, per-step patch switching, and synthesis. This firmware was previously known as Felucca 8 patterns.",
-    "sha256": "08eeb6a0ed015e48704c792014ba35a7506fd0b12afa3437653f77d3dcdf14b3",
-    "url": "https://github.com/echoe/argo_fm1/releases/download/v1.8.6/argo-1.8.6.fwsc"
+    "sha256": "98638294f5285c1737458f28189640528cd3ad0b6d5ef29e965528e7a9a6bccf",
+    "url": "https://thefirmwarehub.com/fw/argo-1.8.8.fwsc"
   },
   {
     "id": "artihive",
     "name": "ARTIHIVE",
-    "version": "2.0.4",
+    "version": "2.0.7",
     "author": "KHAV",
     "license": "GPL-3.0",
     "repo": "https://github.com/KHAVld/ARTIHIVE",
     "about": "Eight-voice experimental drone and polyphonic FM synthesizer with four interacting pairs, envelopes, legato glide, hyper LFO, stereo motion, dual modulated delay and a 1-16 step arpeggiator and sequencer. Artistically inspired by SOMA LYRA-8; independently developed.",
-    "sha256": "db6dfa0d4e36efdb253aeee06aa6baf7b2a2dd08a2e8a7a076f67cd85c06fd16",
-    "url": "https://github.com/KHAVld/ARTIHIVE/releases/download/artihive-2.0.6/artihive-2.0.6-fm-1.fwsc"
+    "sha256": "bb71156d56120a3fd68fd8afa8f726d27014590de082e3f60e438869ec07b5f6",
+    "url": "https://thefirmwarehub.com/fw/artihive-2.0.7.fwsc"
   },
   {
     "id": "assid",
@@ -189,13 +189,13 @@
   {
     "id": "atek303",
     "name": "ATEK303",
-    "version": "1.2",
+    "version": "1.6.1",
     "author": "Animatek",
     "license": "GPL-3.0",
     "repo": "https://github.com/animatek/FM1-Animatek",
     "about": "A TB-303 style acid synth with its own pattern generator: press PLAY and a line plays. Generate, mutate and undo patterns up to 64 steps, edit steps in a piano roll, add drive, chorus, synced delay and plate reverb. The ATEK303 engine from VCV Rack with 14 oscillators and its fine tuning, 12…",
-    "sha256": "f1c13ebe30cdf0e403cf7d0ec06b58d12c041321322c9d82f5b19339760bb23b",
-    "url": "https://github.com/animatek/FM1-Animatek/releases/download/atek303-v1.4/atek303-1.4.fwsc"
+    "sha256": "0049cbf2ff8f0ea24e2e81b7e6b5147db8b66b66c31c1511f62b8f766b5390da",
+    "url": "https://thefirmwarehub.com/fw/atek303-1.6.1.fwsc"
   },
   {
     "id": "atlatl",
@@ -211,57 +211,57 @@
   {
     "id": "b1",
     "name": "B1",
-    "version": "5.6",
+    "version": "5.9",
     "author": "Joppe Sikken (SikkenWorks)",
     "license": "GPL-3.0",
     "repo": "https://github.com/SikkenWorks/B1-Drawbar-Organ",
     "about": "B1 turns the M-VAVE FM1 into a compact drawbar rock organ with 91 shared tonewheels, nine drawbars per registration, percussion, Leslie, B3/ROCK tones, MIDI and expressive live controls.",
-    "sha256": "4efc8646d729844f78fa3f85093cdbc45250738e218526f3f06aa69ce81cac61",
-    "url": "https://github.com/SikkenWorks/B1-Drawbar-Organ/releases/download/V5.6/SikkenWorks-B1-V5.6.fwsc"
+    "sha256": "a7634e1b1764b037dc9609da4e0803f261e31d8bbaa2fcf8ab9663a28b7ce492",
+    "url": "https://thefirmwarehub.com/fw/b1-5.9.fwsc"
   },
   {
     "id": "b3organ",
     "name": "B3 ORGAN",
-    "version": "0.3",
+    "version": "0.7.4",
     "author": "R-Jeb",
     "license": "GPL-3.0",
     "repo": "https://github.com/R-Jeb/setBfree-fm1",
     "about": "A B3 tonewheel organ: 91 wheels, nine drawbars, key click, vibrato and chorus, percussion, overdrive, reverb and a Leslie, computed from setBfree's own data and measured against it. All 110 setBfree programs and its default MIDI controllers.",
-    "sha256": "d9b1166adf3c551a1cfed5cf257db4411ff8d39a6befc361d0f8ff2143627fac",
-    "url": "https://github.com/R-Jeb/setBfree-fm1/releases/download/v0.7.2/b3organ-0.7.2.fwsc"
+    "sha256": "7ca84975c64d13ddd18f4103f9748fedfd17a82c7dee664b7a2dd686df182dba",
+    "url": "https://thefirmwarehub.com/fw/b3organ-0.7.4.fwsc"
   },
   {
     "id": "bb1",
     "name": "BB1",
-    "version": "2.2",
+    "version": "2.4",
     "author": "Ole Big Beat / TexasRADIO",
     "license": "GPL-3.0",
     "repo": "https://github.com/TexasRADIO/bb1-firmware",
     "about": "Two independent drum layers and Dillo, an Open303-derived acid bass, through tape echo and spring reverb: a synthesised 808 and seven sampled machines, 67 songs, 21 eras and 205 ACID phrases.",
-    "sha256": "a272334fd67c16a825f30bb68684ed4dce95dcf571b9607d0530736b1561d23e",
-    "url": "https://github.com/TexasRADIO/bb1-firmware/releases/download/v2.3-hub.1/bb1-2.3.fwsc"
+    "sha256": "98f32ea9ab7cb19f5f241dd97cf61660637d2163abf3050d9b91671270948c9a",
+    "url": "https://thefirmwarehub.com/fw/bb1-2.4.fwsc"
   },
   {
     "id": "beetle",
     "name": "BEETLE",
-    "version": "1.8.3",
+    "version": "1.90.0",
     "author": "Joppe Sikken (SikkenWorks)",
     "license": "GPL-3.0",
     "repo": "https://github.com/SikkenWorks/BEETLE",
     "about": "A tracker for the FM-1: patterns written top to bottom, step by step, with note, instrument, chord and effect columns, the way trackers have always worked.",
-    "sha256": "1c88c620b6d8763835597e085c3287b54dba9921d535efc764f4b4c5f3468538",
-    "url": "https://github.com/SikkenWorks/BEETLE/releases/download/V1.8.3/BEETLE-V1.8.3.fwsc"
+    "sha256": "7cfc368c914df0aa5ae21803d7f5c87fa2457d9470b2c8a6cb516d99392f02f7",
+    "url": "https://thefirmwarehub.com/fw/beetle-1.90.0.fwsc"
   },
   {
     "id": "beetleblue",
     "name": "BEETLE BLUE",
-    "version": "1.3.1",
+    "version": "1.4.0",
     "author": "Joppe Sikken (SikkenWorks)",
     "license": "GPL-3.0",
     "repo": "https://github.com/SikkenWorks/BEETLE-BLUE",
     "about": "BEETLE BLUE turns your M-VAVE FM1 into a six-lane drum tracker. Build beats with BEETLE and MONOLITH kits, design custom drums, arrange songs, and perform setlists with Live Mode and hands-on effects.",
-    "sha256": "78de3d0ddd47ffdf98795b4a75c033c33ad96c5c8431cb7e8225e98580f3455d",
-    "url": "https://github.com/SikkenWorks/BEETLE-BLUE/releases/download/V1.3.1/BEETLE-BLUE-V1.3.1.fwsc"
+    "sha256": "59399977c4a2d21771d1940820004c9010fa0c4d19005759e821e2965d453d74",
+    "url": "https://thefirmwarehub.com/fw/beetleblue-1.4.0.fwsc"
   },
   {
     "id": "berlinan",
@@ -332,24 +332,24 @@
   {
     "id": "bytemania",
     "name": "Bytemania",
-    "version": "1.3.1",
+    "version": "1.3.3",
     "author": "lloyd (llozd)",
     "license": "GPL-3.0",
     "repo": "https://github.com/llozd/bytemania",
     "about": "A bytebeat synth: play one-line formulas, tweak them with the knobs, and write your own, with a random button in the formula creator that is really fun. A beta, built on Dinghy.",
-    "sha256": "ba94dcb0fb9902fa29a8fa22b0818a7e80dc6ed334bfe9bb86d7c1242ca43925",
-    "url": "https://github.com/llozd/bytemania/releases/download/v1.3.2/bytemania-1.3.2.fwsc"
+    "sha256": "65c2b0cc88e685ae6911ba503a74c528485740d827a38a717373dbcba656ec81",
+    "url": "https://thefirmwarehub.com/fw/bytemania-1.3.3.fwsc"
   },
   {
     "id": "caravel",
     "name": "Caravel",
-    "version": "0.12.0",
+    "version": "2.2.0",
     "author": "BonszaiMusic",
     "license": "GPL-3.0",
     "repo": "https://github.com/bonszaimusic/caravel",
     "about": "Multi-engine synth firmware with DRONE, STASIS texture capture, Pair Morph, and per-track Random Morph and Morph Journey for evolving, ambient and experimental sound design. Sequencer, MIDI Learn, USB audio.",
-    "sha256": "3659c24d2fca6b01faedaede0eaeadd132015ec6c35917ba0af8aabf09e2c6a1",
-    "url": "https://github.com/bonszaimusic/caravel/releases/download/v1.2.2/caravel-1.2.2.fwsc"
+    "sha256": "d87a1001523654f388cd6ad255d49c7672b69e8f31dd19930cad1c22f7d9cfbb",
+    "url": "https://thefirmwarehub.com/fw/caravel-2.2.0.fwsc"
   },
   {
     "id": "carnac",
@@ -387,13 +387,13 @@
   {
     "id": "choralroot",
     "name": "ChoralRoot",
-    "version": "0.41",
+    "version": "0.47",
     "author": "Quixotic7",
     "license": "GPL-3.0",
     "repo": "https://github.com/Quixotic7/ChoralRootFM1",
     "about": "A port of the Choral Root synth.",
-    "sha256": "8da570760712796eef54aa840f7acdaaf5fc5939bb8d46e8432efd1cd1ce0652",
-    "url": "https://github.com/Quixotic7/ChoralRootFM1/releases/download/v0.41/choralroot-0.41.fwsc"
+    "sha256": "8d23af9e0c6634058ded1cf74c8d22cd2b593894f3962ff1c503b0262069a2b1",
+    "url": "https://thefirmwarehub.com/fw/choralroot-0.47.fwsc"
   },
   {
     "id": "chord",
@@ -431,24 +431,24 @@
   {
     "id": "coqui",
     "name": "COQUÍ",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "author": "saulofilho",
     "license": "GPL-3.0",
     "repo": "https://github.com/saulofilho/coqui-fm1",
     "about": "Latin and Caribbean groovebox: synthesized congas, bongos, timbales, guiro and cowbell, 14 grooves from salsa and bomba to dembow, tumbao and montuno lines over the chord you hold, generative parts in the clave, and effect scenes from a backyard to a dub.",
-    "sha256": "9edbd1c8d66b3d9bc908924b33b9001c93625c406be3d4d64eac9efa9d45d238",
-    "url": "https://github.com/saulofilho/coqui-fm1/releases/download/v1.1.1/coqui-1.1.1.fwsc"
+    "sha256": "e7a9c7e1755bfdd64ae1df77e0af41334b943736dfda968cff3b5fd1e047076c",
+    "url": "https://thefirmwarehub.com/fw/coqui-1.1.2.fwsc"
   },
   {
     "id": "coralflower",
     "name": "CoralFlower",
-    "version": "0.7.1",
+    "version": "8.0.2",
     "author": "FicusFicusov",
     "license": "GPL-3.0",
     "repo": "https://github.com/FicusFicusov/CoralFlower",
     "about": "Chords after the Orchid, with a UX made for the FM-1: one key turns every note into a chord with a bass, 27 scales, an arpeggiator, a looper, a plate reverb, and a pixel flower that grows as you play.",
-    "sha256": "d87d6327e0f98000cfa740bab70487728de85d3d64fd96c3a65dfd6bbdf71bbd",
-    "url": "https://github.com/FicusFicusov/CoralFlower/releases/download/v0.7.1/coralflower-0.7.1.fwsc"
+    "sha256": "73aa165f10e0340b53fe6d8b5b656b6e68ade46610bf0ef86aaabf9e91e594e1",
+    "url": "https://thefirmwarehub.com/fw/coralflower-8.0.2.fwsc"
   },
   {
     "id": "cord",
@@ -475,13 +475,13 @@
   {
     "id": "ctl",
     "name": "CTL-1",
-    "version": "1.0.3",
+    "version": "1.1.1",
     "author": "charlesvestal",
     "license": "MPL-2.0",
     "repo": "https://github.com/charlesvestal/fm1-ctl",
     "about": "A MIDI controller: the keys play in a scale with its chords on the black keys, four banks of knobs, an arpeggiator and Euclidean drums, with General MIDI sounds of its own.",
-    "sha256": "1ecf7e3c2af255c7f404fa6232e9a55cdbaaf3e60cc1c549e14ecd310f7d5104",
-    "url": "https://github.com/charlesvestal/fm1-ctl/releases/download/v1.0.3/ctl-1.0.3.fwsc"
+    "sha256": "c72fb31f008cab4502705c170b68dcea7b5f960d5004a7ebfa446d42f4d20b8d",
+    "url": "https://thefirmwarehub.com/fw/ctl-1.1.1.fwsc"
   },
   {
     "id": "cultbox",
@@ -541,46 +541,46 @@
   {
     "id": "delrio",
     "name": "Del Rio",
-    "version": "1.0",
+    "version": "1.0.1",
     "author": "Jess Del Rio",
     "license": "MPL-2.0",
     "repo": "https://github.com/jsopdebeeck/fm1-delrio",
     "about": "A rhythm box of ceremony percussion: djembe, cajon, udu, clapsticks, maracas and triangle, their real strokes on the black keys, a step sequencer on the white keys and 31 rhythms from the literature. Played alone: a berimbau with its caxixi, a buzzing tanpura and a breathing shruti box. Built on fm1-base.",
-    "sha256": "3bcff066a91c221f79c335569c0330fd80f4da262a764e56a9d0a56d4a41aff2",
-    "url": "https://github.com/jsopdebeeck/fm1-delrio/releases/download/v1.0/delrio-1.0.fwsc"
+    "sha256": "147cc72c6b071d73bf588a02fc57339239d6fa545791f731ce368c29c68a286f",
+    "url": "https://thefirmwarehub.com/fw/delrio-1.0.1.fwsc"
   },
   {
     "id": "demake",
     "name": "Demake",
-    "version": "0.4.24",
+    "version": "1.0.0",
     "author": "Sequencist",
     "license": "GPL-3.0",
     "repo": "https://github.com/InigoHernandez/demake-synth",
     "about": "An ambient lofi machine on 64 of its author's own pedal recordings: three synths, each with a piano roll, eight patterns, its own reverb, delay or tape echo and motion; huge shared reverbs, colour and old media over the whole mix; a chord machine and an arpeggiator, sixteen scenes, a song mode.",
-    "sha256": "426b322abb001271eab63787463884395c73641be35830f6f3ac630bf0b3bd48",
-    "url": "https://github.com/InigoHernandez/demake-synth/releases/download/v0.4.25/demake-0.4.25.fwsc"
+    "sha256": "30596a2c4ea92f966a1d6f69edd967cabf6b9f5cda12f8f7e416ba8d675fc6d8",
+    "url": "https://thefirmwarehub.com/fw/demake-1.0.0.fwsc"
   },
   {
     "id": "dinghy",
     "name": "Dinghy",
-    "version": "0.5",
+    "version": "0.6.1",
     "author": "zvenson",
     "license": "GPL-3.0",
     "repo": "https://github.com/zvenson/dinghy",
     "about": "Your base for your own FM-1 firmware: everything under it done and documented (updates, USB rescue, USB-MIDI, USB audio, keys, screen, settings), a 4-voice sine on top. Fork it, replace the sine.",
-    "sha256": "139da045ea20eb5e772e7da5242ae2efaa0dcd9b533ac169992f7795a77efb90",
-    "url": "https://github.com/zvenson/dinghy/releases/download/v0.5/dinghy-0.5.fwsc"
+    "sha256": "3850a141d3d7d21c360dc763c0da1dff1fd4f46d3b03d737e86386799872d81c",
+    "url": "https://thefirmwarehub.com/fw/dinghy-0.6.1.fwsc"
   },
   {
     "id": "drift",
     "name": "DRIFT",
-    "version": "0.9.6",
+    "version": "1.1.1",
     "author": "FBNFRTG",
     "license": "GPL-3.0",
     "repo": "https://github.com/FBNFRTG/drift-fm1",
     "about": "An ambient instrument for live sessions: warm synths, spacious pads and delicate plucks over a generative Euclidean sequencer on one track, with delays and reverbs from spring to shimmer. Built on Felucca.",
-    "sha256": "df7b25c88964be5d3c70ef5f19b35a5c98c78bfce8761bc99e3c8f3a28f72d6e",
-    "url": "https://github.com/FBNFRTG/drift-fm1/releases/download/v0.9.6/drift-fm1-0.9.6.fwsc"
+    "sha256": "e13fa93d168fd1be008ba963f4c4113780313a45eaff012252001bcc3d39114f",
+    "url": "https://thefirmwarehub.com/fw/drift-1.1.1.fwsc"
   },
   {
     "id": "drumlab",
@@ -596,24 +596,24 @@
   {
     "id": "dub",
     "name": "DUB-1",
-    "version": "1.4.3",
+    "version": "1.6.2",
     "author": "sbegueria",
     "license": "GPL-3.0",
     "repo": "https://github.com/sbegueria/fm1-dub",
     "about": "A generative dub techno machine that plays itself from the moment it is on: chord stabs into a tape echo, FM pings, a sub bass on five grooves, a ducking kick, crackle, and an eight-bar arrangement with breaks and fills.",
-    "sha256": "19cc9649583192d0634467e18e28532078d4d7889231c9e842da7fb4ff869c0a",
-    "url": "https://github.com/sbegueria/fm1-dub/releases/download/v1.4.3/dub-1.4.3.fwsc"
+    "sha256": "1745bbdb604654cf201bb772d71bf0903902e1c1491a442f9ea6d1849d70623f",
+    "url": "https://thefirmwarehub.com/fw/dub-1.6.2.fwsc"
   },
   {
     "id": "duell",
     "name": "DUELL",
-    "version": "1.2",
+    "version": "1.5.6",
     "author": "OSCILL/R",
     "license": "GPL-3.0",
     "repo": "https://github.com/oscillr/DUELL",
     "about": "A multimorphing bitimbral synthesizer: two complete parts, three ways to play them together, and a morph that glides between two versions of every sound.",
-    "sha256": "e6754a533cf970e01e0e7dad6297db48244f0bfdca1859d4b6cfd21a9e3adb38",
-    "url": "https://github.com/oscillr/DUELL/releases/download/v1.3.7/duell-1.3.7.fwsc"
+    "sha256": "64747db49c0e62940c37e7662238fa1afedf990d3ea1691a4e1f21cc0e45a435",
+    "url": "https://thefirmwarehub.com/fw/duell-1.5.6.fwsc"
   },
   {
     "id": "dungeontracker",
@@ -651,13 +651,13 @@
   {
     "id": "elixir",
     "name": "Elixir",
-    "version": "1.3.1",
+    "version": "1.7.1",
     "author": "Dan Majka",
     "license": "GPL-3.0",
     "repo": "https://github.com/dmajka/elixir",
     "about": "A super powerful drum synth and sequencer that started as a port of the Erica Synths LXR-02 and kept going. Make a beat in two minutes, then dig into 29 sound engines, deep effects, generative sequencing, live performance tricks, MIDI control and 8-channel USB audio.",
-    "sha256": "0668cf321fad6ffa8c068fffe7da483ff17c00a229f522def48684a709a37573",
-    "url": "https://github.com/dmajka/elixir/releases/download/v1.5.4/elixir-1.5.4.fwsc"
+    "sha256": "c7d131d888ad86e9e172122846fd98ea1948f399240782a0ee36b6e4bbf13807",
+    "url": "https://thefirmwarehub.com/fw/elixir-1.7.1.fwsc"
   },
   {
     "id": "emb",
@@ -706,13 +706,13 @@
   {
     "id": "felucca8",
     "name": "Felucca 8 Patterns",
-    "version": "1.8.3",
+    "version": "1.8.8",
     "author": "echoe",
     "license": "GPL-3.0",
     "repo": "https://github.com/echoe/Felucca_8_patterns",
     "about": "Felucca 1.5.1 with eight sequences a track to switch between and chain one after another; the user samples are left out to make room.",
-    "sha256": "08eeb6a0ed015e48704c792014ba35a7506fd0b12afa3437653f77d3dcdf14b3",
-    "url": "https://github.com/echoe/argo_fm1/releases/download/v1.8.6/argo-1.8.6.fwsc"
+    "sha256": "98638294f5285c1737458f28189640528cd3ad0b6d5ef29e965528e7a9a6bccf",
+    "url": "https://thefirmwarehub.com/fw/felucca8-1.8.8.fwsc"
   },
   {
     "id": "fimba",
@@ -772,13 +772,13 @@
   {
     "id": "fm1dock",
     "name": "fm1-dock",
-    "version": "0.8.2",
+    "version": "1.1.3",
     "author": "joakimeriksson",
     "license": "GPL-3.0",
     "repo": "https://github.com/joakimeriksson/fm1-dock",
     "about": "One firmware, many synths: CS-1, Scintilla and OberVave as modules in flash, the sine built in; HOME opens the picker. Add FM-106, MONK-1, FiMba-1, GATOR, DUB-1, FM-1 SID, AMB-1 or FoMni from its page with one click; Bluetooth MIDI with both cores, a master EQ, MIDI options. Formerly harbor.",
-    "sha256": "3c3a6afd47af11de3b654bcb3a4a1bb2ed95159835da036e8f4f7c84c00616d1",
-    "url": "https://github.com/joakimeriksson/fm1-dock/releases/download/v1.0.1/fm1-dock-1.0.1.fwsc"
+    "sha256": "d00426dad839341125980bac80f853d580b6e376c2bb1ce5232652511bd89ab2",
+    "url": "https://thefirmwarehub.com/fw/fm1dock-1.1.3.fwsc"
   },
   {
     "id": "fm1doom",
@@ -805,13 +805,13 @@
   {
     "id": "fm1trax",
     "name": "FM1-TRAX",
-    "version": "0.9.5",
+    "version": "0.9.6",
     "author": "jartificer",
     "license": "GPL-3.0",
     "repo": "https://github.com/jartificer/fm1-trax",
     "about": "A Mega Drive / Genesis music tracker. It emulates the YM2612 and SN76489 chips: six FM channels, three square waves and noise, with Deflemask-style effects, 128 FM presets, a drum kit on the DAC, 256 song slots, a demo song and VGM export.",
-    "sha256": "86de2ecc0fbba397abae98cfa07315003ee6c5d8bafa99be6acdcc24d22e6478",
-    "url": "https://github.com/jartificer/fm1-trax/releases/download/v0.9.5/fm1trax.fwsc"
+    "sha256": "113fc0f8eafe6f75c3ae033491a7951fad56078f9c65facd658073746c87ad05",
+    "url": "https://thefirmwarehub.com/fw/fm1trax-0.9.6.fwsc"
   },
   {
     "id": "fmdj",
@@ -871,35 +871,35 @@
   {
     "id": "fomni",
     "name": "FoMni",
-    "version": "0.4.1",
+    "version": "0.5.1",
     "author": "charlesvestal",
     "license": "GPL-3.0",
     "repo": "https://github.com/charlesvestal/fm1-fomni",
     "about": "A chord harp inspired by the Omnichord: hold a chord, strum the keys.",
-    "sha256": "f937b807da1cfe13d43bef86c2469fa45d6a88b2b3a7f4b6f5b9741bdb0351ab",
-    "url": "https://github.com/charlesvestal/fm1-fomni/releases/download/v0.4.1/omni-0.4.1.fwsc"
+    "sha256": "88c020ea48a77c771372e55f64ef104f1fe092f7bf6006207ab6bc0e2f9bc332",
+    "url": "https://thefirmwarehub.com/fw/fomni-0.5.1.fwsc"
   },
   {
     "id": "frasil",
     "name": "FRASIL",
-    "version": "3.3",
+    "version": "3.5",
     "author": "Styves Goupil",
     "license": "MPL-2.0",
     "repo": "https://github.com/styvesgoupil/frasil",
     "about": "An ambient drone and texture instrument: tap a key to latch a drone, a note or a chord in your key, press to swell it. Three layers a voice into a big reverb with shimmer and freeze; GLINT plays icy FM bells on top, by hand, by arpeggiator or a 32-step sequencer, and BASS holds a deep note below.",
-    "sha256": "9d616e9bdf5c3589bfb19f4d038f766763fab913688a5a5e9293ec4fb3e477e9",
-    "url": "https://github.com/styvesgoupil/frasil/releases/download/v3.4.1/frasil-3.4.1.fwsc"
+    "sha256": "957e9ee83e6293a7b2f85809350ab625db9e69e7602c0eb921c5436a18f05703",
+    "url": "https://thefirmwarehub.com/fw/frasil-3.5.fwsc"
   },
   {
     "id": "frodhes",
     "name": "Frodhes",
-    "version": "0.9.11",
+    "version": "0.9.20",
     "author": "Leonardo Mirabal",
     "license": "GPL-3.0",
     "repo": "https://github.com/leonardoMirabal/frodhes",
     "about": "A Rhodes electric piano, physically modelled, no samples: four piano types, compressor, drive, tremolo or wah, phaser, chorus, delay and reverb, tap tempo, MIDI clock, scales and presets. Built on Dinghy.",
-    "sha256": "9524a3cff24aae8bf2567e18c177f3c945c1849bdc8b538b4ac9414fae5d88f2",
-    "url": "https://github.com/leonardoMirabal/frodhes/releases/download/v0.9.11/frodhes-0.9.11-c1.fwsc"
+    "sha256": "d120fc1e0e61b17f9ae4d16df47d31905c2e355409795aa08cc9a5d3f3b323fe",
+    "url": "https://thefirmwarehub.com/fw/frodhes-0.9.20.fwsc"
   },
   {
     "id": "fumi",
@@ -937,13 +937,13 @@
   {
     "id": "ghoulbox",
     "name": "GHOULBOX",
-    "version": "2.4",
+    "version": "2.4.1",
     "author": "jasonpersinger",
     "license": "GPL-3.0",
     "repo": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth",
     "about": "Dungeon synth (a Felucca fork): cathedral reverb and dark drones.",
-    "sha256": "92630ae278d4a0b4233ff2512b62ad9b5dbe976a4c9083046222d9293a8df749",
-    "url": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/releases/download/ghoulbox-v2.4/ghoulbox-2.4.fwsc"
+    "sha256": "306b95a341a49f90d17fb4b555d91c10fef8de04ef5d18a4ff8a7ab41c205886",
+    "url": "https://thefirmwarehub.com/fw/ghoulbox-2.4.1.fwsc"
   },
   {
     "id": "golana",
@@ -970,13 +970,13 @@
   {
     "id": "grimm",
     "name": "GR!MM",
-    "version": "2.0.2",
+    "version": "3.0",
     "author": "GRiMMBIENT",
     "license": "GPL-3.0",
     "repo": "https://github.com/GRiMMBIENT/grimm",
     "about": "Dark ambient, dungeon synth and deathdream: four tracks, seven sound sources from VA and 6-op FM to formant voices and physical models, tape, granular freeze and reverbs up to infinite, a 64-step sequencer and song mode. Built on Dinghy.",
-    "sha256": "d85c0dd3d668f48157afad7b9a1eb2e49e376f931afd2349bebef9014eb1375d",
-    "url": "https://github.com/GRiMMBIENT/grimm/releases/download/v2.0.2/grimm.fwsc"
+    "sha256": "0730994764986566214bc2053512f06a88b955c1fc46412d5f4a300a9f9a8112",
+    "url": "https://thefirmwarehub.com/fw/grimm-3.0.fwsc"
   },
   {
     "id": "guitchordi",
@@ -992,24 +992,24 @@
   {
     "id": "guru600",
     "name": "Guru-600",
-    "version": "1.0.2",
+    "version": "1.9.0",
     "author": "Marc Massé",
     "license": "GPL-3.0",
     "repo": "https://github.com/MarcGoudy/guru-600",
     "about": "The FM-1 becomes a Prophet-600: 255 sounds (the 100 factory programs, 100 from the free 2022 collection, 55 of its own), a web editor in 7 languages with a panel inspired by the Prophet-600, four tracks with sequencer, arpeggiator, morph and two insert effects each. Based on Felucca.",
-    "sha256": "359220b1c96b242e1c07e1eb77a80ee15a9afe018669aac34c473d8a4d545d40",
-    "url": "https://github.com/MarcGoudy/guru-600/releases/download/v1.4.1/guru-600-1.4.1.fwsc"
+    "sha256": "0d002b618d0fc19c88e2d3e121ed1b1171907d49b1b3c0a49c6c0583dcbac217",
+    "url": "https://thefirmwarehub.com/fw/guru600-1.9.0+0d002b61.fwsc"
   },
   {
     "id": "hawkchua",
     "name": "hawk-chua",
-    "version": "2.2.0-beta",
+    "version": "2.1.9",
     "author": "plieuwski",
     "license": "GPL-3.0",
     "repo": "https://github.com/Plieuw/hawk-chua",
     "about": "Noise and modeling synth with GM-style presets (4 banks, 512) and a 4-track tape recorder: each voice a live Chua circuit or noise program, through vactrol gates into resonators and piano, drum, voice, flute, brass, bowed, reed and bird waveguides, with temple, cathedral and mosque reverbs. XG…",
-    "sha256": "bcd5b641b8269e89795246502d31cfa5249d191ba70c9c4833115974fc345d4a",
-    "url": "https://github.com/Plieuw/hawk-chua/releases/download/v2.1.7/hawk-chua.fwsc"
+    "sha256": "33ab59983ac81abbe37ca5594c502e6f90d9d5ef391ef57f49718fa7da0c86cf",
+    "url": "https://thefirmwarehub.com/fw/hawkchua-2.1.9.fwsc"
   },
   {
     "id": "hera",
@@ -1113,13 +1113,13 @@
   {
     "id": "jiant",
     "name": "JIANT FM",
-    "version": "V10.9.27",
+    "version": "V10.9.28",
     "author": "juanjiant-bit",
     "license": "GPL-3.0",
     "repo": "https://github.com/juanjiant-bit/JIANT",
     "about": "A bio-synthetic groovebox: six tracks drawn as living beings, eight engines (FM6 with Dexed, analog, phase, voice), mutating macros and SLOOP's song mode. Still in development.",
-    "sha256": "12fc61973532a701fe7747859b45c8b9da197d4b1eb60cfda8e2577f028203c4",
-    "url": "https://thefirmwarehub.com/fw/jiant-V10.9.27.fwsc"
+    "sha256": "93a939774aef9ca42f14147e6bafd13db587c1fb32aa5b4a53f58ff619df2d2f",
+    "url": "https://thefirmwarehub.com/fw/jiant-V10.9.28.fwsc"
   },
   {
     "id": "karma",
@@ -1157,90 +1157,90 @@
   {
     "id": "kitten",
     "name": "Kitten Synths",
-    "version": "2.8-kitten.8",
+    "version": "2.8-kitten.15",
     "author": "Black Kitten Devices",
     "license": "GPL-3.0",
     "repo": "https://github.com/BlackKittenDevices/Kitten-Synths",
     "about": "NEW: two drum tracks. Four synths (one a Minimoog-style MUUG with 100 sounds, plus a light LITE synth) and two drum kits play at once, and the FM-1 records 8 channels into your DAW over USB: the stereo master plus each of the six tracks. A SLOOP 2.8 groovebox with the fixes of 2.8.4, 64 steps…",
-    "sha256": "7a9c4c3416e763b4d845259afd1dd5de4bb59daae8a435f337e3ea22c37e252d",
-    "url": "https://github.com/BlackKittenDevices/Kitten-Synths/releases/download/v2.8-kitten.14/Kitten-Synths-2.8-kitten.fwsc"
+    "sha256": "7c6af18a5f58938496f25e5d1ca250a3ea1cca73ee3f49792cd37c6593bcc80d",
+    "url": "https://thefirmwarehub.com/fw/kitten-2.8-kitten.15.fwsc"
   },
   {
     "id": "kittenrack",
     "name": "Kitten Rack",
-    "version": "1.4.0",
+    "version": "1.5.1",
     "author": "Black Kitten Devices",
     "license": "GPL-3.0",
     "repo": "https://github.com/BlackKittenDevices/kitten-rack",
     "about": "A Eurorack-style modular synth: over 50 modules (VCOs, a Moog-style ladder, a low pass gate, Turing, Marbles, chaos, effects) patched with cables on the FM-1 itself, a 64-step sequencer with live recording, 33 factory patches, visuals, USB audio and MIDI.",
-    "sha256": "3ef77c39ec5d720d17b021fb936e73bef33dcb65560ae3e0e78e05eb5c1c261d",
-    "url": "https://github.com/BlackKittenDevices/kitten-rack/releases/download/v1.5.0/kitten-rack-1.5.0.fwsc"
+    "sha256": "c9e6bf3189e89859767816ae9091b6fbfcfe3bbffb32eb0c3900f2a21b797653",
+    "url": "https://thefirmwarehub.com/fw/kittenrack-1.5.1.fwsc"
   },
   {
     "id": "kriechstrom",
     "name": "KRIECHSTROM",
-    "version": "0.2",
+    "version": "0.6",
     "author": "Grigorii Bezborodov",
     "license": "GPL-3.0",
     "repo": "https://github.com/Xforsa/kriechstrom",
     "about": "Firmware for dark industrial and EBM, built on Felucca. Adds the GLCH distortion engine from Glitchbox, 171 sounds and 13 drum kits, DICE to generate parts in eight styles, random sound variations, tape and digital degradation of the mix, and a manual in English and Russian.",
-    "sha256": "3f7e6e28951f50579e68293225b9151f2ce6e4c56562d5228a64d176b5a2f3e4",
-    "url": "https://github.com/Xforsa/kriechstrom/releases/download/v0.5.2/kriechstrom-0.5.2.fwsc"
+    "sha256": "f8b50456dc51f9c68c2e6f0958546a431389481962b704153824c50bf22baad8",
+    "url": "https://thefirmwarehub.com/fw/kriechstrom-0.6.fwsc"
   },
   {
     "id": "krisjangle",
     "name": "Kris Jangle",
-    "version": "0.12",
+    "version": "0.18",
     "author": "w33tSnx",
     "license": "MPL-2.0",
     "repo": "https://github.com/doohinkus/kris-jangle",
     "about": "Kris Jangle is a Christmas game for the FM-1: it plays the start of a carol and you replay it on the keys, building three notes per level up to the whole song. Four carols, three play modes from guided EASY to sound-only HARD, and Grump Mode on three misses.",
-    "sha256": "8f67370a58b435781011ab7b2a6d114d99a479f7c83b5bdd43f98e54ec2f4fb1",
-    "url": "https://github.com/doohinkus/kris-jangle/releases/download/v0.15/kris-jangle-0.15.fwsc"
+    "sha256": "aa2b0df2f159decfbe1416b491e8349611fa5592c0e4760a1e3aaea7c004b56f",
+    "url": "https://thefirmwarehub.com/fw/krisjangle-0.18.fwsc"
   },
   {
     "id": "kwasub",
     "name": "K-WASUB",
-    "version": "1.1.02",
+    "version": "1.2.20b",
     "author": "Omnipotard (Guizmoh)",
     "license": "GPL-3.0",
     "repo": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1",
     "about": "K-WA SUB is a powerful bass synthesizer for the M-VAVE FM-1, featuring 9 synthesis engines with 2 engines playable simultaneously and morphing capabilities. A dedicated sample layer adds attack and texture, while 3 freely assignable MIDI-learnable LFOs, quantized live effects and extensive sound…",
-    "sha256": "958e593287dc4d9bf12ebb3496907cf0e1502633097977e12826fe58367e1bd9",
-    "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/releases/download/v1.2.8b/k-wasub-1.2.8b.fwsc"
+    "sha256": "859236fa2362814510994b656e43acc82c16f6d9d9d0acafaf5778164a2b1f72",
+    "url": "https://thefirmwarehub.com/fw/kwasub-1.2.20b.fwsc"
   },
   {
     "id": "loafbreaker",
     "name": "LOAF BREAKER",
-    "version": "0.9.28",
+    "version": "0.9.136",
     "author": "FLEXOR",
     "license": "MPL-2.0",
     "repo": "https://github.com/FLEXOR-R/loaf-breaker",
     "about": "A hardcore kick synthesizer powerhouse and a breakbeat chopper (gabber, terror, speedcore): a heavy kick with its own synth, DISTO and SCREAM distortion, effects and twenty memories, breaks sliced on the white keys, effects on the black keys, snare, hat, clap, songs with builds and drops, a…",
-    "sha256": "f74e0b1f41ad7547166545f4c48e77c6b0791c9ecdccfd120ee1f5f9e42f76be",
-    "url": "https://github.com/FLEXOR-R/loaf-breaker/releases/download/loaf-v0.9.99/loaf-breaker-0.9.99.fwsc"
+    "sha256": "1d5b3a5ae5fd2d5cf65de728b28f66571b5d2790324e9fc5e32df0fa4495aac0",
+    "url": "https://thefirmwarehub.com/fw/loafbreaker-0.9.136.fwsc"
   },
   {
     "id": "loom",
     "name": "LOOM-8",
-    "version": "0.15.1",
+    "version": "0.39",
     "author": "Charles Vestal",
     "license": "MPL-2.0",
     "repo": "https://github.com/charlesvestal/fm1-loom",
     "about": "A groovebox inspired by the OP-XY: eight tracks on nine engines, step tricks and locks, weave, a conductor and throws.",
-    "sha256": "9346904e6116036b425b5393c85fa2d70d1ec99706af7e246b1fea0574cf3497",
-    "url": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.20/loom-0.20.fwsc"
+    "sha256": "a9a252ed7d46c2cfada914674eb2ad649c28e0018c238f6bc01b683ea02c6ec0",
+    "url": "https://thefirmwarehub.com/fw/loom-0.39.fwsc"
   },
   {
     "id": "loomfm1",
     "name": "Loom FM-1",
-    "version": "0.1.0",
+    "version": "1.8.7",
     "author": "Co-oscillator",
     "license": "GPL-3.0",
     "repo": "https://github.com/Co-oscillator/Loom-FM-1",
     "about": "Four synth and sampler tracks and a drum track on 14 engines, among them wavetable, 6-op FM, tape scrub, granular and a slicer; a 64-step sequencer, a chord progression generator, macros and sidechain ducking.",
-    "sha256": "bbb5ba438d62e947158c614b18ac37264a64a472a077d57eb271acb60f6f47af",
-    "url": "https://github.com/Co-oscillator/Loom-FM-1/releases/download/v0.1.0/loom-groovebox.fwsc"
+    "sha256": "9e6a995922a3f365a12e8e77cf43d87932a59ca945d875e2a488fb74f05f44aa",
+    "url": "https://thefirmwarehub.com/fw/loomfm1-1.8.7.fwsc"
   },
   {
     "id": "luxr",
@@ -1278,24 +1278,24 @@
   {
     "id": "manifold",
     "name": "Manifold",
-    "version": "1.0.4",
+    "version": "1.3.0",
     "author": "stets43",
     "license": "MPL-2.0",
     "repo": "https://github.com/stets43/Manifold",
     "about": "Generative just-intonation firmware for the FM-1. Two layers of moving points wander a map of 41 scales and play the notes they pass; a rhythm without a grid drives four drums that follow the synth. Four knobs steer it, the keys play into it, and it can stream to Bluetooth speakers.",
-    "sha256": "213cd3db5faafba8e1c5d039019660b0a898c0d7e0587872a3046ef96e15f582",
-    "url": "https://github.com/stets43/Manifold/releases/download/v1.0.8/manifold-1.0.8.fwsc"
+    "sha256": "05caecc77479537728b257ab2421da783adba79b1ed623f26ef0a269189d1135",
+    "url": "https://thefirmwarehub.com/fw/manifold-1.3.0.fwsc"
   },
   {
     "id": "matryoshka",
     "name": "Matryoshka",
-    "version": "1.13.0",
+    "version": "1.44.0",
     "author": "glvno",
     "license": "GPL-3.0",
     "repo": "https://github.com/glvno/matryoshka",
     "about": "A modular synth you patch in the browser: modules (oscillators, filters, envelopes, delays) nest into assemblies you save and reuse, and the patch plays on the FM-1, polyphonic with a Voicing module.",
-    "sha256": "4ecf7a807f695a8b6a585c8a364fed6821226785c5babda2cbc6e398c1581fe5",
-    "url": "https://github.com/glvno/matryoshka/releases/download/v1.30.0/matryoshka-1.30.0.fwsc"
+    "sha256": "2cbcdc5e61a622ffa753e1c1af8f3ed24921317e8a19b1cfc2a72fd705b90b50",
+    "url": "https://thefirmwarehub.com/fw/matryoshka-1.44.0.fwsc"
   },
   {
     "id": "mc1",
@@ -1333,24 +1333,24 @@
   {
     "id": "mikufm",
     "name": "Miku-FM",
-    "version": "0.8",
+    "version": "0.9",
     "author": "Michael Perry",
     "license": "GPL-3.0",
     "repo": "https://github.com/MichaelAPerry/MIKU-FM1",
     "about": "A singing songwriter: a pixel singer sings your songs in Japanese, consonants and all, over FM chords, bass and drums. Shape her voice with effects, harmony and five characters, write patterns or let her generate a whole song, and watch her dance. 8 song slots.",
-    "sha256": "4b864381b127d7d2d904aefb511819c2763404625fc9be7845f1d3bed43e633a",
-    "url": "https://github.com/MichaelAPerry/MIKU-FM1/releases/download/v0.8/miku-fm-0.8.fwsc"
+    "sha256": "2b26a30b46fda4ed7aa7e1b13f33e93d9c822d6d33b39cbeb2d5375e638321b1",
+    "url": "https://github.com/MichaelAPerry/MIKU-FM1/releases/download/v0.9/miku-fm-0.9.fwsc"
   },
   {
     "id": "min1",
     "name": "MIN-1",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "author": "Reytian",
     "license": "GPL-3.0",
     "repo": "https://github.com/Reytian/fm1-min1",
     "about": "A tiny minimalist ensemble after Philip Glass: it starts playing when you switch on, you join whenever you like. In EASY mode every white key is a chord that fits. Four models, twenty pieces.",
-    "sha256": "82715d6ee18c8b12c287d614c131a4fb37f8606d811ae23301f1cd42bd4548c3",
-    "url": "https://github.com/Reytian/fm1-min1/releases/download/v0.2.1/min-0.2.1.fwsc"
+    "sha256": "8d1a6f23708f92ac8146f4b8cd68f1e1ec9f542e8fcd2d8267834454159f3858",
+    "url": "https://thefirmwarehub.com/fw/min1-0.2.2.fwsc"
   },
   {
     "id": "minitone",
@@ -1421,13 +1421,13 @@
   {
     "id": "mope1",
     "name": "MOPE-1",
-    "version": "0.4.1",
+    "version": "0.5.0",
     "author": "slothpallas",
     "license": "GPL-3.0-only",
     "repo": "https://github.com/slothpallas/mope-1",
     "about": "A sad wavetable synth played by a pixel blob in a rainy room: its eyes are the filter, its mouth the envelope, its tears the delay. Toy-keyboard accompaniment with 13 gloomy beats, auto-bass, arpeggiator, loop recorder.",
-    "sha256": "25a3ec001464746062006f0e2bf85b1760cbba4dd627cad1094e16628a59d5ac",
-    "url": "https://github.com/slothpallas/mope-1/releases/download/v0.4.1/mope-0.4.1.fwsc"
+    "sha256": "fe51bcf00364b86b4fea8f23f602b7213f16df1a079d6e5de3b09ae25670520e",
+    "url": "https://thefirmwarehub.com/fw/mope1-0.5.0.fwsc"
   },
   {
     "id": "morpheus",
@@ -1454,24 +1454,24 @@
   {
     "id": "mutable",
     "name": "Mutable Dreams",
-    "version": "2.1",
+    "version": "2.5",
     "author": "Kid Bunka",
     "license": "GPL-3.0",
     "repo": "https://github.com/kidbee85-beep/mutable-dreams",
     "about": "A generative instrument after a small modular setup: six interchangeable tracks on eight engines (selected Plaits algorithms, Rings' modal resonator, a Choir of its own), 64 Biomes, Euclidean rhythms with probability, four macros and a granular bus. Plays and edits in the browser.",
-    "sha256": "0923a0e1bb05f8b0fc6111e4274be38436e37a2a66790a58d12bf60bb7a2e004",
-    "url": "https://github.com/kidbee85-beep/mutable-dreams/releases/download/v2.4/Mutable-Dreams-2.4.fwsc"
+    "sha256": "732081bd3a85aa4b631b1706f66cb60832e943bfd8c305108fc7dee1d077dab2",
+    "url": "https://thefirmwarehub.com/fw/mutable-2.5.fwsc"
   },
   {
     "id": "mvance",
     "name": "M-Vance",
-    "version": "2.5.1",
+    "version": "4.3.1",
     "author": "Kris (bk40-home)",
     "license": "GPL-3.0",
     "repo": "https://github.com/bk40-home/M-vance",
     "about": "A JP-8000/8080-style virtual analog on eight voices: the JT-8000 engine ported to the FM-1, with Super Saw, the JP filter, multi-effects, delay, a plate reverb, an arpeggiator and 64 programs, every knob on the JP-8080's own MIDI CCs.",
-    "sha256": "22e4301d0322aa9399215fc8d57819316eba51208304bba3f48b5258c2077d6e",
-    "url": "https://github.com/bk40-home/M-vance/releases/download/v2.8.1/mvance-2.8.1.fwsc"
+    "sha256": "2b2ebc6a7f4f08cce148cf9f498d41b9bc1806f4e14c8e5f2bd50565cc3c76e1",
+    "url": "https://thefirmwarehub.com/fw/mvance-4.3.1.fwsc"
   },
   {
     "id": "mycelium",
@@ -1498,24 +1498,24 @@
   {
     "id": "nauclerus",
     "name": "Nauclerus",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "Mr. Roboto",
     "license": "GPL-3.0",
     "repo": "https://github.com/Mr-Roboto/nauclerus",
     "about": "Hortator's eight-track groovebox taken further: ORB Remix with 256 pattern mappings, the TB-3PO acid melody generator with 22 scales, more acid waveshaping, four bipolar LFOs and Grids rhythms copied into editable steps.",
-    "sha256": "72e923840964a892a25dadb3db6b91576734fca1e1e73b86ec1a2aa007f478e0",
-    "url": "https://github.com/Mr-Roboto/nauclerus/releases/download/v1.0.0/nauclerus-1.0.0.fwsc"
+    "sha256": "68e15f3bfed73bb3202f18ed877be6716b7aa99a6686036780e2a48e533413dd",
+    "url": "https://thefirmwarehub.com/fw/nauclerus-1.1.0.fwsc"
   },
   {
     "id": "niagara",
     "name": "Niagara Drift",
-    "version": "0.3",
+    "version": "0.5",
     "author": "evanyerburgh",
     "license": "GPL-3.0",
     "repo": "https://github.com/evanyerburgh/niagara-drift",
     "about": "A drone synth: two drifting virtual-analog drones, each with its own part, swells, LFOs, effects and a sequencer.",
-    "sha256": "fbaf107ae64d5b74c185985ce4d8a05fa620c67ab1d913cedd21b7c223670a80",
-    "url": "https://github.com/evanyerburgh/niagara-drift/releases/download/v0.3.1/niagara-drift-0.3.1.fwsc"
+    "sha256": "45810215988134220278a0dcd8ef397ad580c28d1a84e925cd5d391f1b421f59",
+    "url": "https://thefirmwarehub.com/fw/niagara-0.5.fwsc"
   },
   {
     "id": "nmsfm",
@@ -1542,24 +1542,24 @@
   {
     "id": "obervave",
     "name": "OberVave",
-    "version": "3.5.2",
+    "version": "4.0",
     "author": "zvenson",
     "license": "GPL-3.0",
     "repo": "https://github.com/zvenson/obervave",
     "about": "An 8-voice analog-style poly in the spirit of the classic American polys of 1979-84: two oscillators a voice, sync, cross-mod, a 12 / 24 dB filter with a SEM-style morph, an arpeggiator with hold, chorus, ping-pong delay and a plate reverb. A two-track step sequencer played as sloopDX: live recording on top, chords, long notes, a click and a count-in.",
-    "sha256": "3e13b127c8cb1094e6c0266e4bbd31eea4e762db561dc21ae0a81b685c58251d",
-    "url": "https://github.com/zvenson/obervave/releases/download/v3.5.2/obervave-3.5.2.fwsc"
+    "sha256": "17724f28fec093f7a21a126a535b46126c6e090ed98a0b8bc83751493201f6a3",
+    "url": "https://thefirmwarehub.com/fw/obervave-4.0.fwsc"
   },
   {
     "id": "ombak",
     "name": "Ombak",
-    "version": "1.2",
+    "version": "1.3",
     "author": "Lunar Eclipse Forge",
     "license": "GPL-3.0",
     "repo": "https://github.com/MadMooneyham/Ombak",
     "about": "A gamelan-inspired ensemble. Lead the core melody on the white keys and the ensemble answers: interlocking kotekan, reyong, kendang and gongs in measured Balinese and Javanese tunings, every note shimmering with ombak. Play the traditional forms, or slow it right down for meditation.",
-    "sha256": "98be2b69266ae097e4aeefe5b9e29813b9c9c02b16eaf0fc4e585a5eb0ec5182",
-    "url": "https://github.com/MadMooneyham/Ombak/releases/download/v1.2/ombak-1.2.fwsc"
+    "sha256": "5fa9d8393dd17507b889753a9b691dec26bff831de01f1332dee00df744b1c00",
+    "url": "https://thefirmwarehub.com/fw/ombak-1.3.fwsc"
   },
   {
     "id": "opn1",
@@ -1608,13 +1608,13 @@
   {
     "id": "penumbra",
     "name": "Penumbra",
-    "version": "1.3",
+    "version": "1.14",
     "author": "Lunar Eclipse Forge",
     "license": "GPL-3.0",
     "repo": "https://github.com/MadMooneyham/Penumbra",
     "about": "A cinematic space drone you travel through, not one that plays itself. Five drone voices hold a pedal; turn PRESET and they glide to the next scene one voice at a time, or MORPH there by hand. Play VOX over it in key, loop it and the loop follows the key, or hold a key to bend and throw the sound.",
-    "sha256": "9d78d9bd031e2c36330746627c691647aa8db29c92f3feabc7f4976b1bf2b163",
-    "url": "https://github.com/MadMooneyham/Penumbra/releases/download/v1.13/penumbra-1.13.fwsc"
+    "sha256": "e61ce0d515ce7de1e507b2b745bb6e0343f0b1a21992c283783126500843091c",
+    "url": "https://thefirmwarehub.com/fw/penumbra-1.14.fwsc"
   },
   {
     "id": "perf1",
@@ -1674,13 +1674,13 @@
   {
     "id": "polly",
     "name": "Polly",
-    "version": "0.6.4",
+    "version": "0.6.5",
     "author": "charlesvestal",
     "license": "GPL-3.0",
     "repo": "https://github.com/charlesvestal/fm1-polly",
     "about": "A pocket arranger after the Yamaha QY70: pick a style, play a chord and a band of eight follows, with General MIDI sounds.",
-    "sha256": "e3f6a5ab9d049161d631937694dd43ba38a7e8a9ab15c0ebed72c2b913368f36",
-    "url": "https://github.com/charlesvestal/fm1-polly/releases/download/v0.6.4/polly-0.6.4.fwsc"
+    "sha256": "10bdeb9fdb7800397167fd55d068b3e1b2ddbef6c6f4378628c1ea42b039a15b",
+    "url": "https://thefirmwarehub.com/fw/polly-0.6.5.fwsc"
   },
   {
     "id": "ptfm",
@@ -1762,24 +1762,24 @@
   {
     "id": "ravel",
     "name": "Ravel",
-    "version": "1.41.2",
+    "version": "1.50.0",
     "author": "De-Pattern",
     "license": "GPL-3.0",
     "repo": "https://github.com/De-Pattern/Ravel_FM1",
     "about": "An eight-track groovebox for sound design: thirteen synth engines, struck percussion and 33 drum machines after the Machinedrum, on an influence grid where any track can trigger, excite or modulate any other.",
-    "sha256": "5bde5995649f0d0fd4eade6f88d2c880c99284fcbbcb0bc6360e2502a9fead90",
-    "url": "https://github.com/De-Pattern/Ravel_FM1/releases/download/v1.48.0/Ravel-FM1.fwsc"
+    "sha256": "19a6d336a5bb3a1ff75cd4a539c9143ab3880ef5c852ad3c3194d0b26692216f",
+    "url": "https://thefirmwarehub.com/fw/ravel-1.50.0.fwsc"
   },
   {
     "id": "remotefm1",
     "name": "RemoteFM1",
-    "version": "0.3.6",
+    "version": "0.4.1",
     "author": "Quixotic7",
     "license": "MPL-2.0",
     "repo": "https://github.com/Quixotic7/RemoteFM1",
     "about": "A firmware for your firmwares when using the app or a high quality 24bit DX7 rompler with 16 user carts and MIDI Controller when using the FM-1 by itself. BLE and USB supported!",
-    "sha256": "5c712b1402a31a33b2c3227f771a5603a0facf8162933e699c5d29f1c762017e",
-    "url": "https://github.com/Quixotic7/RemoteFM1/releases/download/v0.3.6/remote-0.3.6.fwsc"
+    "sha256": "0e1d4929f31117d38fa9648f0156476ce09a8db867ea97797ba35a81ae13bae2",
+    "url": "https://thefirmwarehub.com/fw/remotefm1-0.4.1.fwsc"
   },
   {
     "id": "rhythmer",
@@ -1795,13 +1795,13 @@
   {
     "id": "rupture",
     "name": "RUPTURE",
-    "version": "1.89",
+    "version": "2.1.5",
     "author": "Joppe Sikken (SikkenWorks)",
     "license": "GPL-3.0",
     "repo": "https://github.com/SikkenWorks/RUPTURE",
     "about": "A monophonic bass synth on Cycle Exchange Synthesis: two sub-oscillators, a ladder filter, Channel EQ, eight effects from MOSFET drive to octave fuzz, a step sequencer up to 128 steps and an arpeggiator.",
-    "sha256": "7e6128aa0241060109d1f0f5b0f4a99cf5319e4bb987b716c2ebffd741763f86",
-    "url": "https://github.com/SikkenWorks/RUPTURE/releases/download/V2.0.14/RUPTURE-V2.0.14.fwsc"
+    "sha256": "eb863f09334ca52cbb8db9f9692e4846a648403e8640e73eaeb797474c117cfc",
+    "url": "https://thefirmwarehub.com/fw/rupture-2.1.5.fwsc"
   },
   {
     "id": "s1vave",
@@ -1839,13 +1839,13 @@
   {
     "id": "shineon",
     "name": "Shine On",
-    "version": "3.5",
+    "version": "3.5.2",
     "author": "zvenson",
     "license": "GPL-3.0",
     "repo": "https://github.com/zvenson/shineon",
     "about": "A string ensemble in the spirit of the late-70s machines, grown out of OberVave: divide-down keyers with 16', 8' and 4' footages, register filters, a three-tap BBD ensemble and a phaser, on two tracks with the sequencer.",
-    "sha256": "bdde36f1191e76ddb17c9da4b820f177c0d7e1350061c86406d861e5896379b0",
-    "url": "https://github.com/zvenson/shineon/releases/download/v3.5/shineon-3.5.fwsc"
+    "sha256": "456cb84a65db94db3ecdc3a6295fce9e6d25bf08c24e10721c3b973456cf21a2",
+    "url": "https://thefirmwarehub.com/fw/shineon-3.5.2.fwsc"
   },
   {
     "id": "sid1",
@@ -1861,24 +1861,24 @@
   {
     "id": "sidj",
     "name": "SiDJ",
-    "version": "1.5.1",
+    "version": "1.6.0",
     "author": "thomasj (tubesockor)",
     "license": "GPL-3.0",
     "repo": "https://github.com/thomasj/fm1-sidj",
     "about": "Plays C64 SID music from HVSC on an emulated 6581 or 8580 and lets you remix every voice live: transpose, mute, solo, swap waveforms, bend envelopes and filter, add LFOs, ride the tempo. Out of the jack, as USB audio or over ASID to a real SID. MIDI clock from the tune, or the tune synced to yours.",
-    "url": "https://thefirmwarehub.com/fw/sidj-1.5.1.fwsc",
-    "sha256": "4df5d3f1a7360b76974e13775ad15af376a1216e0c9318e8d5922dddf7b551a8"
+    "url": "https://thefirmwarehub.com/fw/sidj-1.6.0.fwsc",
+    "sha256": "e469f7215ccf24c07f9807d4c31d2a6d21ae6c2cc99009a0e6a2bb9ed7df5504"
   },
   {
     "id": "sidou",
     "name": "SIDOU",
-    "version": "1.9.0",
+    "version": "2.1.1",
     "author": "Denis Sablić",
     "license": "GPL-3.0",
     "repo": "https://github.com/dsablic/sidou",
     "about": "Turns the FM-1 into a C64 SID machine: two SIDs (6581 and 8580) with the chip's character dialled in, a GoatTracker 2 compatible tracker and step sequencer, and a live instrument to play over a song.",
-    "sha256": "1869a3dc39e931d88e762e833f80914b9a72bceb100c84db2a79fcb0b87a8af5",
-    "url": "https://github.com/dsablic/sidou/releases/download/v2.0.1/sidou-2.0.1.fwsc"
+    "sha256": "c6a39bcfd1e87b7a9507e3a4669ccb86de7b37b3b9e97e945cac6396a349db3e",
+    "url": "https://thefirmwarehub.com/fw/sidou-2.1.1.fwsc"
   },
   {
     "id": "sill",
@@ -1894,13 +1894,13 @@
   {
     "id": "skiff",
     "name": "Skiff",
-    "version": "2.6",
+    "version": "2.8",
     "author": "illuminus5",
     "license": "GPL-3.0",
     "repo": "https://github.com/illuminus5/skiff",
     "about": "A six-track groovebox built on Felucca 1.1.5: fourteen synth and drum engines, a 64-step sequencer with chords, ratchets and locks, songs and a performance layer.",
-    "sha256": "0702ba6708667e84fd7d28ce474c5315d18beb272490728f0d78f971241c6c6e",
-    "url": "https://github.com/illuminus5/skiff/releases/download/v2.7.2/skiff-2.7.2.fwsc"
+    "sha256": "a1823a4dc42b130fb7b29272fc093610a21dca7dead790c1bfa387c8852a1d8e",
+    "url": "https://thefirmwarehub.com/fw/skiff-2.8.fwsc"
   },
   {
     "id": "sloop-banks",
@@ -1938,13 +1938,13 @@
   {
     "id": "sloopdx",
     "name": "sloopDX",
-    "version": "4.0.1",
+    "version": "4.0.2",
     "author": "zvenson",
     "license": "GPL-3.0",
     "repo": "https://github.com/zvenson/dxsloop",
     "about": "SLOOP's live workflow with a six-operator DX7 engine from Dexed: 32 algorithms, your own .syx banks, every voice edited on the FM-1, and FM drums.",
-    "sha256": "cebc88c0f996f338d4741502ec7f99d05ecb9c6de3715ab674401a14d6a255d7",
-    "url": "https://github.com/zvenson/dxsloop/releases/download/v4.0.1/felucca-4.0.1.fwsc"
+    "sha256": "286ef5db0b3c683b6a4994cce921d467a338b904b82fe34a94a200eadf48fc16",
+    "url": "https://thefirmwarehub.com/fw/sloopdx-4.0.2+286ef5db.fwsc"
   },
   {
     "id": "smileyface",
@@ -1960,13 +1960,13 @@
   {
     "id": "spampy",
     "name": "SPAMPY",
-    "version": "1.0",
+    "version": "2.0",
     "author": "Spampy-Droid",
     "license": "GPL-3.0",
     "repo": "https://github.com/Spampy-Droid/SPAMPY-0.0-r949",
     "about": "SLOOP in synthwave colours: 16 sound engines (OberVave's among them), 170 synth presets, 44 drum kits, scenes, effects, loudness per sound – and two arcade games built in, Neon Pang and Neon Bubbles.",
-    "sha256": "040df1eda4d8598895eaf7510245b2c4a223e1fce1361470e5e7a0b0d946cf83",
-    "url": "https://github.com/Spampy-Droid/SPAMPY-0.0-r949/releases/download/v1.2-r080/spampy-1.2-r080.fwsc"
+    "sha256": "8a3ffcd65934e89c0c29d32f3a39a1b4f5c6336c93ac1140234a498e81a36dac",
+    "url": "https://thefirmwarehub.com/fw/spampy-2.0.fwsc"
   },
   {
     "id": "spellbox",
@@ -2015,13 +2015,13 @@
   {
     "id": "tessera",
     "name": "Tessera",
-    "version": "3.5.2",
+    "version": "3.7.8",
     "author": "Theo Dainis (Rastapopolix)",
     "license": "GPL-3.0",
     "repo": "https://github.com/Rastapopolix/tessera",
     "about": "Generative music on four tracks: each plays its own steps, an arpeggio or one of 13 generators (Turing, Euclid, Markov, Constellation, Chord and more), and the tracks evolve, follow and modulate each other. EVOLVE and FORM grow phrases into songs; 16 mod cords connect anything. A Melodee fork.",
-    "sha256": "11ab8c35b1b1d93a52f612c6a83b1d726adb9e4d323a960120d3b27b39197e97",
-    "url": "https://github.com/Rastapopolix/tessera/releases/download/v3.7.6/tessera-3.7.6.fwsc"
+    "sha256": "bd7755b23055d13673f263e49279bac31ff91ee512335707df2b9e812fcaf34e",
+    "url": "https://thefirmwarehub.com/fw/tessera-3.7.8.fwsc"
   },
   {
     "id": "tonitor",
@@ -2103,13 +2103,13 @@
   {
     "id": "vesper",
     "name": "VESPER",
-    "version": "2.0.2",
+    "version": "2.0.3",
     "author": "Fat Cat Studios",
     "license": "GPL-3.0-only with the FM1 SDK exception",
     "repo": "https://github.com/fatcatstudios-hub/vesper-fm1",
     "about": "An ambient worship synth. Each scene layers four lush voices in any major key around a crystal orbit home screen: pads, plucks, piano and swells. Shape them with drive, tone, granular clouds, shimmer, reverb and delay, then play live over the scene or record into it.",
-    "sha256": "c6f40b9a832f069f43c7aa9cb6ef0211d8316c5f4ea870f7e18daa99946a45f3",
-    "url": "https://github.com/fatcatstudios-hub/vesper-fm1/releases/download/vesper-2.0.2/VESPER-2.0.2.fwsc"
+    "sha256": "53135c608cc0b63b4423629d87433e1d7474dd1e9c186a6963b789c5bbaa69d8",
+    "url": "https://thefirmwarehub.com/fw/vesper-2.0.3.fwsc"
   },
   {
     "id": "wanderer",
@@ -2274,13 +2274,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/maxravedj/fm1-audio-router",
     "about": "USB audio interface and Bluetooth audio receiver with FX",
-    "version": "0.6.2",
+    "version": "0.7.2",
     "source": "https://thefirmwarehub.com/fw/audiorouter-0.6.2.fwsc",
-    "sha256": "6ee44fec2a72b08bcb072597921b03c0bf4a682f70837e7d199f2313280d3907",
+    "sha256": "bd7a3374dce8b0ec0f970b3b5ae3c8aac8a18e8153be74f49ef9b44e7c4e7c6e",
     "boot_test_ms": 1500,
     "boot_audio_frames": 55808,
     "preview": "boot",
-    "url": "https://github.com/maxravedj/fm1-audio-router/releases/download/v0.6.2/fm1-audio-router-v0.6.2.fwsc"
+    "url": "https://thefirmwarehub.com/fw/audiorouter-0.7.2.fwsc"
   },
   {
     "id": "fm1midimania",
@@ -2394,13 +2394,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/oscillr/LRRY",
     "about": "A stereo-field morphing synth. Two oscillators with eight models, a sub, noise and ring mod, two filters and two dirt stages, each with its own pan. Move the pans and the sound travels around you. A morph glides between two versions of every patch. Effects and a mod matrix. Best with headphones.",
-    "version": "0.1.0-beta",
+    "version": "0.3.3-beta",
     "source": "https://thefirmwarehub.com/fw/lrry-0.1.0-beta.fwsc",
-    "sha256": "b6a4db70335a7c111dfdeb51fce44424ff1c598a609f5f9916d4abccc33b5571",
+    "sha256": "1f5f3fcdb88dc3ba2424e4d7b0dada2853f7ca30bc5999d25d2d979a39430cc7",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60416,
     "preview": "boot",
-    "url": "https://github.com/oscillr/LRRY/releases/download/v0.1.0-beta/lrry-0.1.0-beta.fwsc"
+    "url": "https://thefirmwarehub.com/fw/lrry-0.3.3-beta.fwsc"
   },
   {
     "id": "adrift",
@@ -2454,13 +2454,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/fc79/drumtonic",
     "about": "A drum machine for the FM-1: ten synthesized drum channels, 32 patterns of up to 64 steps with p-locks, conditions, micro timing and ratchets, free recording with QUANT, beat repeat, 8 LFOs per pattern, reverb, tape delay and a master compressor. No samples, no computer needed.",
-    "version": "0.9.8",
+    "version": "0.9.10",
     "source": "https://thefirmwarehub.com/fw/drumtonic-0.9.8.fwsc",
-    "sha256": "953cae9be77cf7b57185264bb02c48dc9477a36ad5cb4239b2867af2947b11cf",
+    "sha256": "31d68ad10d2b64b580a84f8639d106a8847d4dde73f63d3bc26c7703bbabedaa",
     "boot_test_ms": 1500,
     "boot_audio_frames": 0,
     "preview": "boot",
-    "url": "https://github.com/fc79/drumtonic/releases/download/v0.9.8/drumtonic-0.9.8.fwsc"
+    "url": "https://thefirmwarehub.com/fw/drumtonic-0.9.10.fwsc"
   },
   {
     "id": "arpwav09",
@@ -2514,13 +2514,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/kurzhaar168/kurzhaar",
     "about": "A monophonic analog-style bass synth with a step sequencer: two oscillators and a sub into a resonant ladder filter, two LFOs, drive and reverb, 16 presets. Basslines in your key and scale, 16 patterns, tight sync to a DAW's MIDI clock, and recording over USB audio.",
-    "version": "1.1",
+    "version": "1.2",
     "source": "https://thefirmwarehub.com/fw/kurzhaar-1.1.fwsc",
-    "sha256": "e348d6c73e7099f543deda0c77f911aa60fa349eb193f507a4e8b49138225c22",
+    "sha256": "6fae333a5f8e998219775280aa74b45ba0701960e30b41bb7e1335180e684aba",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58624,
     "preview": "boot",
-    "url": "https://github.com/kurzhaar168/kurzhaar/releases/download/v1.1/kurzhaar-1.1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/kurzhaar-1.2.fwsc"
   },
   {
     "id": "atlatltheatltuner",
@@ -2574,13 +2574,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/bk40-home/M-Vsynth2",
     "about": "Synth2, the open-source recreation of Synth1, on eight voices across both cores: two oscillators and a sub, five filters (LPDL among them), two LFOs, distortions and phasers, EQ, delay, chorus and Synth1's arpeggiator. It plays Synth1's .sy1 patches, with the Synth2 Factory bank built in and 1024…",
-    "version": "1.6",
+    "version": "1.7",
     "source": "https://thefirmwarehub.com/fw/mvsynth2-1.6.fwsc",
-    "sha256": "2dea90ffb5d38fa5a11683fa728c958eb31a1ce950d8adc6376455e574b4c5a0",
+    "sha256": "1cad51b79b87528e4325d944e8b8d155cd3133c122d83717bf7d969e5a6b8b0e",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58624,
     "preview": "boot",
-    "url": "https://github.com/bk40-home/M-Vsynth2/releases/download/v1.6/mvsynth2-1.6.fwsc"
+    "url": "https://thefirmwarehub.com/fw/mvsynth2-1.7.fwsc"
   },
   {
     "id": "astra",
@@ -2604,13 +2604,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/sog-maker/trapstation-os",
     "about": "A trap and phonk groovebox: six tracks with 808s, FM keys, bells and pads, generators for drums, hats, chords and bass, a sampler with slices, a piano roll, a live performance page with mutes, effect throws and bar jumps, and tape, VHS and vinyl colour on the master.",
-    "version": "1.1.0.2",
+    "version": "1.1.0.3",
     "source": "https://thefirmwarehub.com/fw/trapstationos-1.1.0.2.fwsc",
-    "sha256": "03806aa55c06f2fa973bbb181dd2837f4345dbe7e00aa2d99a213a8e0a4850d8",
+    "sha256": "e75f1d843e9ae34cb3819c683ddacc83752f64a89a7a08dfd7d7e02f507b4686",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60928,
     "preview": "boot",
-    "url": "https://github.com/sog-maker/trapstation-os/releases/download/v1.1.0.2/trapstation-os-1.1.0.2.fwsc"
+    "url": "https://thefirmwarehub.com/fw/trapstationos-1.1.0.3.fwsc"
   },
   {
     "id": "quartz",
@@ -2739,13 +2739,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/wissamsader/dabke",
     "about": "An Arabic wedding keyboard. Maqam scales with quarter tones on any note, dabke and shaabi rhythms, mijwiz, zurna, oud and qanun voices, a drone, eight tracks with loops and steps. Lean on a key and the note bends. An Akai MIDImix works as its mixer.",
-    "version": "0.22-beta",
+    "version": "0.41-beta",
     "source": "https://thefirmwarehub.com/fw/dabke-0.22-beta.fwsc",
-    "sha256": "36a075240b15fbbf76714fcae20a45732f2dcd47d24d62ada7658fe95817afe4",
+    "sha256": "6834a855f4fc0c2a0375e8e6aedd81820b2cf00dc9837665bcf2f290c48d8ca5",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60672,
     "preview": "boot",
-    "url": "https://github.com/wissamsader/dabke/releases/download/v0.22-beta/dabke-0.22.fwsc"
+    "url": "https://thefirmwarehub.com/fw/dabke-0.41-beta.fwsc"
   },
   {
     "id": "obssynthfm1",
@@ -2799,13 +2799,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/provostprovost/blues",
     "about": "Live 3-piece blues & funk backing band for the FM-1. Features 19 grooves, 25 lead voices with Easy Lead scale-lock, 5-level Band Heat escalation, style-matched intros/outros, Chocolate footswitch control, and an animated 8-bit stage with a chord-flashing Tweed amp.",
-    "version": "2.3.1",
+    "version": "2.4.2",
     "source": "https://thefirmwarehub.com/fw/bluesbox-2.3.1.fwsc",
-    "sha256": "dec1f2bdc52da537a607029c653b8ca8d81b2aa4075c7c0f2c59bbe2b91ee1cf",
+    "sha256": "d6c44aa2d025a53ba5f40c1d65c7c3c181c57eb75b05bf6f5b6cca9ca15f4462",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58624,
     "preview": "boot",
-    "url": "https://github.com/provostprovost/blues/releases/download/v2.3.1/bluesbox-2.3.1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/bluesbox-2.4.2.fwsc"
   },
   {
     "id": "conductor",
@@ -2829,13 +2829,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/Guillel51/Quantum-GammaWave",
     "about": "A six-track groovebox for the M-VAVE FM-1: nine engines and 273 sounds (analog, six-operator FM, wavetable, digital drums), a 64-step sequencer with probability and ratchets, song mode, scales and chords, a mod matrix and three FX buses, plus a browser emulator and a web editor.",
-    "version": "2.29.1",
+    "version": "3.4.54",
     "source": "https://thefirmwarehub.com/fw/quantumgammawave-2.29.1.fwsc",
-    "sha256": "33327699d79685001d12ac2cef4edcccbfd0d165de3465ebd95ec4e3593608ff",
+    "sha256": "8adb2ae51c196946894d950c381935b6aa08af79d3955b7b878e074d4984fb7b",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60672,
     "preview": "boot",
-    "url": "https://github.com/Guillel51/Quantum-GammaWave/releases/download/v2.29.1/felucca-v2.29.1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/quantumgammawave-3.4.54.fwsc"
   },
   {
     "id": "yehnah",
@@ -2859,13 +2859,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/cursedsound-music/CS_FM1",
     "about": "An Elektron-style six-track groovebox for the FM-1, with Elektron Syntakt support. One-press quick-start loops, generators for acid lines, dub chords, held atmospheres and modular bleeps, trig conditions and locks, a DJ filter and FX pad, and the keys set the song's key. Built on JIANT FM.",
-    "version": "0.20.0",
+    "version": "0.21.0",
     "source": "https://thefirmwarehub.com/fw/cursedos-0.20.0.fwsc",
-    "sha256": "38e713f21689e498fd834129d845e2faf6b06a091c0a5041e3d3a8f27d9b792e",
+    "sha256": "5bb0b1916fc15ea5d757567c35b61e22fb17d52d0ad2aa3182b7f4e6e4a99f4e",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60928,
     "preview": "boot",
-    "url": "https://github.com/cursedsound-music/CS_FM1/releases/download/v0.20.0/cursed-os-0.20.0.fwsc"
+    "url": "https://thefirmwarehub.com/fw/cursedos-0.21.0.fwsc"
   },
   {
     "id": "stallion",
@@ -2919,13 +2919,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/miguelhd/ruido",
     "about": "Ruido is a 4-oscillator drone and noise synthesizer firmware for the M-VAVE FM-1 with coupled voices, dual resonant filters, scene morphing, and pressure-sensitive performance effects. Designed as a dry stereo sound source for external pedals and modular setups.",
-    "version": "0.8.0",
+    "version": "0.9.4",
     "source": "https://thefirmwarehub.com/fw/ruido-0.8.0.fwsc",
-    "sha256": "6a339b8aacb718a47fc42fbdc9b548fcd8707ccaf9048022954dc37c34d6abe3",
+    "sha256": "fe72b334ac2fb591074145a8def5e0d5fa82c27b5595aea2984dfebe64188a38",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58624,
     "preview": "boot",
-    "url": "https://github.com/miguelhd/ruido/releases/download/v0.8.0/ruido.fwsc"
+    "url": "https://thefirmwarehub.com/fw/ruido-0.9.4.fwsc"
   },
   {
     "id": "fmkick",
@@ -2994,13 +2994,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/drophlex/ANDROMEDAFM1",
     "about": "Ambient music that writes itself. Choose one of 13 moods and ALIGN builds a whole 4-track piece, always in key; AUTO keeps it growing from your own notes. A three-head SPACE TAPE echo with spring, SKY macros, and visions drawn live from the sound: cymatics, harmonograph, attractor and orrery.",
-    "version": "1.8.2-an2-r5",
+    "version": "1.8.2-an3-r9",
     "source": "https://thefirmwarehub.com/fw/andromeda-1.8.2-an2-r5.fwsc",
-    "sha256": "f78308e7ba28a43fba0f68788c59abb4bfb20a09904a65dd4ab2ba62d595c698",
+    "sha256": "1f801df7ffa56f4a1166b8251f522bbb5e8727287865b02b1e3f275d3fc83580",
     "boot_test_ms": 1500,
     "boot_audio_frames": 61056,
     "preview": "boot",
-    "url": "https://github.com/drophlex/ANDROMEDAFM1/releases/download/v1.8.2-an2-r5/ANDROMEDA-FM1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/andromeda-1.8.2-an3-r9.fwsc"
   },
   {
     "id": "samsara",
@@ -3024,13 +3024,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/luigirossi-music/fm1-tonic",
     "about": "A Microtonic-style drum machine for the FM-1, nothing sampled: eight tracks with their own sound engine, step sequencer with p-locks and chance, patterns, song mode, reverb, delay, sidechain, MIDI and CC. Try it in your browser first.",
-    "version": "1.9.1",
+    "version": "1.9.13",
     "source": "https://thefirmwarehub.com/fw/fm1tonic-1.9.1.fwsc",
-    "sha256": "ae54d561f0ae83c2bbaf6530a924ec0b8de85d924d61af554ee03b758512fa01",
+    "sha256": "32e7a4f81684b4a89fdb885e2d44fe7329ae442d5e197ba71e26da62a7061146",
     "boot_test_ms": 1500,
     "boot_audio_frames": 0,
     "preview": "boot",
-    "url": "https://github.com/luigirossi-music/fm1-tonic/releases/download/v1.9.1/fm1-tonic-1.9.1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/fm1tonic-1.9.13.fwsc"
   },
   {
     "id": "dp3oyb",
@@ -3039,13 +3039,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/DP3OYB/DP3OYB",
     "about": "A 6-track performance groovebox enhanced from Felucca. Adds 2 LFOs with sequencer trigs, retriggering envelopes, mixer and track sequencing views with quick-access controls, multi-track note hold, LED-assisted chord-mode, and a redesigned UI optimized for live use.",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "source": "https://thefirmwarehub.com/fw/dp3oyb-1.1.1.fwsc",
-    "sha256": "e393ca18bf837a4835a0897e9e149dc6bb56025e571b3e353c5628771f81c244",
+    "sha256": "4192fcb98b22bad202b544a9239b950d5ffedfb88ab87ff4b51557425b2f40b2",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60928,
     "preview": "boot",
-    "url": "https://github.com/DP3OYB/DP3OYB/releases/download/v1.1.1/felucca-1.1.1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/dp3oyb-1.2.0.fwsc"
   },
   {
     "id": "plissken",
@@ -3174,13 +3174,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/leonardoMirabal/textura",
     "about": "A physical modelling synthesizer for the sounds of nature: rain, streams, fire, sand and stones, ice, wood, wind, thunder, insects and birds, each computed live, no samples. Four lanes play at once; the keys set how many and how active. Compressor, drive, filter, grain delay, reverb.",
-    "version": "0.3.1",
+    "version": "0.3.3",
     "source": "https://thefirmwarehub.com/fw/textura-0.3.1.fwsc",
-    "sha256": "4494138017928b19767c977c955e0e8e9f5903d6ac54ba601f18fe1256e3cb10",
+    "sha256": "90b9f29b25545555a581ff8d9762520b7e80ef8e5adb364884ae1d4aa5df1897",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58368,
     "preview": "boot",
-    "url": "https://github.com/leonardoMirabal/textura/releases/download/textura-v0.3.1/textura-app-0.3.1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/textura-0.3.3.fwsc"
   },
   {
     "id": "valle",
@@ -3189,13 +3189,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/tammygucci/valee",
     "about": "An esoteric moodbox. Write your own songs, or let the alchemist conjure one whole. Cast THE SPELL to perform it live, each key a part of the song. Pour the mix through the ALEMBIC, a retro color engine. Its sound is SPAMPY's, sampled drum kits and all, in one package. Built on Skiff by illuminus5.",
-    "version": "0.9-alpha",
+    "version": "1.1",
     "source": "https://thefirmwarehub.com/fw/valle-0.9-alpha.fwsc",
-    "sha256": "ac6a0f8230cac957ad5752e06377077af560a1a6666ed960f5e9bf4631963409",
+    "sha256": "a0e5717c652c38250e65723a255ba820bf8c331bfa3af4ba3cd74199dd79dadd",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60928,
     "preview": "boot",
-    "url": "https://github.com/tammygucci/valee/releases/download/v0.9-alpha/vallee-0.9-alpha.fwsc"
+    "url": "https://thefirmwarehub.com/fw/valle-1.1.fwsc"
   },
   {
     "id": "dfdacidengine",
@@ -3204,13 +3204,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/drophlex/DFD-ACID-ENGINE",
     "about": "Acid and dirty electro for the FM-1. One squelching voice (acid saw or square, a wall of detuned saws, fidget) plays epic 16-step riffs from the web generator: 16 styles, 19 sounds, GENERATE, MUTATE, DNA lock and a DIRTY page with filth, pump and zap. Same patterns as the web and plug-in.",
-    "version": "1-v1.8.2-da1-r6",
+    "version": "1.8.2-da2-r14",
     "source": "https://thefirmwarehub.com/fw/dfdacidengine-1-v1.8.2-da1-r6.fwsc",
-    "sha256": "2bcc2cc7b5ba6a73c25f26c39fbcb4134af5d6dd58a6a7322763438add4f093f",
+    "sha256": "64bac5edfb1bdaa340d68b588f9d21d16033ec571f09e1d167bb58cb65ec9027",
     "boot_test_ms": 1500,
     "boot_audio_frames": 61056,
     "preview": "boot",
-    "url": "https://github.com/drophlex/DFD-ACID-ENGINE/releases/download/v1.8.2-da1-r10/DFD-ACID-ENGINE-FM1-1.8.2-da1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/dfdacidengine-1.8.2-da2-r14.fwsc"
   },
   {
     "id": "sq80",
@@ -3249,13 +3249,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/jaak-stjaaques/LOOPHEADS-public",
     "about": "A four-tape looper and physical-modeling synth for the FM-1. Record and overdub independent note loops, reshape them with scales and live transpose, and let notes fade with Memory Leak. Each tape has its own sound, with shared delay and reverb.",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "source": "https://thefirmwarehub.com/fw/loopheads-0.1.2.fwsc",
-    "sha256": "10749ba604b4b616909859b2a4260dab8c7ccbfcfad03dd4d9cc867faf3262ee",
+    "sha256": "f89f8b39bc04f8b2baf679ee063b7cddafcfe3c6e8004799eceeef470aebc585",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58624,
     "preview": "boot",
-    "url": "https://github.com/jaak-stjaaques/LOOPHEADS-public/releases/download/v0.1.2/loopheads_0.1.2.fwsc"
+    "url": "https://thefirmwarehub.com/fw/loopheads-0.1.3.fwsc"
   },
   {
     "id": "pingos1",
@@ -3294,13 +3294,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/provostprovost/castletunia",
     "about": "16-bit JRPG boss fights as a musical instrument. Play a riff on the keyboard and your three-hero party—Fighter, Cleric, and Sorceress—weaves it into a live fantasy battle soundtrack across nine pixel-art realms, while bosses wind up drum-roll counter-attacks that curse your beat, harmony, and…",
-    "version": "1.4.1",
+    "version": "1.4.2",
     "source": "https://thefirmwarehub.com/fw/castletunia-1.4.1.fwsc",
-    "sha256": "4d535e83c04dd0a1b135d3e46e14191482dea5157621250249b75833fecbfc5d",
+    "sha256": "d316cdb4409fc000c4af3dffcd8c211d261d64e07f648de6073c65869a79da96",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58624,
     "preview": "boot",
-    "url": "https://github.com/provostprovost/castletunia/releases/download/v1.4.1/dinghy-1.4.1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/castletunia-1.4.2.fwsc"
   },
   {
     "id": "tether",
@@ -3339,13 +3339,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/perawoga2-coder/Fm1sampa",
     "about": "Sampling-first firmware built on Felucca 1.8.2. A SAMPLE row on HOME opens EDIT SAMPLE to trim and slice the three user slots, and one sample can span two or three slots, up to about 84 seconds. Use it alone or with the Burger Studio app for Android, which sends samples over USB.",
-    "version": "1.8.2-bs19",
+    "version": "1.8.2-bs24",
     "source": "https://thefirmwarehub.com/fw/burgerstudiofm1-1.8.2-bs19.fwsc",
-    "sha256": "7b9e3ba31896f1f01aa2d309dc07acbbf387ff405709ae67d55acfdd788a6460",
+    "sha256": "117ee1b69974b6babf5371f855f2cea735112c42e7e773fb931ee5f48c22691b",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60928,
     "preview": "boot",
-    "url": "https://github.com/perawoga2-coder/Fm1sampa/releases/download/v1.8.2-bs19/felucca-1.8.2-bs19.fwsc"
+    "url": "https://thefirmwarehub.com/fw/burgerstudiofm1-1.8.2-bs24.fwsc"
   },
   {
     "id": "fm1800",
@@ -3384,13 +3384,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/lelacnoir-lab/Sillage",
     "about": "Sillage V3: 8 tracks, 448 family-organized presets, 64 steps per track, four-band track EQ and Final Master. New: scale-aware EVOLVE, Sound Design with SAVE SOUND, live transpose, quantized FX HOLD and direct Fill. Web editor with sound families and A/B. Based on Skiff and Felucca.",
-    "version": "3.0.0",
+    "version": "3.9.1",
     "source": "https://thefirmwarehub.com/fw/sillage-3.0.0.fwsc",
-    "sha256": "1b3e0fcaa41fcad3d459ccfc977c20df3f492a0e941e7407c7f2ebe40878b9ed",
+    "sha256": "c79d4af9488776caedbfe8baee9fae48deafab9de9e4b00d123bc3aa175dc840",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60800,
     "preview": "boot",
-    "url": "https://github.com/lelacnoir-lab/Sillage/releases/download/v3.0.0/Sillage.fwsc"
+    "url": "https://thefirmwarehub.com/fw/sillage-3.9.1.fwsc"
   },
   {
     "id": "basssomething2",
@@ -3399,13 +3399,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/imijes/bass-something-2",
     "about": "A Bass Station II style mono synth with arp and sequencer, plus a Drumtraks-inspired drum machine, an RMI Electra-piano style electric piano, a Hammond B-3 style tonewheel organ with its Leslie, and an RE-201 style tape echo and spring reverb. Motion recorder, 128 patches and SysEx dumps.",
-    "version": "0.9.4",
+    "version": "0.9.5",
     "source": "https://thefirmwarehub.com/fw/basssomething2-0.9.4.fwsc",
-    "sha256": "9fd268b0fd3d70c82dc294ba6b12a008ea9d07b1dedc997d11ae4d83a1969b9f",
+    "sha256": "d9f0c471fd9367461c15f5b5d791ea2ab41521417754674b5d3533e541b9802d",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60416,
     "preview": "boot",
-    "url": "https://github.com/imijes/bass-something-2/releases/download/v0.9.4/bass-something-2-0.9.4.fwsc"
+    "url": "https://thefirmwarehub.com/fw/basssomething2-0.9.5.fwsc"
   },
   {
     "id": "volna",
@@ -3429,13 +3429,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/swtdr34mz-afk/CHORD_RUN",
     "about": "One-finger chord player: a song's chords on the black keys, a scale-matched melody on the white keys (ASSIST lights the good notes). 17 songs, each with its own sounds and drums; thirteen drum styles; a 4-bar looper; a runner that runs while you play, with missions and characters to unlock.",
-    "version": "2.6",
+    "version": "2.8.0",
     "source": "https://thefirmwarehub.com/fw/chordrun-2.6.fwsc",
-    "sha256": "5588f944894e77127e1eb18d1a36522a5faf45f74e2e4f9ad9d86db95aa52fa4",
+    "sha256": "089c3103405345d72de50324376bb50db1f5661d88d6ea793d61065328501858",
     "boot_test_ms": 1500,
     "boot_audio_frames": 59904,
     "preview": "boot",
-    "url": "https://github.com/swtdr34mz-afk/CHORD_RUN/releases/download/v2.6/chordrun-2.6.fwsc"
+    "url": "https://thefirmwarehub.com/fw/chordrun-2.8.0.fwsc"
   },
   {
     "id": "insertcoin",
@@ -3444,13 +3444,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/swtdr34mz-afk/INSERT_COIN",
     "about": "A chiptune chord player with an 80s arcade shooter that plays along: game-style chord levels on the black keys, a melody that always fits on the white keys, every key fires your ship. Combo on the beat, sound effects in key and time, boss waves that raise the key, an attract mode, Game Boy style…",
-    "version": "0.9",
+    "version": "0.10.0",
     "source": "https://thefirmwarehub.com/fw/insertcoin-0.9.fwsc",
-    "sha256": "b88dfbb3d7e4a65b5b8b08049b4a28d37953ee39d25b2114c19c6fc816097254",
+    "sha256": "46d7bef558a4873519b795864dc2b499c6933d769e25f28633481acdc19dc8aa",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60416,
     "preview": "boot",
-    "url": "https://github.com/swtdr34mz-afk/INSERT_COIN/releases/download/v0.9/insertcoin-0.9.fwsc"
+    "url": "https://thefirmwarehub.com/fw/insertcoin-0.10.0.fwsc"
   },
   {
     "id": "alter",
@@ -3474,13 +3474,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/swtdr34mz-afk/GRAIN_PIANO",
     "about": "A granular grand piano: the Salamander grand broken into grains. 8 presets with two macros each, smart HOLD, backwards grains, halos, textures (rain, vinyl, sea), MEMORY, PULSE, key pressure and 15 scales, some between the keys.",
-    "version": "1.5",
+    "version": "1.7.0",
     "source": "https://thefirmwarehub.com/fw/grainpiano-1.5.fwsc",
-    "sha256": "4bb81636eeecdd86cb33d04bd77bbc966c91d9a521d549af3bbe67e21b666b9e",
+    "sha256": "ea346bc47897136d8b48201452a23d61c399222a11a59b58cc7c8eb3ac388709",
     "boot_test_ms": 1500,
     "boot_audio_frames": 55040,
     "preview": "boot",
-    "url": "https://github.com/swtdr34mz-afk/GRAIN_PIANO/releases/download/v1.5/grainpiano-1.5.fwsc"
+    "url": "https://thefirmwarehub.com/fw/grainpiano-1.7.0.fwsc"
   },
   {
     "id": "shifl",
@@ -3504,13 +3504,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/Wulgaren/Araminta",
     "about": "Synthesizer firmware for the M-VAVE FM-1. A Felucca 1.5.1 fork with free take, punch-ins, DRUM-X, 13 engines, and a chainable effects list.",
-    "version": "4.9",
+    "version": "6.0",
     "source": "https://thefirmwarehub.com/fw/araminta-4.9.fwsc",
-    "sha256": "6dd187ab76d0f8032a65410c06e281c302d055985593ee34d3286bad70ffeb5f",
+    "sha256": "300219a8cad3f84c376269346cba37f3d849853d6660410109eda71dc6db4c97",
     "boot_test_ms": 1500,
     "boot_audio_frames": 65536,
     "preview": "boot",
-    "url": "https://github.com/Wulgaren/Araminta/releases/download/v4.9/felucca-4.9.fwsc"
+    "url": "https://thefirmwarehub.com/fw/araminta-6.0.fwsc"
   },
   {
     "id": "opdream",
@@ -3534,13 +3534,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/swtdr34mz-afk/SIX_MACHINES",
     "about": "A performance drum machine in the spirit of the Elektron boxes and the LXR-02: six synthesized machines with an FM drum and cymbals, four macro knobs each that rest on sweetspots, p-locks, conditions, retrigs, a master with compressor, reverb and delay, and live pads, mutes and FX, MIDI clock and…",
-    "version": "0.1.7",
+    "version": "0.2.0",
     "source": "https://thefirmwarehub.com/fw/sixmachines-0.1.7.fwsc",
-    "sha256": "46fc22ce708993f4717bd6e470493f19f61d4d4fcc338cedd45d5c45ec371ca3",
+    "sha256": "187b585c270cd50fd518e8ea6f17d41c409df3b7e5f583059a01c3b00fef28e3",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60544,
     "preview": "boot",
-    "url": "https://github.com/swtdr34mz-afk/SIX_MACHINES/releases/download/v0.1.7/sixmachines-0.1.7.fwsc"
+    "url": "https://thefirmwarehub.com/fw/sixmachines-0.2.0.fwsc"
   },
   {
     "id": "offworld",
@@ -3549,13 +3549,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/swtdr34mz-afk/OFFWORLD",
     "about": "A drone synth in the spirit of 80s sci-fi film scores: colossal brass, endless reverb, rain on neon. Macro knobs on sweetspots, DRONE, EPIC, a low split the melody follows, GLIDE, key pressure, CUES, MEMORY, and eight night-city scenes on the screen that light up with your notes.",
-    "version": "0.5.0",
+    "version": "0.7.0",
     "source": "https://thefirmwarehub.com/fw/offworld-0.5.0.fwsc",
-    "sha256": "b77cd47f7e9be77c610630c94e1890b1bd38956c5a013684111182b3d8034bde",
+    "sha256": "706fa581bef65e3fe346c5bfdb3f62aea2e1d71d86d0df22cf3fbc1e5a4bb0d9",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60160,
     "preview": "boot",
-    "url": "https://github.com/swtdr34mz-afk/OFFWORLD/releases/download/v0.5.0/offworld-0.5.0.fwsc"
+    "url": "https://thefirmwarehub.com/fw/offworld-0.7.0.fwsc"
   },
   {
     "id": "rhinotiger",
@@ -3564,13 +3564,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/hacha/rhinotiger",
     "about": "A generative psytrance firmware, from dark psy to hi-tech. A kick, a rolling FM bass, percussion, a repeating line and an atmosphere play by themselves in eight worlds. Steer with four macro knobs and mutes; throw one-shot sounds or play sixteen effects on the keys. AUTO PLAY plays a whole set.",
-    "version": "1.1",
+    "version": "1.3",
     "source": "https://thefirmwarehub.com/fw/rhinotiger-1.1.fwsc",
-    "sha256": "d6eaa239deb361c73c7b58a2555d17d347c4f56558181ba2cb83f7750b0e7f07",
+    "sha256": "413e572cefe8be1ca7c84b423bfbc45b4ade820aaf8f86d414d3d5ab7d38c282",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60416,
     "preview": "boot",
-    "url": "https://github.com/hacha/rhinotiger/releases/download/v1.1/rhinotiger-1.1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/rhinotiger-1.3.fwsc"
   },
   {
     "id": "abyss",
@@ -3579,13 +3579,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/Tentacletunes/abyss",
     "about": "An experimental noise synth inspired by the APTBS x Death By Audio Synthesizer: three cross-modulating oscillators (FM, ring, sync, chaos), six noise types, a resonant filter, six drives, two PT2399-style feedback delays. Up to 4 voices, MIDI clock sync, TRS and USB MIDI, 14 sounds, 10 user slots.",
-    "version": "1.0.1",
+    "version": "1.4",
     "source": "https://thefirmwarehub.com/fw/abyss-1.0.1.fwsc",
-    "sha256": "855e3adc1b3b609eb0887c373f8496cbfb63f49f040c36a27c05f92419faea8d",
+    "sha256": "fd31ece289b12f30c5240b9b8989c2f666f79a0b977f69432572f4086ca35cb5",
     "boot_test_ms": 1500,
     "boot_audio_frames": 54144,
     "preview": "boot",
-    "url": "https://github.com/Tentacletunes/abyss/releases/download/v1.0.1/abyss.fwsc"
+    "url": "https://thefirmwarehub.com/fw/abyss-1.4.fwsc"
   },
   {
     "id": "strangersynth",
@@ -3594,13 +3594,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/swtdr34mz-afk/STRANGER_SYNTH",
     "about": "A performance synth in the spirit of the 80s analogue film scores: walls of detuned saws, arps on either hand following MIDI clock, chords from one finger, a sidechain, a heartbeat as the groove, eight tape and VHS performance effects, LINK to a second FM-1 with SIX MACHINES. A small town at night…",
-    "version": "0.9.0",
+    "version": "0.10.1",
     "source": "https://thefirmwarehub.com/fw/strangersynth-0.9.0.fwsc",
-    "sha256": "168c3de88e66c1e32d6427edcfec73ec65deadcae3ab0696c9eecf498d72e831",
+    "sha256": "f3f88e94ac92d30f2fd1f2afe24e1cfa0949d0c858ee36539d99478d54ff5c1a",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60160,
     "preview": "boot",
-    "url": "https://github.com/swtdr34mz-afk/STRANGER_SYNTH/releases/download/v0.9.0/stranger_synth-0.9.0.fwsc"
+    "url": "https://thefirmwarehub.com/fw/strangersynth-0.10.1.fwsc"
   },
   {
     "id": "flat20",
@@ -3609,13 +3609,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/thenewwazoo/FLAT-20",
     "about": "A circuit-level model of the Korg MS-20, built from its service manual's part values: KORG35 filters solved sample by sample, the transistor VCA, RC envelopes and a patch panel wired as real circuits. A companion macOS app shows the whole front panel live and patches cables by mouse.",
-    "version": "0.3.2",
+    "version": "0.6.0",
     "source": "https://thefirmwarehub.com/fw/flat20-0.3.2.fwsc",
-    "sha256": "358d3731663c8a549f16b8df36a99ee699490c06a32ff19e9e539d9bd833c570",
+    "sha256": "4535afebf984dfbded74f6f66e9486bd38f9ad13d8eac551f9168ab3405e5bb8",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58624,
     "preview": "boot",
-    "url": "https://github.com/thenewwazoo/FLAT-20/releases/download/v0.3.2/flat20-0.3.2.fwsc"
+    "url": "https://thefirmwarehub.com/fw/flat20-0.6.0.fwsc"
   },
   {
     "id": "mb1",
@@ -3639,13 +3639,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/kevinsint/bourdon",
     "about": "A drone instrument for the FM-1. Three voices, each with a style, a free frequency and a link to the voice before it. Twelve LFOs with steps and loops, three disruptors (noise, chop, ring), and a delay, reverb and compressor after the voices.",
-    "version": "0.38",
+    "version": "0.42",
     "source": "https://thefirmwarehub.com/fw/bourdon-0.38.fwsc",
-    "sha256": "be9a0549b5453315f973ecb2f2666341f11e18f20f5ca29036924102e9eab1c7",
+    "sha256": "e820d8c2768627a1c22ba48164530b58d3e9582ee13f930b262ed32f3d4d5c2f",
     "boot_test_ms": 1500,
     "boot_audio_frames": 50176,
     "preview": "boot",
-    "url": "https://github.com/kevinsint/bourdon/releases/download/v0.38/sint_fm1_bourdon.fwsc"
+    "url": "https://thefirmwarehub.com/fw/bourdon-0.42.fwsc"
   },
   {
     "id": "collapse",
@@ -3654,13 +3654,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/swtdr34mz-afk/COLLAPSE",
     "about": "A physics drum machine inspired by Anukari: six instruments that are masses on springs (drum heads, snare wires, a cymbal plate, a bouncing ball, a resonator, a string), shaking each other, bouncing and drifting off the grid. MASS and CHAOS, per-instrument FM/GRAIN/FILTER, PITCH as time dilation…",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "source": "https://thefirmwarehub.com/fw/collapse-0.5.0.fwsc",
-    "sha256": "25fb42a131fe2dbc82c66f21fda8b032512c07d237078a9ab626735d1e68a00c",
+    "sha256": "321c1be3fc7a3e46499234fb3d7450c11251d7fd8c59523b52ff98d3fa8135ee",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60288,
     "preview": "boot",
-    "url": "https://github.com/swtdr34mz-afk/COLLAPSE/releases/download/v0.5.0/collapse-0.5.0.fwsc"
+    "url": "https://thefirmwarehub.com/fw/collapse-0.6.0.fwsc"
   },
   {
     "id": "mumble",
@@ -3684,13 +3684,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/Enkerli/mvane-yard",
     "about": "Chords from any of 4096 scales, qualities latched on the black keys as on Coral Flower; always recording, so a phrase becomes a recording after the fact, to loop, overdub and move to any scale; an arpeggiator; expressive sounds, its own light synth and Clipper's, with MPE in and out.",
-    "version": "0.17",
+    "version": "0.20",
     "source": "https://thefirmwarehub.com/fw/mvaneyard-0.17.fwsc",
-    "sha256": "ff297bd4d685727f31c9287780ba7ee588403bbe48e21dc88df4aeafbb93fa64",
+    "sha256": "b2e9e00c65769fd773a5002883c2a3d903a95b77d1172b8f28c745e2f202b89e",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60416,
     "preview": "boot",
-    "url": "https://github.com/Enkerli/mvane-yard/releases/download/v0.17/mvane-yard-0.17.fwsc"
+    "url": "https://thefirmwarehub.com/fw/mvaneyard-0.20.fwsc"
   },
   {
     "id": "mightyarcade",
@@ -3714,13 +3714,13 @@
     "license": "MIT",
     "repo": "https://github.com/abektes/a22",
     "about": "An FM workstation: fourteen engines (FM, electric piano, analog, wavetable, drums, 8-bit chip and more) with eight algorithms each, eight effects, a four-track tape with knob automation, a mixer, sequencers and colour vector graphics. Derived from h1 by Jake Handy.",
-    "version": "0.7.2",
+    "version": "1.0.1",
     "source": "https://thefirmwarehub.com/fw/a22-0.7.2.fwsc",
-    "sha256": "163ed8bd3f1ac83982df208b523646b2343f57a0f1aae1a98eb96234368a400c",
+    "sha256": "67ee678ce779baf13f8bb543cbc7c86c9e2a5991ae47678395fa881eb1da389b",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60416,
     "preview": "boot",
-    "url": "https://github.com/abektes/a22/releases/download/v0.7.2/a22-0.7.2.fwsc"
+    "url": "https://thefirmwarehub.com/fw/a22-1.0.1.fwsc"
   },
   {
     "id": "prophet67",
@@ -3729,13 +3729,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/swtdr34mz-afk/PROBLEM-6",
     "about": "A 7-voice analogue-style polysynth in the spirit of the classic American analogue polys: two oscillators with continuously variable shape, hard sync and a sub-octave, a high-pass into a self-oscillating 4-pole low-pass, the classic POLY MOD, VINTAGE voice character (SELECT), VOICE SPREAD…",
-    "version": "1.6",
+    "version": "1.8.0",
     "source": "https://thefirmwarehub.com/fw/prophet67-1.6.fwsc",
-    "sha256": "9c03b434ca9714c3b3e9a1676d68e719879d738956c66995a2512ff587421398",
+    "sha256": "cc64cd5f504a0122917db5ab707e36150d413b3482127ec549feb05c75157609",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60416,
     "preview": "boot",
-    "url": "https://github.com/swtdr34mz-afk/PROBLEM-6/releases/download/v1.6/problem6-1.6.fwsc"
+    "url": "https://thefirmwarehub.com/fw/prophet67-1.8.0.fwsc"
   },
   {
     "id": "rdpno",
@@ -3849,13 +3849,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/kjs4discovery/kicksidesidekick",
     "about": "Play-along firmware. The band plays drums, bass, harmony and melody; you mute one layer and the screen shows what to play, as chords, keys, ukulele or tab. Built-in songs and backtracks, plus a SYNTH mode with presets. Make your own songs on a laptop and send them over USB.",
-    "version": "0.10.7",
+    "version": "1.0.2",
     "source": "https://thefirmwarehub.com/fw/kicksidesidekick-0.10.7.fwsc",
-    "sha256": "ba70e1c02e276ecc1673330899200a38b5d688d0cffabaec88be9c374151dfad",
+    "sha256": "a9bfbac194f88c4e9a47586ba69d7ba56d2e3e70a9e0f4f69cbf60b428a0fb32",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60672,
     "preview": "boot",
-    "url": "https://github.com/kjs4discovery/kicksidesidekick/releases/download/v0.10.7/fm1acc-0.10.7-m104.fwsc"
+    "url": "https://thefirmwarehub.com/fw/kicksidesidekick-1.0.2.fwsc"
   },
   {
     "id": "pvox",
@@ -3864,13 +3864,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/HanzVolt/P-Vox",
     "about": "A Polivoks-style synthesizer for the M-VAVE FM-1, with a 64-step sequencer, DRUM STEP, PAD REC, ONPLAY on K3, 12-pattern drum packs, live transpose, and a drum pattern saved across power cycles. Tested on real hardware by Hans Volt.",
-    "version": "1.2-7869-fm1",
+    "version": "1.3p-7869-fm1",
     "source": "https://thefirmwarehub.com/fw/pvox-1.2-7869-fm1.fwsc",
-    "sha256": "88eaac0e97bbe1f7c91cc1f32d3a2ff74bc82a4a915bc2ee9d7797b2d8759e25",
+    "sha256": "9c200e19f992e360ce922fb06cc97a3747626845c309b1af061527249c4d66dd",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58368,
     "preview": "boot",
-    "url": "https://github.com/HanzVolt/P-Vox/releases/download/v1.2-7869-fm1/Polivoks-Drums12-Transpose-7869.fwsc"
+    "url": "https://thefirmwarehub.com/fw/pvox-1.3p-7869-fm1.fwsc"
   },
   {
     "id": "boopbox",
@@ -3894,13 +3894,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/saulofilho/baile-fm1",
     "about": "A Brazilian funk tracker: tamborzao, Volt Mix, 150, mandelao and brega funk. Eight synthesised baile kits, six breaks to chop, an 808 bass with glides, tools that write each kit's funk, funk grooves and 64 live effects. In Portuguese, English or Spanish.",
-    "version": "0.3",
+    "version": "0.4",
     "source": "https://thefirmwarehub.com/fw/baile-0.3.fwsc",
-    "sha256": "fd0c26fcc2f00934b119f06daa2863526fde5e0f1b02907cded67973173eb966",
+    "sha256": "de29cf1d2b405d3d5082ae796abd56a5d3e5a37c4a6d327b17f1a96e1712f28f",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58624,
     "preview": "boot",
-    "url": "https://github.com/saulofilho/baile-fm1/releases/download/v0.3/baile-0.3.fwsc"
+    "url": "https://thefirmwarehub.com/fw/baile-0.4.fwsc"
   },
   {
     "id": "openvalive",
@@ -3909,13 +3909,13 @@
     "license": "MIT",
     "repo": "https://github.com/Tom-Rfid/OpenVALive_FM-1",
     "about": "A live-first instrument: four synth tracks with their own loops, Capture (play freely, press once, it loops in time), undo, scenes and Morph, hold-to-play stutter and filter throws, and a Creative Engine that mutates, humanizes, fills or simplifies what you played.",
-    "version": "",
+    "version": "0.3.4",
     "source": "https://thefirmwarehub.com/fw/openvalive-.fwsc",
-    "sha256": "a09380fcaf0d0b87a4098b5de56ab0de9bf04c7b26b0ad4529d80cdab8b6ddd3",
+    "sha256": "32a3cc86acbed292bc464c1a3971d3cf9570b51730efc93510893b45fdeb79d0",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60416,
     "preview": "boot",
-    "url": "https://github.com/Tom-Rfid/OpenVALive_FM-1/releases/download/v0.1.1/openvalive-fm1-0.1.1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/openvalive-0.3.4.fwsc"
   },
   {
     "id": "ravefm2",
@@ -3954,13 +3954,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/MammothCheese/obscuraline",
     "about": "A mysterious train adventure built around the FM-1's keys, knobs and sound engine, blending driving, mechanical puzzles, synth jams and rhythm games. Journey around a synthwave loop, repair forgotten machines through sound and logic, and uncover the mystery at its heart.",
-    "version": "1.0",
+    "version": "1.1",
     "source": "https://thefirmwarehub.com/fw/obscuraline-1.0.fwsc",
-    "sha256": "3f965273d8e7684b71b4c475f7ce2ab246e6a0c4eb99501e5d0c33600f7bdfe4",
+    "sha256": "3f07ae8095e38214575eaa3450644837a16fa363be8f6597e71872751e16fc70",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58624,
     "preview": "boot",
-    "url": "https://github.com/MammothCheese/obscuraline/releases/download/v1.0/obscura-1.0.fwsc"
+    "url": "https://thefirmwarehub.com/fw/obscuraline-1.1.fwsc"
   },
   {
     "id": "zodiac",
@@ -3999,13 +3999,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/swtdr34mz-afk/RAND",
     "about": "A raw percussion synth after the EDGE and DFAM: a Moog-style ladder filter, two VCOs with FM and sync, eight steps with a pitch and a velocity knob each, a clock that speeds up until the rhythm becomes a tone, and a patchbay on the keys with delay, reverb and crush.",
-    "version": "1.1.0",
+    "version": "1.3.0",
     "source": "https://thefirmwarehub.com/fw/rand-1.1.0.fwsc",
-    "sha256": "aabb4f08ab07ceb1cdf09f8e340dab871a9917f63473d5e8752fc48a0c5eff56",
+    "sha256": "180aabd46feb84be57a2de5be88ba739b1958da00399448114f40cde9b2e0b94",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60672,
     "preview": "boot",
-    "url": "https://github.com/swtdr34mz-afk/RAND/releases/download/v1.1.0/rand-1.1.0.fwsc"
+    "url": "https://thefirmwarehub.com/fw/rand-1.3.0.fwsc"
   },
   {
     "id": "fm1again",
@@ -4029,13 +4029,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/perawoga2-coder/stack",
     "about": "Clock Anything. STACK is Maker Hip's own firmware for the FM-1: eight tracks, each one sound from 69 built-in sounds or a sample sent from the Burger Studio app, with DJ-style effects, a 3-band EQ, ENV, LFO, EDIT and ARP per track, a step sequencer of up to four 16-step pages (CHAIN or PAGE play)…",
-    "version": "4.18-beta",
+    "version": "4.22-beta",
     "source": "https://thefirmwarehub.com/fw/stack-4.18-beta.fwsc",
-    "sha256": "0f2f1516a2bbcb6c60f9f7f9846dca4206f48cc697f4df88e99ace2355027920",
+    "sha256": "ed1e9170cd1a5250f952986be02f24c7264630d55c3516dfaa6cfeeb210aa9e9",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60672,
     "preview": "boot",
-    "url": "https://github.com/perawoga2-coder/stack/releases/download/v4.18-beta/stack-4.18-beta.fwsc"
+    "url": "https://thefirmwarehub.com/fw/stack-4.22-beta.fwsc"
   },
   {
     "id": "afterimages",
@@ -4044,13 +4044,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/TheGrizard/After-Images",
     "about": "Turns the FM-1 into an endless ambient machine. Press REC and it composes a new piece in key: four layers, eleven generative sequencers and twenty-five sound engines, with shimmer, echo and tape, three visuals, MIDI clock and USB audio. Play along on the keys.",
-    "version": "3.10",
+    "version": "3.11",
     "source": "https://thefirmwarehub.com/fw/afterimages-3.10.fwsc",
-    "sha256": "af829814a7ff06533ee9c69a998273257f9470652abeb5fefdee57d45baf8332",
+    "sha256": "a6b9759c79ec03b112dba6ba4f6dd5df9d64186c1563675c4917c296103cfea9",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60416,
     "preview": "boot",
-    "url": "https://github.com/TheGrizard/After-Images/releases/download/v3.10/after-images-3.10.fwsc"
+    "url": "https://thefirmwarehub.com/fw/afterimages-3.11.fwsc"
   },
   {
     "id": "telegram101",
@@ -4074,13 +4074,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/StripedBear/freitakt",
     "about": "A Model:Cycles-style groovebox: 6 tracks with free polymeter and polyrhythm, parameter and machine locks, per-step note length, ARP/retrigger, a CHORD machine and MIDI out. A fork of Hortator.",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "source": "https://thefirmwarehub.com/fw/freitakt-1.0.1.fwsc",
-    "sha256": "07cd01779d8db735c09171fe8be1ef091e6f3b643a138e430db795e0eefbee6c",
+    "sha256": "4b917b889131abe7d05d6a25580ea7fe21bae9d1c6c1d3e0c7e3f58f06bd9dc0",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60416,
     "preview": "boot",
-    "url": "https://github.com/StripedBear/freitakt/releases/download/v1.0.1/freitakt-1.0.1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/freitakt-1.1.0.fwsc"
   },
   {
     "id": "monsun",
@@ -4089,13 +4089,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/swtdr34mz-afk/MONSUN",
     "about": "A mono synth after the Dreadbox Typhon: a WAVE knob that fades through oscillator combinations up to FM, a 24 dB ladder filter, three modulators with several destinations each, distortion, chorus/ensemble/flanger, delay and reverbs, a 32-step sequencer and STORM for width.",
-    "version": "0.2.3",
+    "version": "0.3.0",
     "source": "https://thefirmwarehub.com/fw/monsun-0.2.3.fwsc",
-    "sha256": "7b86cea868f35c344c2805fa5e01d296dc0cdba6830a0c0b6c8c773331d9ab64",
+    "sha256": "fc78151f156abed500f783177e32420cfbb79f4f16ec66bb56293642817dbea2",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60160,
     "preview": "boot",
-    "url": "https://github.com/swtdr34mz-afk/MONSUN/releases/download/v0.2.3/monsun-0.2.3.fwsc"
+    "url": "https://thefirmwarehub.com/fw/monsun-0.3.0.fwsc"
   },
   {
     "id": "fm1hero",
@@ -4119,13 +4119,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/swtdr34mz-afk/BA-55",
     "about": "A bassline after the Erica Synths DB-01, with only what the DB-01 has: one VCO with sub and noise, BBD detune, overdrive, a Polivoks-style LP/BP filter, a drone-capable VCA, an LFO with 10 shapes, and its 64-step sequencer with accent, slide, mod track, pitch envelope and probability per step…",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "source": "https://thefirmwarehub.com/fw/ba55-0.3.0.fwsc",
-    "sha256": "d9bba970879aaf5e4145366c25cf6b6f22ce1bed5834ef4f5f81d8d0124b7c90",
+    "sha256": "f43079f5603649b9af74800fde58b1bb89da43b07246cf854828c807d506ca8b",
     "boot_test_ms": 1500,
     "boot_audio_frames": 59648,
     "preview": "boot",
-    "url": "https://github.com/swtdr34mz-afk/BA-55/releases/download/v0.3.0/ba55-0.3.0.fwsc"
+    "url": "https://thefirmwarehub.com/fw/ba55-0.4.0.fwsc"
   },
   {
     "id": "modularone",
@@ -4134,13 +4134,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/bunglesociety/modular-one",
     "about": "Modular One turns the FM-1 into a small film-scoring instrument: the sounds of the Modular Town plugin, a Game Boy green screen with a town that lives by day and night, a tape recorder with a sketchbook that keeps what you play, and a MIDI player. Simple and musical, made by a composer.",
-    "version": "0.4.3-beta",
+    "version": "0.5.9-beta",
     "source": "https://thefirmwarehub.com/fw/modularone-0.4.3-beta.fwsc",
-    "sha256": "927b5f02086695c66eae2e5150bc01df92b20dc920f601b11be46b84b9644eb8",
+    "sha256": "00e478b5e6001ce77fc6cdccf4dbf99406ad70868801a06f21a651936c30305a",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60928,
     "preview": "boot",
-    "url": "https://github.com/bunglesociety/modular-one/releases/download/v0.4.3-beta/modular-one-0.4.3.fwsc"
+    "url": "https://thefirmwarehub.com/fw/modularone-0.5.9-beta.fwsc"
   },
   {
     "id": "modularkoi",
@@ -4209,13 +4209,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/swtdr34mz-afk/FIKH-S",
     "about": "Experimental synthesis after the Forge TME VHIKK X: twenty-two algorithms in three banks for drones, basses, textures and strange radios through a FIELD filter into a metallic DUNGEON or a diffuse REFLEKTA delay with a frequency shifter in its feedback. WARP, SPAN, MORPH, FUSE, SEED, SCAN, TIME…",
-    "version": "0.4.3",
+    "version": "0.5.0",
     "source": "https://thefirmwarehub.com/fw/fikhs-0.4.3.fwsc",
-    "sha256": "70ad0a1af07a6f2387417df2dc731b4dd908dc71fd1f8508264770bc0b324614",
+    "sha256": "525c6f02e9e22bc89e1fc1a1f6aafea6d7f0bb4979da97745b902fcf65fc8181",
     "boot_test_ms": 1500,
     "boot_audio_frames": 57344,
     "preview": "boot",
-    "url": "https://github.com/swtdr34mz-afk/FIKH-S/releases/download/v0.4.3/fikhs-0.4.3.fwsc"
+    "url": "https://thefirmwarehub.com/fw/fikhs-0.5.0.fwsc"
   },
   {
     "id": "cozyfm1games",
@@ -4224,13 +4224,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/gaskb/cozy-fm1-games",
     "about": "10-in-1 retro arcade multicart for the M-VAVE FM-1: Snake, Tetris (Korobeiniki BGM), Arkanoid (KNOB1 paddle), OutRun (4-voice FM + drums MIDI OST), Synth Hero (7/12-key rhythm), Frogger, Galaga, Pac-Man, Chrome Dino Run, and Flappy Bird, with per-game LEDs and saved high scores.",
-    "version": "0.8.2",
+    "version": "0.9.4",
     "source": "https://thefirmwarehub.com/fw/cozyfm1games-0.8.2.fwsc",
-    "sha256": "c2b394fc3ef0e1835572acd2cc7bb4ee4280fc205f7473362e4dca44cabda74f",
+    "sha256": "28e3871805a0c044c2742d0e14d67756ce0211f8553d60c5eb59f8255d493635",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58624,
     "preview": "boot",
-    "url": "https://github.com/gaskb/cozy-fm1-games/releases/download/v0.8.2/cozy-fm1-games-0.8.2.fwsc"
+    "url": "https://thefirmwarehub.com/fw/cozyfm1games-0.9.4.fwsc"
   },
   {
     "id": "fm1gta",
@@ -4254,13 +4254,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/swtdr34mz-afk/GARGOYLE",
     "about": "An 8-bit drone synth in a dungeon: 16 algorithms from the old sound chips (NES, Game Boy, C64, Atari POKEY, AdLib, PC speaker), one knob per parameter (CURSE, HORDE, RUNE, ALCHEMY, an 8-bit echo, TORCH, BITS, AGE), WRATH as a live macro, a GROOVE of chiptune dungeon noises, a monster on every page.",
-    "version": "0.1.9",
+    "version": "0.2.0",
     "source": "https://thefirmwarehub.com/fw/gargoyle-0.1.9.fwsc",
-    "sha256": "e3c97dad28e8b5889d5203d847a7acc4e231105a7f3143873b93cc1d548a15ea",
+    "sha256": "b153fdbb282ccebcd0f34d01663958232eb9aa97b7bc1da07b9073c9a61b0f66",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60672,
     "preview": "boot",
-    "url": "https://github.com/swtdr34mz-afk/GARGOYLE/releases/download/v0.1.9/gargoyle-0.1.9.fwsc"
+    "url": "https://thefirmwarehub.com/fw/gargoyle-0.2.0.fwsc"
   },
   {
     "id": "fm1gtamultiplayer",
@@ -4299,13 +4299,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/Uendeligh/noeulim-fm1-source",
     "about": "Six ink-wash landscapes make ambient music as they move. A wave breaks, snow lands or a bird calls, and the scene answers in notes. Choose a mood, shape the sound with two knobs, or play along on the keys in Korean and other scales.",
-    "version": "1.0",
+    "version": "1.1",
     "source": "https://thefirmwarehub.com/fw/noeulim-1.0.fwsc",
-    "sha256": "1b5c381806bf31a144d8840462815157999b9e9b965c649774ea81fbfb712cc5",
+    "sha256": "d15c7ac3c9c9fd0bd98609210a27439578f7ed6b47674102394724c6120ab796",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60672,
     "preview": "boot",
-    "url": "https://github.com/Uendeligh/noeulim-fm1-source/releases/download/v1.0/noeulim-1.0.fwsc"
+    "url": "https://thefirmwarehub.com/fw/noeulim-1.1.fwsc"
   },
   {
     "id": "mworm",
@@ -4329,13 +4329,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/Tentacletunes/nyma",
     "about": "Keys that don't play notes: each turns the drone itself into a slowly fading granular layer. Four free-tuned voices, cross FM, a huge reverb with freeze and shimmer, 25 chords, 20 moods with living scenes. Just want a background drone? Turn on AUTO and it plays on by itself.",
-    "version": "1.0.1",
+    "version": "2.3",
     "source": "https://thefirmwarehub.com/fw/nyma-1.0.1.fwsc",
-    "sha256": "9f87a29716e679b36d32fbc97d8dfe6a3127a345b64658139c003cbf8c5f0496",
+    "sha256": "2913c0b4ee653f4440485e901c2aa9d447be8599627c1135ff4b6d36de0e5daf",
     "boot_test_ms": 1500,
     "boot_audio_frames": 54144,
     "preview": "boot",
-    "url": "https://github.com/Tentacletunes/nyma/releases/download/v1.0.1/nyma.fwsc"
+    "url": "https://thefirmwarehub.com/fw/nyma-2.3.fwsc"
   },
   {
     "id": "vizardfm",
@@ -4344,13 +4344,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/grownseed/vizardfm",
     "about": "Audio-reactive visual synthesizer firmware with 9 built-in engines, 28 palettes, 15 white-key VJ effects, USB-C audio and MIDI host support, plus a self-hosted browser companion over Wi-Fi or WebMIDI for high-res projection, custom GLSL shaders, and MP4 auto-recording.",
-    "version": "0.3.4",
+    "version": "1.0.2",
     "source": "https://thefirmwarehub.com/fw/vizardfm-0.3.4.fwsc",
-    "sha256": "1fa1b5a0c4df21634c3c6eb54bc8a9854a6d25210b614d7dac0885b222abce2b",
+    "sha256": "d90252f04aadee377f4756613434dddbf5bdbcfb8218e3f0bce0a7c4c544371f",
     "boot_test_ms": 1500,
     "boot_audio_frames": 49920,
     "preview": "boot",
-    "url": "https://github.com/grownseed/vizardfm/releases/download/v0.3.4/vizard-v0.3.4.fwsc"
+    "url": "https://thefirmwarehub.com/fw/vizardfm-1.0.2.fwsc"
   },
   {
     "id": "reel1",
@@ -4359,13 +4359,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/rubenbass/fm1-reel1",
     "about": "A tape-reel sampler: record from a phone or computer over USB, cut the reel into splices and play them as overlapping genes on four drifting tracks, with sequencer, note loop, ARP, chords, delay, reverb freeze, EQ, LFOs and macros.",
-    "version": "4.0",
+    "version": "5.0",
     "source": "https://thefirmwarehub.com/fw/reel1-4.0.fwsc",
-    "sha256": "95916f82fc265ba729333f5552b3fd47fee07156def991349563bae4715e0881",
+    "sha256": "c39453609c7e944c1f9d92677fe57492f046d2c08efe1e8a1c8a194aefe3f8bb",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60672,
     "preview": "boot",
-    "url": "https://github.com/rubenbass/fm1-reel1/releases/download/v4.0/reel-4.0.fwsc"
+    "url": "https://thefirmwarehub.com/fw/reel1-5.0.fwsc"
   },
   {
     "id": "community-1andesc-fm1-firmware-downloader-92bc0037",
@@ -4404,12 +4404,12 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/aarongrando/JamesOS",
     "about": "",
-    "version": "v1.0b-build-3124",
+    "version": "1.0.1",
     "source": "https://github.com/aarongrando/JamesOS/releases/download/v1.0b-build-3124/JamesOS-1.0b-build-3124-from-v15.fwsc",
-    "sha256": "59e23d91de1d961ecfbfbff57d2597b10bad234b2e8662a11175daf3567ca081",
+    "sha256": "16291a150a48cafc5c3ded0aaaf507d719ecb3ac71b55697b36806837a5878b3",
     "boot_test_ms": 1500,
     "boot_audio_frames": 0,
-    "url": "https://github.com/aarongrando/JamesOS/releases/download/v1.0b-build-3124/JamesOS-1.0b-build-3124-from-v15.fwsc"
+    "url": "https://thefirmwarehub.com/fw/jamesos-1.0.1.fwsc"
   },
   {
     "id": "community-abcdaniel-wild-d7c3b3fe",
@@ -5393,13 +5393,13 @@
     "license": "MIT",
     "repo": "https://github.com/dani-the-alien/MTvave-32",
     "about": "An MT-32-ish firmware for your M-VAVE FM-1 and DOSBox ",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "source": "https://github.com/dani-the-alien/MTvave-32/releases/download/1.0.0/mtvave32-1.0.0-dev.fwsc",
-    "sha256": "1038025aec6949d2e0e78e3f718cd02c9e48124ac511e46aa8ce03f81739056f",
+    "sha256": "c2a0fc3990138d17a6fb990a9adbf020d2b1cfefeb340432f5e867fb2b20a9e9",
     "boot_test_ms": 1500,
     "boot_audio_frames": 49920,
     "preview": "boot",
-    "url": "https://github.com/dani-the-alien/MTvave-32/releases/download/1.0.0/mtvave32-1.0.0-dev.fwsc"
+    "url": "https://thefirmwarehub.com/fw/mtvave32-1.0.1.fwsc"
   },
   {
     "id": "community-darkhelmet67-fm1-insert-coin-6dfc65ca",
@@ -5753,13 +5753,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/emilystgeist/fiendbox",
     "about": "FIENDBOX: a demon synth firmware for the M-VAVE FM-1. A fork of GHOULBOX and Felucca, with ideas from JIANT FM.",
-    "version": "fiendbox-0.4",
+    "version": "1.0",
     "source": "https://github.com/emilystgeist/fiendbox/releases/download/fiendbox-0.4/fiendbox-0.4.fwsc",
-    "sha256": "391d09d4aace285b8e9a8cfcdee188f6ff75abc665c9318b25b75eb54d125fee",
+    "sha256": "7453f909151be88d4e6c7bf5b583696d96138ae4a669d1286f7243e1905b3762",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58496,
     "preview": "boot",
-    "url": "https://github.com/emilystgeist/fiendbox/releases/download/fiendbox-0.4/fiendbox-0.4.fwsc"
+    "url": "https://thefirmwarehub.com/fw/fiendbox-1.0.fwsc"
   },
   {
     "id": "community-epidex-beat-it-393e8102",
@@ -6158,13 +6158,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/Gorwast/Fruti",
     "about": "Custom firmware for M-VAVE FM-1",
-    "version": "build 022ed10",
+    "version": "git f9def90",
     "source": "https://github.com/2bbb/fm1-firmware-collection/releases/download/latest/Gorwast__Fruti-022ed10.fwsc",
-    "sha256": "d22b7f978ba6024096ed0157bb4a4e6f4ac9d0c4666fa633a548ad542263f2c2",
+    "sha256": "9d79954a97cf699b40aa1988857c992004f59ad2f136f44648d9b706a66cb80e",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60672,
     "preview": "boot",
-    "url": "https://github.com/2bbb/fm1-firmware-collection/releases/download/builds-20261127-56/Gorwast__Fruti-022ed10.fwsc"
+    "url": "https://github.com/2bbb/fm1-firmware-collection/releases/download/builds-20261204-62/Gorwast__Fruti-f9def90.fwsc"
   },
   {
     "id": "community-grant-vine-dabbl8-82090b7c",
@@ -6308,13 +6308,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/henribon/bonbloop",
     "about": "BONBLOOP: SLOOP + a SYNTH MODE (3 oscillators, wavetables, reverse, FX) for the M-VAVE FM-1. Install from the browser.",
-    "version": "v1.0.1",
+    "version": "1.0.2",
     "source": "https://github.com/henribon/bonbloop/releases/download/v1.0.1/bonbloop-1.0.1.fwsc",
-    "sha256": "f4ebc3637aecce1f6db01635ffc1b27167ede1cca23bec6e5c634af5dc885222",
+    "sha256": "8ee1442e1d83f2c03438173fa5c8f7442d13dbee4969c7bc7171dd21286d26ef",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58368,
     "preview": "boot",
-    "url": "https://github.com/henribon/bonbloop/releases/download/v1.0.1/bonbloop-1.0.1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/bonbloop-1.0.2.fwsc"
   },
   {
     "id": "community-heymoustache-obervave-multi-5f3373b0",
@@ -6518,13 +6518,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/j0kerpack/InfeKt-FM1",
     "about": "an virtual analog polysynth for the M-Wave-FM1",
-    "version": "v1.19.5",
+    "version": "1.26.0",
     "source": "https://github.com/j0kerpack/InfeKt-FM1/releases/download/v1.19.5/infekt-fm1-1.19.5-multi-ble.fwsc",
-    "sha256": "73daeea70702490f637a3278dfeeab881a9c8304ed5aaa69be443bda8d58db02",
+    "sha256": "ddd534c3d1420aff93e3b83cc39561b5495b89df0118d5171698117986e1e4ed",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60416,
     "preview": "boot",
-    "url": "https://github.com/j0kerpack/InfeKt-FM1/releases/download/v1.19.5/infekt-fm1-1.19.5-multi-ble.fwsc"
+    "url": "https://thefirmwarehub.com/fw/infekt-1.26.0-multi-ble.fwsc"
   },
   {
     "id": "community-jaak-stjaaques-anthem-c3335086",
@@ -6653,13 +6653,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/jazzyrhythmer/jazzy",
     "about": "Explore the unheard. Open-source FM-1 firmware with 31 synth, drum and Break engines, over 1,200 factory sounds, and one sound per track.",
-    "version": "v0.1.0-beta.1",
+    "version": "0.1.0-beta.2",
     "source": "https://github.com/jazzyrhythmer/jazzy/releases/download/v0.1.0-beta.1/JAZZY-0.1.0-beta.1.fwsc",
-    "sha256": "bc2a97219635380ac8e4fd28bc471dd7a8cf088fe8cab26d84ee6a9902f652fd",
+    "sha256": "93d891d3730b94c1461d7273150c61aeceb6d7c7243e82ab6f9b7d1938e0628e",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60416,
     "preview": "boot",
-    "url": "https://github.com/jazzyrhythmer/jazzy/releases/download/v0.1.0-beta.1/JAZZY-0.1.0-beta.1.fwsc"
+    "url": "https://thefirmwarehub.com/fw/jazzy-0.1.0-beta.2.fwsc"
   },
   {
     "id": "community-jbpaudio-rgb-felucca-test-96c89fc5",
@@ -6848,13 +6848,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/Joolo09/noct-fm",
     "about": "NOCT FM — atmospheric pixel MIDI controller firmware for M-VAVE FM-1, with FL Studio and Ableton Live profiles. Engineering alpha.",
-    "version": "build 75ea10f",
+    "version": "git d1af286",
     "source": "https://github.com/2bbb/fm1-firmware-collection/releases/download/latest/Joolo09__noct-fm-75ea10f.fwsc",
-    "sha256": "cddcd72f144a68e4cd31d3439d3ff99f3cbdacbb5fb2d7330e474a95e8d024e4",
+    "sha256": "8291ddd8ebad23e32640272814eb7e4a71c2dd3cb1311600a52361c77c7dcf98",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60672,
     "preview": "boot",
-    "url": "https://github.com/2bbb/fm1-firmware-collection/releases/download/builds-20261115-44/Joolo09__noct-fm-75ea10f.fwsc"
+    "url": "https://github.com/2bbb/fm1-firmware-collection/releases/download/builds-20261218-76/Joolo09__noct-fm-d1af286.fwsc"
   },
   {
     "id": "community-joshcowley-modfm1-9b621a15",
@@ -6878,13 +6878,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/joshbartlettband-web/Double-Rainbow",
     "about": "Custom firmware for M-VAVE FM-1 designed for the YA crowd",
-    "version": "build 3dd1b60",
+    "version": "git 1a1e8fd",
     "source": "https://github.com/2bbb/fm1-firmware-collection/releases/download/latest/joshbartlettband-web__Double-Rainbow-3dd1b60.fwsc",
-    "sha256": "d1b8b5b8b0dde92c2f6865c390e75307089ce7e9dab37fd13c48b9077052eead",
+    "sha256": "f3867699f88431281d2a4c7bd05e9348000d0096ee5a2193fb989d962d9e84fe",
     "boot_test_ms": 1500,
     "boot_audio_frames": 59008,
     "preview": "boot",
-    "url": "https://github.com/2bbb/fm1-firmware-collection/releases/download/builds-20261115-39/joshbartlettband-web__Double-Rainbow-3dd1b60.fwsc"
+    "url": "https://github.com/2bbb/fm1-firmware-collection/releases/download/builds-20261204-62/joshbartlettband-web__Double-Rainbow-1a1e8fd.fwsc"
   },
   {
     "id": "community-jrdntnnr-sardab-86aae167",
@@ -7538,13 +7538,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/marekbujko/orbit",
     "about": "ORBIT groovebox firmware for FM-1, based on SLOOP: sample tools, event tape editing, and OP-1-inspired screens.",
-    "version": "build d0ce26b",
+    "version": "git 1dbb77d",
     "source": "https://github.com/2bbb/fm1-firmware-collection/releases/download/latest/marekbujko__orbit-d0ce26b.fwsc",
-    "sha256": "bcf2e9be6ee24b223f23361a51f324dd15d93120db8d9ea8b1bd7ec61a0a7b9f",
+    "sha256": "28d62b97863c4fed0db66f1352f6ac88545260837d53fa82827b09cd6c790b90",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58624,
     "preview": "boot",
-    "url": "https://github.com/2bbb/fm1-firmware-collection/releases/download/builds-20261115-39/marekbujko__orbit-d0ce26b.fwsc"
+    "url": "https://github.com/2bbb/fm1-firmware-collection/releases/download/builds-20261203-61/marekbujko__orbit-1dbb77d.fwsc"
   },
   {
     "id": "community-marksweiss-dinghy-agentic-e3e5894d",
@@ -7688,13 +7688,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/mikejohnsonbeats/OG-Synth-source",
     "about": "OG Synth (FM-1 firmware): source of the MPL-2.0 part. Site, installer, manual: https://ogsynth.cc",
-    "version": "v2.1.3",
+    "version": "3.2.0",
     "source": "https://github.com/mikejohnsonbeats/OG-Synth-source/releases/download/v2.1.3/ogs-2.1.3.fwsc",
-    "sha256": "18f16052fdb3192ca0b47f939e9357d9b8e7e2e199ef7058dddd8c809f934eff",
+    "sha256": "c7bc23383a20dc14b0f8ecc5267f92e41c31ed3d23987e47645b77fd22b19d77",
     "boot_test_ms": 1500,
     "boot_audio_frames": 59136,
     "preview": "boot",
-    "url": "https://github.com/mikejohnsonbeats/OG-Synth-source/releases/download/v2.1.3/ogs-2.1.3.fwsc"
+    "url": "https://github.com/mikejohnsonbeats/OG-Synth-source/releases/download/v3.2.0/ogs-3.2.0.fwsc"
   },
   {
     "id": "community-mojotechnical-felucca-canvas-6fb9c39a",
@@ -8033,13 +8033,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/nullwave-cc/fm1",
     "about": "A groovebox firmware for the M-VAVE FM-1",
-    "version": "v0.1.4",
+    "version": "1.0.0",
     "source": "https://github.com/nullwave-cc/fm1/releases/download/v0.1.4/nullwave-0.1.4.fwsc",
-    "sha256": "6449837c2e318abc54272b2b7bd1da244b47901f4bcd9a65bf5e968a17653f1d",
+    "sha256": "5d9e33dc218644b75e0c60df7cadb4e9057cc5f6e8dda42b6425d4fde010340b",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60416,
     "preview": "boot",
-    "url": "https://github.com/nullwave-cc/fm1/releases/download/v0.1.4/nullwave-0.1.4.fwsc"
+    "url": "https://thefirmwarehub.com/fw/nullwavefm1-1.0.0.fwsc"
   },
   {
     "id": "community-nvhhh-garden-fm-dc0a36f2",
@@ -8288,13 +8288,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/pietrobolcato/tono",
     "about": "Generative ambient firmware for the M-VAVE FM-1",
-    "version": "v0.74.2-opt",
+    "version": "0.98-opt",
     "source": "https://github.com/pietrobolcato/tono/releases/download/v0.74.2-opt/tono-0.74.2-opt.fwsc",
-    "sha256": "0661ab6e2ebf4553313a72055a06b12171983ac29966a6e20b3dec2b1172f3bd",
+    "sha256": "9b09f7ed2e5dded0b28e2a36344759572facda8561f63f0afd6eb4591a8dcaad",
     "boot_test_ms": 1500,
     "boot_audio_frames": 57600,
     "preview": "boot",
-    "url": "https://github.com/pietrobolcato/tono/releases/download/v0.74.2-opt/tono-0.74.2-opt.fwsc"
+    "url": "https://thefirmwarehub.com/fw/tono-0.98-opt.fwsc"
   },
   {
     "id": "community-pjac1810-beatpen-2495fbad",
@@ -8438,13 +8438,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/questron5000/poly5",
     "about": "POLY5: five synths in one for the M-VAVE FM-1. Round robin, random, lofi tape. Open firmware on Dinghy.",
-    "version": "v1.2",
+    "version": "1.4",
     "source": "https://github.com/questron5000/poly5/releases/download/v1.2/poly5-1.2.fwsc",
-    "sha256": "2ed5bcd9cfbb88a6774206ed15703e1b43583d208bff9a5d5616f130f507761b",
+    "sha256": "f50975bec4ab0e471cc1758f0b03962ff82e2059e82c5dc164b7eaed3e948b06",
     "boot_test_ms": 1500,
     "boot_audio_frames": 58624,
     "preview": "boot",
-    "url": "https://github.com/questron5000/poly5/releases/download/v1.2/poly5-1.2.fwsc"
+    "url": "https://thefirmwarehub.com/fw/poly5-1.4.fwsc"
   },
   {
     "id": "community-rahelpuest-tonic-fm1-ff931206",
@@ -8783,13 +8783,13 @@
     "license": "MPL-2.0",
     "repo": "https://github.com/saulofilho/medieval-monsters-sounds",
     "about": "A groovebox for the M-VAVE FM-1 where the monsters in the margins of a medieval book play the band. The screen is an illuminated folio: the pattern is the page, and every track is a beast of the margin with its own instrument. A beast moves only when its track sounds.",
-    "version": "source 13c23031",
+    "version": "1.0.0",
     "source": "https://raw.githubusercontent.com/saulofilho/medieval-monsters-sounds/13c23031066c8228166b0fc39fa49befbd48e322/site/firmware/0.0.1/mmsounds.fwsc",
-    "sha256": "f232fd82134bff2d6fe93e97acbfe1269be92d1b7876f79dc80854456e6a79b7",
+    "sha256": "2ade8794620e8d27bd33984461a31c068eb5e3d1d4213b5091ac947afefc2bba",
     "boot_test_ms": 1500,
     "boot_audio_frames": 57856,
     "preview": "boot",
-    "url": "https://raw.githubusercontent.com/saulofilho/medieval-monsters-sounds/66ef4817e063b7679442c8330f053a5478aac886/site/firmware/0.0.1/mmsounds.fwsc"
+    "url": "https://thefirmwarehub.com/fw/medievalmonsterssounds-1.0.0.fwsc"
   },
   {
     "id": "community-saulofilho-riddim-fm1-ddc68d11",
@@ -9233,13 +9233,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/TexasRADIO/bb-bob-firmware",
     "about": "Big Beat Studio BB-BOB firmware for the M-VAVE FM-1",
-    "version": "r37",
+    "version": "51",
     "source": "https://github.com/TexasRADIO/bb-bob-firmware/releases/download/r37/BB-BOB-r37-editor-hub.fwsc",
-    "sha256": "2fa6c17698db641bbc10a4cda94243ccb17197bbdcd5c355bbb20718da2a0931",
+    "sha256": "f6a693e63a9d8a4ccff9d7b0d7a9a968ef377ea0a199c373fd40021f1579d027",
     "boot_test_ms": 1500,
     "boot_audio_frames": 50432,
     "preview": "boot",
-    "url": "https://github.com/TexasRADIO/bb-bob-firmware/releases/download/r37/BB-BOB-r37-editor-hub.fwsc"
+    "url": "https://thefirmwarehub.com/fw/bbbob-51.fwsc"
   },
   {
     "id": "community-texasradio-compas-firmware-f0822532",
@@ -9248,13 +9248,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/TexasRADIO/compas-firmware",
     "about": "Public Compás firmware releases",
-    "version": "compas-v1.3",
+    "version": "1.4",
     "source": "https://github.com/TexasRADIO/compas-firmware/releases/download/compas-v1.3/compas-1.3-es.fwsc",
-    "sha256": "338f313653664c7f2ae9b8bd2e791c4c3cda7d9566eff1146aebcda3f9486e1e",
+    "sha256": "5ca015bd68a27df3de38e98b81e80b470c7efbfecc460a5a99226705d2770dad",
     "boot_test_ms": 1500,
     "boot_audio_frames": 60928,
     "preview": "boot",
-    "url": "https://github.com/TexasRADIO/compas-firmware/releases/download/compas-v1.3/compas-1.3-es.fwsc"
+    "url": "https://thefirmwarehub.com/fw/compas-1.4-rc6.fwsc"
   },
   {
     "id": "community-tgorkems-cansulele-4c99d6c8",
@@ -9413,13 +9413,13 @@
     "license": "GPL-3.0",
     "repo": "https://github.com/w0ts/optimist",
     "about": "Optimist: an open, modular firmware platform for the M-VAVE FM-1 (from SLOOP / Felucca)",
-    "version": "v0.2.1",
+    "version": "0.6.2",
     "source": "https://github.com/w0ts/optimist/releases/download/v0.2.1/optimist-0.2.1-drum-machines.fwsc",
-    "sha256": "27fbfa2ee51d2c7f9b93dd87d8c3d964661aee4cc020f04ba5b6b9cb1143388e",
+    "sha256": "ff71940a7fe4592c3c0fbf89d8334ca0aaac19de55ec2f35e986e6ddd5326d60",
     "boot_test_ms": 1500,
     "boot_audio_frames": 56832,
     "preview": "boot",
-    "url": "https://github.com/w0ts/optimist/releases/download/v0.2.1/optimist-0.2.1-drum-machines.fwsc"
+    "url": "https://thefirmwarehub.com/fw/optimist-0.6.2.fwsc"
   },
   {
     "id": "community-wave00066-dxsloop-usbhost-c88d5b8e",

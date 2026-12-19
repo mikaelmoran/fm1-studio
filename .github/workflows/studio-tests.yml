@@ -1,0 +1,67 @@
+# FM1 Studio on an Apple-chip Mac (the app is universal; the Mac it is built on is Intel): the
+# engine's tests, the AArch64 JIT against the interpreter on library firmware, the hardware replay,
+# and the app's own controls self-test (a real library download included).
+
+name: FM1 Studio tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apple-chip:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true      # fm1-sid/: joakimeriksson/fm1-sid
+
+      - name: Rust
+        run: command -v cargo || { curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal; echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"; }
+
+      - name: Engine tests
+        run: |
+          uname -m
+          cargo test --release -p fm1-isa -p fm1-core -p fm1-soc
+          cargo test -p fm1-live
+
+      - name: JIT against the interpreter (FM-1 SID, Duell, Felucca)
+        run: |
+          cargo build --release -p fm1-live
+          mkdir -p fw
+          cp fm1-sid/web/sidplayer.fwsc fw/
+          # (library packages, from the address and with the hash the app uses)
+          python3 - <<'EOF'
+          import json, hashlib, urllib.request
+          lib = {e["id"]: e for e in json.load(open("mac-app/library.json"))}
+          for id in ["duell", "felucca"]:
+              e = lib[id]
+              data = urllib.request.urlopen(e["url"], timeout=60).read()
+              assert hashlib.sha256(data).hexdigest() == e["sha256"], id
+              open(f"fw/{id}.fwsc", "wb").write(data)
+          EOF
+          for pkg in fw/*.fwsc; do
+            FM1_BENCH_WAV=jit.raw target/release/fm1-live --fwsc $pkg --bench 4000 | tee jit.txt
+            FM1_NO_JIT=1 FM1_BENCH_WAV=int.raw target/release/fm1-live --fwsc $pkg --bench 4000 | tee int.txt
+            n=$(stat -f %z jit.raw int.raw | sort -n | head -1)
+            test "$n" -gt 100000
+            cmp -n "$n" jit.raw int.raw
+            echo "$pkg: the JIT and the interpreter agree on $n bytes"
+          done
+
+      - name: Hardware replay
+        run: |
+          git clone -q --depth 1 https://github.com/jvitkauskas/pi32v2-isa ../pi32v2-isa
+          python3 tools/hw_replay.py --isa ../pi32v2-isa | tee replay.txt
+          grep -q "13324 cases agree" replay.txt
+
+      - name: App controls self-test
+        run: |
+          swiftc -D FM1_STUDIO_SELF_TEST mac-app/WindowControls.swift mac-app/WindowControlsSelfTest.swift -o selftest -framework AppKit
+          mkdir -p res/previews && cp web/shots/felucca.webp res/previews/
+          FM1_TEST_RESOURCES=res FM1_TEST_DOWNLOAD=mac-app/library.json ./selftest

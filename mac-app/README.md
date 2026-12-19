@@ -12,8 +12,9 @@ not affiliated with M-VAVE or with the firmware authors.
 2. The app is not signed with an Apple developer account, so macOS warns the first time.
    Right-click the app and choose **Open**, or go to System Settings → Privacy & Security →
    **Open Anyway**.
-3. The app is built for Intel Macs. On Apple silicon (M1 and later) it runs through Rosetta,
-   which macOS offers to install.
+3. The app is universal: it runs natively on Apple-chip Macs (M1 and later) and on Intel
+   Macs, macOS 11 or later. Its tests run on an Apple-chip Mac on every push
+   (`.github/workflows/studio-tests.yml`).
 
 ## What it does
 
@@ -28,6 +29,17 @@ not affiliated with M-VAVE or with the firmware authors.
   in `~/Library/Application Support/FM1 Studio/firmwares/`. A download is used only if its
   SHA-256 matches the library's, the version that was boot-tested in the emulator; if the
   source has changed, the app says so and keeps the firmware it was running.
+- **Library updates:** at start the app fetches the library from this repository
+  (`mac-app/library.json` on `main`), so new packages and new versions appear without a new
+  app. A downloaded package with a newer version is marked **↻**; **Update** in the library
+  downloads it (its flash save starts empty; the old version's save is kept). **FM1 Studio →
+  Check for Library Updates…** checks by hand. In the library, **Downloaded only** filters the
+  list and **Remove** deletes a download. Maintainers: `mac-app/update-library.py` finds new
+  versions on the FM-1 Firmware Hub and in the collection's builds, boot tests them and
+  updates `library.json`.
+- **Licences in the app:** **Licence** and **Source** in the library show the selected
+  package's licence file and repository; **Help → Third-Party Notices** and **Licence Files**
+  open the full list and the licence texts.
 - **Saves:** each firmware (and firmware + DX7 bank) has its own flash save in
   `~/Library/Application Support/FM1 Studio/`. Quit with ⌘Q or the close button so the flash
   is written.
@@ -69,6 +81,9 @@ cargo build --release -p fm1-live
 cargo test --release -p fm1-core -p fm1-soc && cargo test -p fm1-live
 FM1_BUILD_APP="dist/FM1 Studio.app" bash mac-app/build-complete.sh
 ```
+
+The app build is universal and uses rustup's cargo (`~/.cargo/bin`) with the
+`aarch64-apple-darwin` and `x86_64-apple-darwin` targets; `FM1_ARCHS=x86_64` builds one only.
 
 `mac-app/check-library.py` boot-tests the library packages in `reference/firmwares/`,
 `mac-app/resolve-sources.mjs` finds each package's download address, and

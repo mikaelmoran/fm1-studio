@@ -83,6 +83,10 @@ def main():
         if f not in keep:
             os.remove(os.path.join(OUT, "licenses", f))
 
+    with open(os.path.join(OUT, "index.json"), "w") as f:
+        json.dump({item["id"]: f"licenses/{name}" for item, _, name, _ in rows}, f, indent=1, sort_keys=True)
+        f.write("\n")
+
     tp = gh(f"repos/{SDK_REPO}/contents/THIRD_PARTY.md")
     with open(os.path.join(OUT, "M-VAVE-FM1-SDK-THIRD_PARTY.md"), "w") as f:
         f.write(base64.b64decode(tp["content"]).decode("utf-8"))

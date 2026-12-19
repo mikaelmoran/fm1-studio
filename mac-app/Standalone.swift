@@ -33,6 +33,8 @@ final class Launcher: NSObject, NSApplicationDelegate {
             var env = ProcessInfo.processInfo.environment
             env["FM1_STUDIO_BRIDGE"] = root.appendingPathComponent("WindowControls.dylib").path
             env["FM1_STUDIO_RESOURCES"] = root.path; env["FM1_STUDIO_SUPPORT"] = support.path; env["FM1_STUDIO_MANAGED"] = "1"
+            // (1.0 ran library firmware from inside the app: the controls download it and start it again)
+            if savedFW.contains(".app/Contents/Resources/firmwares/") && fw == defaultFW { env["FM1_STUDIO_WANT"] = previous.deletingPathExtension().lastPathComponent }
             if config["strict"] as? Bool == true { env["FM1_STRICT"] = "1" } else { env.removeValue(forKey: "FM1_STRICT") }
             p.environment = env
             let log = support.appendingPathComponent("senaste-korning.log")
