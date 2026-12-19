@@ -41,7 +41,8 @@ jobs:
           lib = {e["id"]: e for e in json.load(open("mac-app/library.json"))}
           for id in ["duell", "felucca"]:
               e = lib[id]
-              data = urllib.request.urlopen(e["url"], timeout=60).read()
+              req = urllib.request.Request(e["url"], headers={"User-Agent": "fm1-studio-ci"})
+              data = urllib.request.urlopen(req, timeout=60).read()
               assert hashlib.sha256(data).hexdigest() == e["sha256"], id
               open(f"fw/{id}.fwsc", "wb").write(data)
           EOF
