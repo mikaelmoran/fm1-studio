@@ -35,13 +35,15 @@ jobs:
           cargo build --release -p fm1-live
           mkdir -p fw
           cp fm1-sid/web/sidplayer.fwsc fw/
-          # (library packages, from the address and with the hash the app uses)
+          # (library packages with the hash the app uses, from their authors' releases: the Hub,
+          # behind Cloudflare, refuses GitHub's runners)
           python3 - <<'EOF'
           import json, hashlib, urllib.request
           lib = {e["id"]: e for e in json.load(open("mac-app/library.json"))}
-          for id in ["duell", "felucca"]:
+          for id, url in [("duell", "https://github.com/oscillr/DUELL/releases/download/v1.5.6/duell-1.5.6.fwsc"),
+                          ("felucca", "https://github.com/hugelton/Felucca/releases/download/v1.8.5/felucca-1.8.5.fwsc")]:
               e = lib[id]
-              req = urllib.request.Request(e["url"], headers={"User-Agent": "fm1-studio-ci"})
+              req = urllib.request.Request(url, headers={"User-Agent": "fm1-studio-ci"})
               data = urllib.request.urlopen(req, timeout=60).read()
               assert hashlib.sha256(data).hexdigest() == e["sha256"], id
               open(f"fw/{id}.fwsc", "wb").write(data)
@@ -65,4 +67,6 @@ jobs:
         run: |
           swiftc -D FM1_STUDIO_SELF_TEST mac-app/WindowControls.swift mac-app/WindowControlsSelfTest.swift -o selftest -framework AppKit
           mkdir -p res/previews && cp web/shots/felucca.webp res/previews/
-          FM1_TEST_RESOURCES=res FM1_TEST_DOWNLOAD=mac-app/library.json ./selftest
+          # (the download test takes the first package after V15: Felucca, from its GitHub release)
+          python3 -c 'import json; lib = json.load(open("mac-app/library.json")); f = next(e for e in lib if e["id"] == "felucca"); f["url"] = "https://github.com/hugelton/Felucca/releases/download/v1.8.5/felucca-1.8.5.fwsc"; json.dump([lib[0], f], open("download.json", "w"))'
+          FM1_TEST_RESOURCES=res FM1_TEST_DOWNLOAD=download.json FM1_TEST_CATALOG=mac-app/library.json ./selftest
